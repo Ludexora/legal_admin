@@ -193,7 +193,9 @@
         submitBtn.textContent = 'Update';
         modal.style.display   = 'flex';
         try {
-            const resp = await fetch(`/api/v1/case-laws/${id}`, { headers: { 'Accept': 'application/json' } });
+            const endpoint = @js(route('admin.case-laws.details', ['caseLaw' => '__case__'], false));
+            const resp = await fetch(endpoint.replace('__case__', encodeURIComponent(id)), { headers: { 'Accept': 'application/json' } });
+            if (!resp.ok) throw new Error('Case law request failed.');
             const c    = await resp.json();
             document.getElementById('cl-case-name').value = c.case_name ?? '';
             document.getElementById('cl-status').value    = c.status ?? 'active';

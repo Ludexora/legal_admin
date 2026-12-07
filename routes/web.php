@@ -13,6 +13,8 @@ use App\Http\Controllers\Admin\SearchController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\StructureController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Api\CaseLawApiController;
+use App\Http\Controllers\Api\LegalNodeApiController;
 use App\Http\Controllers\Auth\LoginController;
 use Illuminate\Support\Facades\Route;
 
@@ -47,6 +49,8 @@ Route::prefix('admin')
             ->parameters(['acts' => 'act']);
 
         // Case Laws
+        Route::get('case-laws/{caseLaw}/details', [CaseLawApiController::class, 'show'])
+            ->name('case-laws.details');
         Route::resource('case-laws', CaseLawController::class)
             ->parameters(['case-laws' => 'caseLaw'])
             ->except(['create', 'edit']);
@@ -57,6 +61,7 @@ Route::prefix('admin')
         Route::get('nodes/by-act', [LegalNodeController::class, 'byAct'])->name('nodes.by-act');
         Route::post('nodes', [LegalNodeController::class, 'store'])->name('nodes.store');
         Route::get('nodes/{node}', [LegalNodeController::class, 'show'])->name('nodes.show');
+        Route::get('nodes/{node}/law-path', [LegalNodeApiController::class, 'lawPath'])->name('nodes.law-path');
         Route::get('nodes/{node}/edit', [LegalNodeController::class, 'edit'])->name('nodes.edit');
         Route::put('nodes/{node}', [LegalNodeController::class, 'update'])->name('nodes.update');
         Route::post('nodes/{node}/new-version', [LegalNodeController::class, 'newVersion'])->name('nodes.new-version');
