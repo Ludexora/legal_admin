@@ -25,3 +25,4 @@ RUN chmod +x /usr/local/bin/ludexora-entrypoint && chown -R www-data:www-data st
 EXPOSE 80
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 CMD curl -fsS http://127.0.0.1/up || exit 1
 ENTRYPOINT ["ludexora-entrypoint"]
+CMD ["apache2-foreground"]
