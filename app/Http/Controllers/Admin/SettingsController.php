@@ -19,13 +19,17 @@ class SettingsController extends Controller
 {
     private function ragUrl(): string
     {
-        return rtrim(env('RAG_URL', 'http://127.0.0.1:8000'), '/');
+        return rtrim((string) config('services.rag.url'), '/');
     }
 
     private function callRag(string $path): JsonResponse
     {
         try {
-            $response = Http::timeout(600)->post($this->ragUrl() . $path);
+            $token = (string) config('services.rag.token');
+            if ($token === '') {
+                return response()->json(['error' => 'RAG service token is not configured.'], 503);
+            }
+            $response = Http::withToken($token)->connectTimeout(5)->timeout(600)->post($this->ragUrl() . $path);
             return response()->json($response->json(), $response->status());
         } catch (\Exception $e) {
             return response()->json(['error' => $e->getMessage()], 502);

@@ -15,7 +15,7 @@ use App\Http\Controllers\Api\PublicSearchController;
 use Illuminate\Support\Facades\Route;
 
 // ─── Internal API (used by the admin panel / AI agent) ─────────────────────
-Route::prefix('v1')->group(function () {
+Route::prefix('v1')->middleware('service_auth')->group(function () {
     // Acts — list + AI metadata
     Route::get('acts', [ActMetadataApiController::class, 'index']);
     Route::get('acts/all-metadata', [ActMetadataApiController::class, 'allMetadata']);
