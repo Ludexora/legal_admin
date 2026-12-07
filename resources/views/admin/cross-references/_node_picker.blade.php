@@ -96,7 +96,7 @@
 <script>
 (function () {
     var byActEndpoint = '{{ route('admin.nodes.by-act') }}';
-    var lawPathBase   = '{{ url('/api/v1/nodes') }}';
+    var lawPathEndpoint = @js(route('admin.nodes.law-path', ['node' => '__node__'], false));
     var prefix        = '{{ $pickerPrefix }}';
     var actSelId      = '{{ $actSelId }}';
     var searchId      = '{{ $searchId }}';
@@ -296,10 +296,13 @@
         tree.innerHTML = '';
         panel.style.display = 'block';
 
-        fetch(lawPathBase + '/' + nodeId + '/law-path', {
-            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        fetch(lawPathEndpoint.replace('__node__', encodeURIComponent(nodeId)), {
+            headers: { 'Accept': 'application/json' }
         })
-        .then(function (r) { return r.json(); })
+        .then(function (r) {
+            if (!r.ok) throw new Error('Law path request failed.');
+            return r.json();
+        })
         .then(function (data) {
             loading.style.display = 'none';
             tree.innerHTML = renderTree(data.ancestors);
