@@ -1,7 +1,18 @@
 .fi-fo-tags-input {
+    &
+        .fi-async-component-loading
+        > .fi-loading-placeholder-content
+        > .fi-loading-placeholder {
+        @apply justify-self-start ps-3 pe-8 leading-6;
+    }
+
     &.fi-disabled {
         & .fi-badge-delete-btn {
             @apply hidden;
+        }
+
+        & .fi-fo-tags-input-tags-ctn {
+            @apply border-t-0;
         }
     }
 

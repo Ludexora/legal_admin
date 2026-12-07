@@ -37,6 +37,22 @@ class Range extends Summarizer
         return $this;
     }
 
+    public function limit(int $length = 100, ?string $end = '...'): static
+    {
+        $this->formatStateUsing(static function (?array $state) use ($end, $length): ?array {
+            if (blank($state)) {
+                return null;
+            }
+
+            return array_map(
+                static fn ($value): ?string => blank($value) ? null : Str::limit(strval($value), $length, $end ?? ''),
+                $state,
+            );
+        });
+
+        return $this;
+    }
+
     public function minimalDateTimeDifference(): static
     {
         $this->formatStateUsing(static function (Range $summarizer, array $state): array {
@@ -93,8 +109,8 @@ class Range extends Summarizer
                 return $state;
             }
 
-            $originalFromCharacters = str_split($originalFrom);
-            $originalToCharacters = str_split($originalTo);
+            $originalFromCharacters = mb_str_split($originalFrom, 1, 'UTF-8');
+            $originalToCharacters = mb_str_split($originalTo, 1, 'UTF-8');
 
             $from = '';
             $to = '';
@@ -104,10 +120,13 @@ class Range extends Summarizer
             $characterIndex = 0;
 
             foreach (($isFromLonger ? $originalToCharacters : $originalFromCharacters) as $characterIndex => $character) {
-                $from .= ($isFromLonger ? $originalFromCharacters[$characterIndex] : $character);
-                $to .= ($isFromLonger ? $character : $originalToCharacters[$characterIndex]);
+                $fromCharacter = ($isFromLonger ? $originalFromCharacters[$characterIndex] : $character);
+                $toCharacter = ($isFromLonger ? $character : $originalToCharacters[$characterIndex]);
 
-                if (Str::lower($from) !== Str::lower($to)) {
+                $from .= $fromCharacter;
+                $to .= $toCharacter;
+
+                if (Str::lower($fromCharacter) !== Str::lower($toCharacter)) {
                     break;
                 }
             }
@@ -148,7 +167,7 @@ class Range extends Summarizer
 
         <div <?= $attributes->toHtml() ?>>
             <?php if (filled($label = $this->getLabel())) { ?>
-                <span class="fi-ta-range-summary-label">
+                <span class="fi-ta-range-summary-label<?= $this->isLabelHidden() ? ' fi-sr-only' : '' ?>">
                     <?= e($label) ?>
                 </span>
             <?php } ?>

@@ -40,16 +40,34 @@ class DetachAction extends Action
         $this->modalIcon(FilamentIcon::resolve(ActionsIconAlias::DETACH_ACTION_MODAL) ?? Heroicon::OutlinedXMark);
 
         $this->action(function (): void {
-            $this->process(function (Model $record, Table $table): void {
+            $result = $this->process(function (Model $record, Table $table): bool {
                 /** @var BelongsToMany $relationship */
                 $relationship = $table->getRelationship();
 
                 if ($table->allowsDuplicates()) {
-                    $record->getRelationValue($relationship->getPivotAccessor())->delete();
-                } else {
-                    $relationship->detach($record);
+                    return (bool) $record->getRelationValue($relationship->getPivotAccessor())->delete();
                 }
+
+                $pivot = $record->getRelationValue($relationship->getPivotAccessor());
+
+                if (in_array($pivot->getKeyName(), $relationship->getPivotColumns(), true)) {
+                    $result = (bool) $pivot->delete();
+
+                    if ($result) {
+                        $relationship->touchIfTouching();
+                    }
+
+                    return $result;
+                }
+
+                return (bool) $relationship->detach($record);
             });
+
+            if ($result === false) {
+                $this->failure();
+
+                return;
+            }
 
             $this->success();
         });

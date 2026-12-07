@@ -2,12 +2,14 @@
 
 namespace Filament\Resources\Resource\Concerns;
 
+use Closure;
 use Filament\Facades\Filament;
 use Filament\Panel;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasOneOrManyThrough;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use LogicException;
@@ -140,7 +142,17 @@ trait BelongsToTenant
             return;
         }
 
-        $model::addGlobalScope($panel->getTenancyScopeName(), function (Builder $query) use ($panel): void {
+        $model::addGlobalScope($panel->getTenancyScopeName(), static::getTenancyModelGlobalScope($panel));
+    }
+
+    /**
+     * @internal Override `scopeEloquentQueryToTenant()` to customize tenant query scoping instead.
+     *
+     * @return Closure(Builder<TModel>): void
+     */
+    protected static function getTenancyModelGlobalScope(Panel $panel): Closure
+    {
+        return function (Builder $query) use ($panel): void {
             if (Filament::getCurrentPanel() !== $panel) {
                 return;
             }
@@ -152,7 +164,7 @@ trait BelongsToTenant
             }
 
             static::scopeEloquentQueryToTenant($query, $tenant);
-        });
+        };
     }
 
     public static function observeTenancyModelCreation(Panel $panel): void
@@ -198,7 +210,11 @@ trait BelongsToTenant
 
             $relationship = static::getTenantOwnershipRelationship($record);
 
-            if ($relationship instanceof BelongsTo || $relationship instanceof BelongsToThrough) {
+            if (
+                ($relationship instanceof BelongsTo) ||
+                ($relationship instanceof BelongsToThrough) ||
+                ($relationship instanceof HasOneOrManyThrough)
+            ) {
                 return;
             }
 

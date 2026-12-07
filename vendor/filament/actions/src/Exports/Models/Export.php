@@ -2,8 +2,9 @@
 
 namespace Filament\Actions\Exports\Models;
 
-use Carbon\CarbonInterface;
+use DateTimeInterface;
 use Filament\Actions\Exports\Exporter;
+use Filament\Support\Services\FilesystemPathResolver;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Database\Eloquent\Model;
@@ -13,14 +14,15 @@ use Illuminate\Support\Facades\Storage;
 use LogicException;
 
 /**
- * @property CarbonInterface | null $completed_at
  * @property string $file_disk
  * @property string $file_name
  * @property class-string<Exporter> $exporter
  * @property int $processed_rows
  * @property int $total_rows
  * @property int $successful_rows
+ * @property-read int | null $completed_at
  * @property-read Authenticatable $user
+ * @property-write DateTimeInterface | string | int | float | null $completed_at
  */
 class Export extends Model
 {
@@ -154,6 +156,11 @@ class Export extends Model
     public function getFileDirectory(): string
     {
         return 'filament_exports' . DIRECTORY_SEPARATOR . $this->getKey();
+    }
+
+    public function getFilePath(): string
+    {
+        return app(FilesystemPathResolver::class)->resolveWithinDirectory($this->getFileDirectory(), $this->file_name);
     }
 
     public function deleteFileDirectory(): void

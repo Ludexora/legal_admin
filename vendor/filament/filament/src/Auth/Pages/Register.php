@@ -19,7 +19,10 @@ use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\EmbeddedSchema;
 use Filament\Schemas\Components\Form;
 use Filament\Schemas\Components\RenderHook;
+use Filament\Schemas\Concerns\RestrictsFileUploadsToSchemaComponents;
 use Filament\Schemas\Schema;
+use Filament\Support\Components\Attributes\Exposed;
+use Filament\Support\Components\Attributes\Unexposed;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Auth\EloquentUserProvider;
 use Illuminate\Auth\SessionGuard;
@@ -31,6 +34,9 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\HtmlString;
 use Illuminate\Validation\Rules\Password;
 use LogicException;
+use SensitiveParameter;
+
+use function Filament\Support\encode_key_segments;
 
 /**
  * @property-read Action $loginAction
@@ -39,6 +45,7 @@ use LogicException;
 class Register extends SimplePage
 {
     use CanUseDatabaseTransactions;
+    use RestrictsFileUploadsToSchemaComponents;
     use WithRateLimiting;
 
     /**
@@ -51,6 +58,7 @@ class Register extends SimplePage
      */
     protected string $userModel;
 
+    #[Unexposed]
     public function mount(): void
     {
         if (Filament::auth()->check()) {
@@ -64,6 +72,7 @@ class Register extends SimplePage
         $this->callHook('afterFill');
     }
 
+    #[Exposed]
     public function register(): ?RegistrationResponse
     {
         try {
@@ -129,7 +138,7 @@ class Register extends SimplePage
             return false;
         }
 
-        $rateLimitingKey = 'filament-register:' . sha1($email);
+        $rateLimitingKey = 'filament:auth:register:rate_limit:' . hash('sha256', encode_key_segments(Filament::getAuthGuard(), $this->getUserModel(), $email));
 
         if (RateLimiter::tooManyAttempts($rateLimitingKey, maxAttempts: 2)) {
             $this->getRateLimitedNotification(new TooManyRequestsException(
@@ -150,7 +159,7 @@ class Register extends SimplePage
     /**
      * @param  array<string, mixed>  $data
      */
-    protected function handleRegistration(array $data): Model
+    protected function handleRegistration(#[SensitiveParameter] array $data): Model
     {
         return $this->getUserModel()::create($data);
     }
@@ -177,12 +186,14 @@ class Register extends SimplePage
         $user->notify($notification);
     }
 
+    #[Unexposed]
     public function defaultForm(Schema $schema): Schema
     {
         return $schema
             ->statePath('data');
     }
 
+    #[Unexposed]
     public function form(Schema $schema): Schema
     {
         return $schema
@@ -208,6 +219,7 @@ class Register extends SimplePage
         return TextInput::make('email')
             ->label(__('filament-panels::auth/pages/register.form.email.label'))
             ->email()
+            ->notRegex('/[<>]/')
             ->required()
             ->maxLength(255)
             ->unique($this->getUserModel());
@@ -222,7 +234,7 @@ class Register extends SimplePage
             ->required()
             ->rule(Password::default())
             ->showAllValidationMessages()
-            ->dehydrateStateUsing(fn ($state) => Hash::make($state))
+            ->dehydrateStateUsing(fn (#[SensitiveParameter] $state) => Hash::make($state))
             ->same('passwordConfirmation')
             ->validationAttribute(__('filament-panels::auth/pages/register.form.password.validation_attribute'));
     }
@@ -237,6 +249,7 @@ class Register extends SimplePage
             ->dehydrated(false);
     }
 
+    #[Unexposed]
     public function loginAction(): Action
     {
         return Action::make('login')
@@ -263,11 +276,13 @@ class Register extends SimplePage
         return $this->userModel = $provider->getModel();
     }
 
+    #[Unexposed]
     public function getTitle(): string | Htmlable
     {
         return __('filament-panels::auth/pages/register.title');
     }
 
+    #[Unexposed]
     public function getHeading(): string | Htmlable | null
     {
         return __('filament-panels::auth/pages/register.heading');
@@ -283,6 +298,7 @@ class Register extends SimplePage
         ];
     }
 
+    #[Unexposed]
     public function getRegisterFormAction(): Action
     {
         return Action::make('register')
@@ -299,11 +315,12 @@ class Register extends SimplePage
      * @param  array<string, mixed>  $data
      * @return array<string, mixed>
      */
-    protected function mutateFormDataBeforeRegister(array $data): array
+    protected function mutateFormDataBeforeRegister(#[SensitiveParameter] array $data): array
     {
         return $data;
     }
 
+    #[Unexposed]
     public function getSubheading(): string | Htmlable | null
     {
         if (! filament()->hasLogin()) {
@@ -313,6 +330,7 @@ class Register extends SimplePage
         return new HtmlString(__('filament-panels::auth/pages/register.actions.login.before') . ' ' . $this->loginAction->toHtml());
     }
 
+    #[Unexposed]
     public function content(Schema $schema): Schema
     {
         return $schema
@@ -323,6 +341,7 @@ class Register extends SimplePage
             ]);
     }
 
+    #[Unexposed]
     public function getFormContentComponent(): Component
     {
         return Form::make([EmbeddedSchema::make('form')])

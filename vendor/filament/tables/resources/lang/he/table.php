@@ -6,10 +6,34 @@ return [
 
         'heading' => 'עמודות',
 
+        'position' => 'מיקום :position מתוך :count.',
+
+        'position_in_group' => 'מיקום :position מתוך :count בקבוצה :group.',
+
+        'reordered' => 'העמודה :column הועברה למיקום :position מתוך :count.',
+
+        'reordered_deferred' => 'העמודה :column הועברה למיקום :position מתוך :count. החל את העמודות כדי לשמור את השינויים.',
+
+        'reordered_in_group' => 'העמודה :column הועברה למיקום :position מתוך :count בקבוצה :group.',
+
+        'reordered_in_group_deferred' => 'העמודה :column הועברה למיקום :position מתוך :count בקבוצה :group. החל את העמודות כדי לשמור את השינויים.',
+
         'actions' => [
 
             'apply' => [
                 'label' => 'החל עמודות',
+            ],
+
+            'move_up' => [
+                'label' => 'הזז את :column למעלה',
+            ],
+
+            'move_down' => [
+                'label' => 'הזז את :column למטה',
+            ],
+
+            'reorder' => [
+                'label' => 'שינוי סדר העמודה',
             ],
 
             'reset' => [
@@ -26,9 +50,27 @@ return [
             'label' => 'פעולה|פעולות',
         ],
 
+        'editable' => [
+            'saving' => 'שומר שינוי...',
+            'saved' => 'השינוי נשמר.',
+            'failure' => 'לא ניתן היה לאשר את השמירה. רענן את הדף לפני שתנסה שוב.',
+            'unavailable' => 'לא ניתן עוד לערוך פריט זה.',
+        ],
+
+        'icon' => [
+
+            'boolean' => [
+                'true' => 'כן',
+                'false' => 'לא',
+            ],
+
+        ],
+
         'select' => [
 
             'loading_message' => 'טוען...',
+
+            'no_options_message' => 'אין אפשרויות זמינות.',
 
             'no_search_results_message' => 'לא נמצאו תוצאות.',
 
@@ -113,6 +155,18 @@ return [
             'label' => 'סדר רשומות מחדש',
         ],
 
+        'reorder_record' => [
+            'label' => 'שינוי סדר הפריט :key',
+        ],
+
+        'move_record_up' => [
+            'label' => 'הזז את :label למעלה',
+        ],
+
+        'move_record_down' => [
+            'label' => 'הזז את :label למטה',
+        ],
+
         'filter' => [
             'label' => 'מסננים',
         ],
@@ -127,6 +181,10 @@ return [
 
         'column_manager' => [
             'label' => 'הצג עמודות',
+        ],
+
+        'toggle_record_content' => [
+            'label' => 'הרחבה/צמצום של הפריט :key',
         ],
 
     ],
@@ -217,7 +275,16 @@ return [
 
     ],
 
+    'loading' => 'טוען...',
+
     'reorder_indicator' => 'גרור ושחרר רשומות כדי לסדר מחדש.',
+
+    'reordering' => [
+        'position' => ':label, מיקום :position מתוך :count.',
+        'moved' => ':label הועבר למיקום :position מתוך :count.',
+    ],
+
+    'result_count' => '{0} אין תוצאות|{1} תוצאה אחת|[2,*] :count תוצאות',
 
     'selection_indicator' => [
 

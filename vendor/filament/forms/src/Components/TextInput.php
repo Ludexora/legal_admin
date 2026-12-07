@@ -2,19 +2,23 @@
 
 namespace Filament\Forms\Components;
 
+use BackedEnum;
 use Closure;
 use Filament\Forms\Components\Contracts\CanHaveNumericState;
 use Filament\Schemas\Components\Concerns\CanStripCharactersFromState;
 use Filament\Schemas\Components\Concerns\CanTrimState;
-use Filament\Schemas\Components\Contracts\HasAffixActions;
 use Filament\Schemas\Components\StateCasts\Contracts\StateCast;
 use Filament\Schemas\Components\StateCasts\NumberStateCast;
 use Filament\Schemas\Components\StateCasts\StripCharactersStateCast;
+use Filament\Schemas\Components\StateCasts\TrimStateCast;
+use Filament\Support\Components\Contracts\HasEmbeddedView;
 use Filament\Support\Concerns\HasExtraAlpineAttributes;
+use Filament\Support\Enums\VerticalAlignment;
+use Filament\Support\Facades\FilamentAsset;
 use Filament\Support\RawJs;
 use LogicException;
 
-class TextInput extends Field implements CanHaveNumericState, Contracts\CanBeLengthConstrained, HasAffixActions
+class TextInput extends Field implements CanHaveNumericState, Contracts\CanBeLengthConstrained, Contracts\HasAffixes, HasEmbeddedView
 {
     use CanStripCharactersFromState;
     use CanTrimState;
@@ -30,14 +34,13 @@ class TextInput extends Field implements CanHaveNumericState, Contracts\CanBeLen
     use Concerns\HasStep;
     use HasExtraAlpineAttributes;
 
-    /**
-     * @var view-string
-     */
-    protected string $view = 'filament-forms::components.text-input';
+    protected ?string $publishedViewOverrideCheckPath = 'filament-forms::components.text-input';
 
     protected string | RawJs | Closure | null $mask = null;
 
     protected bool | Closure $isEmail = false;
+
+    protected bool | Closure $isInteger = false;
 
     protected bool | Closure $isNumeric = false;
 
@@ -65,6 +68,15 @@ class TextInput extends Field implements CanHaveNumericState, Contracts\CanBeLen
 
     protected string | Closure | null $type = null;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->string(static fn (TextInput $component): bool => ! $component->isNumeric());
+        $this->rule('numeric', static fn (TextInput $component): bool => $component->isNumeric());
+        $this->rule('integer', static fn (TextInput $component): bool => $component->isInteger());
+    }
+
     public function currentPassword(bool | Closure $condition = true, ?string $guard = null): static
     {
         if (filled($guard)) {
@@ -87,10 +99,10 @@ class TextInput extends Field implements CanHaveNumericState, Contracts\CanBeLen
 
     public function integer(bool | Closure $condition = true): static
     {
-        $this->numeric($condition);
-        $this->inputMode(static fn (): ?string => $condition ? 'numeric' : null);
-        $this->step(static fn (): ?int => $condition ? 1 : null);
-        $this->rule('integer', $condition);
+        $this->isInteger = $condition;
+
+        $this->inputMode(static fn (TextInput $component): ?string => $component->isInteger() ? 'numeric' : ($component->isNumeric() ? 'decimal' : null));
+        $this->step(static fn (TextInput $component): int | string | null => $component->isInteger() ? 1 : ($component->isNumeric() ? 'any' : null));
 
         return $this;
     }
@@ -138,9 +150,8 @@ class TextInput extends Field implements CanHaveNumericState, Contracts\CanBeLen
     {
         $this->isNumeric = $condition;
 
-        $this->inputMode(static fn (): ?string => $condition ? 'decimal' : null);
-        $this->rule('numeric', $condition);
-        $this->step(static fn (): ?string => $condition ? 'any' : null);
+        $this->inputMode(static fn (TextInput $component): ?string => $component->isNumeric() ? 'decimal' : null);
+        $this->step(static fn (TextInput $component): ?string => $component->isNumeric() ? 'any' : null);
 
         return $this;
     }
@@ -276,9 +287,14 @@ class TextInput extends Field implements CanHaveNumericState, Contracts\CanBeLen
         return (bool) $this->evaluate($this->isEmail);
     }
 
+    public function isInteger(): bool
+    {
+        return (bool) $this->evaluate($this->isInteger);
+    }
+
     public function isNumeric(): bool
     {
-        return (bool) $this->evaluate($this->isNumeric);
+        return $this->isInteger() || $this->evaluate($this->isNumeric);
     }
 
     public function isPassword(): bool
@@ -301,18 +317,137 @@ class TextInput extends Field implements CanHaveNumericState, Contracts\CanBeLen
      */
     public function getDefaultStateCasts(): array
     {
-        return [
-            ...parent::getDefaultStateCasts(),
-            ...($this->hasStripCharacters() ? [app(StripCharactersStateCast::class, ['characters' => $this->getStripCharacters()])] : []),
-            ...($this->isNumeric() ? [app(NumberStateCast::class, ['isNullable' => true])] : []),
-        ];
+        $casts = parent::getDefaultStateCasts();
+
+        if ($this->isNumeric()) {
+            $casts[] = app(NumberStateCast::class, [
+                'isNullable' => true,
+                'isInteger' => $this->isInteger(),
+                'stripCharacters' => $this->getStripCharacters(),
+                'isTrimmed' => $this->isTrimmed(...),
+            ]);
+        } else {
+            if ($this->hasStripCharacters()) {
+                $casts[] = app(StripCharactersStateCast::class, ['characters' => $this->getStripCharacters()]);
+            }
+
+            $casts[] = app(TrimStateCast::class, ['isTrimmed' => $this->isTrimmed(...)]);
+        }
+
+        return $casts;
     }
 
-    public function mutateDehydratedState(mixed $state): mixed
+    public function shouldRenderRequiredMarkDescription(): bool
     {
-        $state = $this->trimState($state);
+        return parent::shouldRenderRequiredMarkDescription()
+            && (! ($this->isRequired() && (! $this->isDisabled()) && (! $this->isReadOnly()) && (
+                $this->isPasswordRevealable()
+                || filled($this->getMask())
+                || (! in_array(strtolower($this->getType()), ['hidden', 'range', 'color', 'button', 'submit', 'reset', 'image']))
+            )));
+    }
 
-        return parent::mutateDehydratedState($state);
+    public function toEmbeddedHtml(): string
+    {
+        $extraAlpineAttributes = $this->getExtraAlpineAttributes();
+        $extraAttributeBag = $this->getExtraAttributeBag();
+        $id = $this->getId();
+        $isDisabled = $this->isDisabled();
+        $isPasswordRevealable = $this->isPasswordRevealable();
+        $isPrefixInline = $this->isPrefixInline();
+        $isSuffixInline = $this->isSuffixInline();
+        $mask = $this->getMask();
+        $prefixActions = $this->getPrefixActions();
+        $prefixIcon = $this->getPrefixIcon();
+        $prefixIconColor = $this->getPrefixIconColor();
+        $prefixLabel = $this->getPrefixLabel();
+        $suffixActions = $this->getSuffixActions();
+        $suffixIcon = $this->getSuffixIcon();
+        $suffixIconColor = $this->getSuffixIconColor();
+        $suffixLabel = $this->getSuffixLabel();
+        $statePath = $this->getStatePath();
+        $placeholder = $this->getPlaceholder();
+        $datalistOptions = ((! $isDisabled) && (! $this->isReadOnly())) ? $this->getDatalistOptions() : [];
+
+        if ($isPasswordRevealable) {
+            $xData = 'passwordRevealFormComponent()';
+        } elseif (count($extraAlpineAttributes) || filled($mask)) {
+            $xData = '{}';
+        } else {
+            $xData = null;
+        }
+
+        if ($isPasswordRevealable) {
+            $type = 'password';
+        } elseif (filled($mask)) {
+            $type = 'text';
+        } else {
+            $type = $this->getType();
+        }
+
+        $inputAttributes = $this->getExtraInputAttributeBag()
+            ->merge($extraAlpineAttributes, escape: false)
+            ->merge([
+                ...$this->getAccessibilityAttributes(),
+                'autocapitalize' => $this->getAutocapitalize(),
+                'autocomplete' => $this->getAutocomplete(),
+                'autofocus' => $this->isAutofocused(),
+                'disabled' => $isDisabled,
+                'id' => $id,
+                'inlinePrefix' => $isPrefixInline && (count($prefixActions) || $prefixIcon || filled($prefixLabel)),
+                'inlineSuffix' => $isSuffixInline && (count($suffixActions) || $suffixIcon || filled($suffixLabel)),
+                'inputmode' => $this->getInputMode(),
+                'list' => $datalistOptions ? $id . '-list' : null,
+                'max' => $this->getMaxValue(),
+                'maxlength' => $this->getMaxLength(),
+                'min' => $this->getMinValue(),
+                'minlength' => $this->getMinLength(),
+                'placeholder' => filled($placeholder) ? e($placeholder) : null,
+                'readonly' => $this->isReadOnly(),
+                'required' => $this->isRequired() && (! $isDisabled) && (! $this->isReadOnly()),
+                'step' => $this->getStep(),
+                'type' => $type,
+                $this->applyStateBindingModifiers($isPasswordRevealable ? 'wire:model.fill' : 'wire:model') => $statePath,
+                'x-bind:type' => $isPasswordRevealable ? 'isPasswordRevealed ? \'text\' : \'password\'' : null,
+                'x-mask' . ($mask instanceof RawJs ? ':dynamic' : '') => filled($mask) ? $mask : null,
+            ], escape: false)
+            ->class([
+                'fi-input',
+                'fi-input-has-inline-prefix' => $isPrefixInline && (count($prefixActions) || $prefixIcon || filled($prefixLabel)),
+                'fi-input-has-inline-suffix' => $isSuffixInline && (count($suffixActions) || $suffixIcon || filled($suffixLabel)),
+                'fi-revealable' => $isPasswordRevealable,
+            ]);
+
+        $wrapperAttributes = $extraAttributeBag
+            ->merge([
+                'x-data' => $xData,
+                'x-load' => $isPasswordRevealable ? '' : null,
+                'x-load-src' => $isPasswordRevealable ? FilamentAsset::getAlpineComponentSrc('text-input/password-reveal', 'filament/forms') : null,
+                'x-on:focus-input.stop' => "\$el.querySelector('input')?.focus()",
+            ], escape: false)
+            ->class(['fi-fo-text-input']);
+
+        ob_start(); ?>
+
+        <input <?= $inputAttributes->toHtml() ?> />
+
+        <?php if ($datalistOptions) { ?>
+            <datalist id="<?= e($id) ?>-list">
+                <?php foreach ($datalistOptions as $option) { ?>
+                    <option value="<?= e($option) ?>"></option>
+                <?php } ?>
+            </datalist>
+        <?php } ?>
+
+        <?php $slotHtml = ob_get_clean();
+
+        return $this->wrapEmbeddedHtml(
+            $this->wrapInputHtml(
+                $slotHtml,
+                attributes: $wrapperAttributes,
+            ),
+            inlineLabelVerticalAlignment: VerticalAlignment::Center,
+        );
     }
 
     public function mutateStateForValidation(mixed $state): mixed
@@ -320,12 +455,19 @@ class TextInput extends Field implements CanHaveNumericState, Contracts\CanBeLen
         $state = $this->stripCharactersFromState($state);
         $state = $this->trimState($state);
 
-        return parent::mutateStateForValidation($state);
-    }
+        // `parent::` only converts enums to their value after this, so convert integer-backed enums here.
+        // Custom validation mutations must still receive the original enum.
+        if ((! $this->mutateStateForValidationUsing) && (! $this->isNumeric()) && ($state instanceof BackedEnum) && is_int($state->value)) {
+            $state = $state->value;
+        }
 
-    public function mutatesDehydratedState(): bool
-    {
-        return parent::mutatesDehydratedState() || $this->isTrimmed();
+        // A non-numeric input is validated with the `string` rule, which rejects integers and
+        // floats written into the state from PHP (`$set()`, `default()`, `formatStateUsing()`).
+        if ((! $this->isNumeric()) && (is_int($state) || is_float($state))) {
+            $state = (string) $state;
+        }
+
+        return parent::mutateStateForValidation($state);
     }
 
     public function mutatesStateForValidation(): bool

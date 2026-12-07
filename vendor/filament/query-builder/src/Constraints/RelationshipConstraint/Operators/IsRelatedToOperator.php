@@ -12,7 +12,6 @@ use Filament\Schemas\Components\Component;
 use Filament\Support\Services\RelationshipJoiner;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\Relation;
-use Illuminate\Support\Arr;
 use LogicException;
 use Znck\Eloquent\Relations\BelongsToThrough;
 
@@ -70,7 +69,7 @@ class IsRelatedToOperator extends Operator
     {
         $constraint = $this->getConstraint();
 
-        $values = Arr::wrap($this->getSettings()[$constraint->isMultiple() ? 'values' : 'value']);
+        $values = $this->getValueSetting();
 
         $relationshipQuery = $this->getRelationshipQuery();
 
@@ -108,6 +107,8 @@ class IsRelatedToOperator extends Operator
     public function getFormSchema(): array
     {
         $constraint = $this->getConstraint();
+        $modifyConstraintRelationshipQueryUsing = $constraint->getModifyRelationshipQueryUsing();
+        $modifyOperatorRelationshipQueryUsing = $this->modifyRelationshipQueryUsing;
 
         $field = Select::make($constraint->isMultiple() ? 'values' : 'value')
             ->label(__($constraint->isMultiple() ? 'filament-query-builder::query-builder.operators.relationship.is_related_to.form.values.label' : 'filament-query-builder::query-builder.operators.relationship.is_related_to.form.value.label'))
@@ -121,9 +122,22 @@ class IsRelatedToOperator extends Operator
             ->relationship(
                 $constraint->getRelationshipName(),
                 $this->getTitleAttribute(),
-                $this->modifyRelationshipQueryUsing,
+                ($modifyConstraintRelationshipQueryUsing || $modifyOperatorRelationshipQueryUsing)
+                    ? function (Builder $query, Select $component, ?string $search) use ($constraint, $modifyConstraintRelationshipQueryUsing, $modifyOperatorRelationshipQueryUsing): Builder {
+                        if ($modifyConstraintRelationshipQueryUsing) {
+                            $query = $this->evaluate($modifyConstraintRelationshipQueryUsing, ['query' => $query, 'constraint' => $constraint]) ?? $query;
+                        }
+
+                        if ($modifyOperatorRelationshipQueryUsing) {
+                            $query = $component->evaluate($modifyOperatorRelationshipQueryUsing, ['query' => $query, 'search' => $search]) ?? $query;
+                        }
+
+                        return $query;
+                    }
+                : null,
             )
             ->forceSearchCaseInsensitive($this->isSearchForcedCaseInsensitive())
+            ->dehydrated()
             ->columnSpanFull();
 
         if ($this->getOptionLabelUsing) {
@@ -184,12 +198,40 @@ class IsRelatedToOperator extends Operator
     {
         $constraint = $this->getConstraint();
 
-        $value = $this->getSettings()[$constraint->isMultiple() ? 'values' : 'value'];
+        $value = $this->getValueSetting();
+
+        // Security: nothing valid remains to filter by after discarding tampered values.
+        if (($value === null) || ($value === [])) {
+            return $query;
+        }
 
         return $query->{$this->isInverse() ? 'whereDoesntHave' : 'whereHas'}(
             $constraint->getRelationshipName(),
-            fn (Builder $query) => $query->whereKey($value),
+            function (Builder $query) use ($value): Builder {
+                foreach ([$this->getConstraint()->getModifyRelationshipQueryUsing(), $this->modifyRelationshipQueryUsing] as $callback) {
+                    if ($callback) {
+                        $query = $this->evaluate($callback, ['query' => $query]) ?? $query;
+                    }
+                }
+
+                return $query->whereKey($value);
+            },
         );
+    }
+
+    protected function getValueSetting(): mixed
+    {
+        $value = $this->getSettings()[$this->getConstraint()->isMultiple() ? 'values' : 'value'] ?? null;
+
+        // Security: settings arrive from the request payload and can be tampered with. The value
+        // may be a scalar key or a list of scalar keys, depending on whether the operator is
+        // `multiple()`, but any other shape (e.g. a nested array) would reach `whereKey()`
+        // binding and crash the request. Fail closed by discarding non-scalar values.
+        if (is_array($value)) {
+            return array_values(array_filter($value, is_scalar(...)));
+        }
+
+        return is_scalar($value) ? $value : null;
     }
 
     public function getConstraint(): ?RelationshipConstraint
@@ -258,10 +300,10 @@ class IsRelatedToOperator extends Operator
 
         $relationshipQuery = app(RelationshipJoiner::class)->prepareQueryForNoConstraints($relationship);
 
-        if ($this->getModifyRelationshipQueryUsing()) {
-            $relationshipQuery = $this->evaluate($this->modifyRelationshipQueryUsing, [
-                'query' => $relationshipQuery,
-            ]) ?? $relationshipQuery;
+        foreach ([$this->getConstraint()->getModifyRelationshipQueryUsing(), $this->modifyRelationshipQueryUsing] as $callback) {
+            if ($callback) {
+                $relationshipQuery = $this->evaluate($callback, ['query' => $relationshipQuery]) ?? $relationshipQuery;
+            }
         }
 
         if (empty($relationshipQuery->getQuery()->orders)) {

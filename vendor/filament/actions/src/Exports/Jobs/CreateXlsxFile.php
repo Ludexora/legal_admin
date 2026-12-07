@@ -14,6 +14,7 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use League\Csv\Reader as CsvReader;
 use League\Csv\Statement;
+use League\Flysystem\UnableToWriteFile;
 use OpenSpout\Common\Entity\Style\Style;
 use OpenSpout\Writer\XLSX\Writer;
 
@@ -50,17 +51,26 @@ class CreateXlsxFile implements ShouldQueue
         );
     }
 
+    public function getExport(): Export
+    {
+        return $this->export;
+    }
+
     public function handle(): void
     {
+        $filePath = $this->export->getFilePath() . '.xlsx';
         $disk = $this->export->getFileDisk();
 
         $writer = app(Writer::class, ['options' => $this->exporter->getXlsxWriterOptions()]);
-        $writer->openToFile($temporaryFile = tempnam(sys_get_temp_dir(), $this->export->file_name));
+        $writer->openToFile($temporaryFile = tempnam(sys_get_temp_dir(), 'filament-export-'));
+
+        $this->exporter->configureXlsxWriterAfterOpen($writer);
 
         $csvDelimiter = $this->exporter::getCsvDelimiter();
 
         $writeRowsFromFile = function (string $file, ?Style $style, ?Closure $makeRow) use ($csvDelimiter, $disk, $writer): void {
             $csvReader = CsvReader::from($disk->readStream($file));
+            $csvReader->setEscape('');
             $csvReader->setDelimiter($csvDelimiter);
             $csvResults = (new Statement)->process($csvReader);
 
@@ -95,13 +105,17 @@ class CreateXlsxFile implements ShouldQueue
 
         $writer->close();
 
-        $disk->putFileAs(
-            $this->export->getFileDirectory(),
-            new File($temporaryFile),
-            "{$this->export->file_name}.xlsx",
-            Filesystem::VISIBILITY_PRIVATE,
-        );
-
-        unlink($temporaryFile);
+        try {
+            if ($disk->putFileAs(
+                dirname($filePath),
+                new File($temporaryFile),
+                basename($filePath),
+                Filesystem::VISIBILITY_PRIVATE,
+            ) === false) {
+                throw UnableToWriteFile::atLocation($filePath);
+            }
+        } finally {
+            unlink($temporaryFile);
+        }
     }
 }
