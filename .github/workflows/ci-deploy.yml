@@ -25,7 +25,17 @@ jobs:
         with: {php-version: '8.3', extensions: 'pdo_mysql,intl,zip', coverage: none}
       - uses: actions/setup-node@v4
         with: {node-version: '22', cache: npm}
-      - run: composer validate --strict && composer install --no-interaction --prefer-dist && composer audit --locked
+      - name: Install and audit locked Composer dependencies
+        shell: bash
+        run: |
+          composer validate --strict
+          # The checkout tracks a partial vendor tree. Install into a fresh one.
+          if [[ -d vendor ]]; then
+            old_vendor_dir=$(mktemp -d "${RUNNER_TEMP:?}/legal-admin-vendor.XXXXXX")
+            mv -- vendor "$old_vendor_dir/vendor"
+          fi
+          composer install --no-interaction --prefer-dist
+          composer audit --locked
       - run: npm ci && npm audit && npm run build
       - run: php artisan migrate --force && php artisan test
       - uses: docker/setup-buildx-action@v3
