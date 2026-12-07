@@ -24,6 +24,8 @@ trait CanFormatState
 
     protected bool $isListedAsJson = false;
 
+    protected bool | Closure | null $shouldPreventFormulaInjection = null;
+
     public function limit(int | Closure | null $length = 100, string | Closure | null $end = '...'): static
     {
         $this->characterLimit = $length;
@@ -63,28 +65,33 @@ trait CanFormatState
 
     public function formatState(mixed $state): mixed
     {
-        // Security: Export values are written to CSV/XLSX as-is after
-        // formatting. Use `formatStateUsing()` to sanitize values that
-        // may trigger formula injection (`=`, `+`, `-`, `@`).
+        // Security: `getFormattedState()` applies opt-in formula injection
+        // protection after formatting, including prefixes and suffixes.
+
+        $stateItem = $state;
 
         $state = $this->evaluate($this->formatStateUsing ?? $state, [
-            'state' => $state,
+            'state' => $stateItem,
         ]);
 
         if ($state instanceof BackedEnum) {
             $state = $state->value;
         }
 
-        if ($characterLimit = $this->getCharacterLimit()) {
-            $state = Str::limit($state, $characterLimit, $this->getCharacterLimitEnd());
+        if (blank($state)) {
+            return $state;
         }
 
-        if ($wordLimit = $this->getWordLimit()) {
-            $state = Str::words($state, $wordLimit, $this->getWordLimitEnd());
+        if ($characterLimit = $this->getCharacterLimit($stateItem)) {
+            $state = Str::limit($state, $characterLimit, $this->getCharacterLimitEnd($stateItem));
         }
 
-        $prefix = $this->getPrefix();
-        $suffix = $this->getSuffix();
+        if ($wordLimit = $this->getWordLimit($stateItem)) {
+            $state = Str::words($state, $wordLimit, $this->getWordLimitEnd($stateItem));
+        }
+
+        $prefix = $this->getPrefix($stateItem);
+        $suffix = $this->getSuffix($stateItem);
 
         if (filled($prefix)) {
             $state = $prefix . $state;
@@ -97,51 +104,114 @@ trait CanFormatState
         return $state;
     }
 
+    public function preventFormulaInjection(bool | Closure | null $condition = true): static
+    {
+        $this->shouldPreventFormulaInjection = $condition;
+
+        return $this;
+    }
+
     public function getFormattedState(): ?string
     {
         $state = $this->getState();
 
         if (! is_array($state)) {
-            return $this->formatState($state);
+            $state = $this->formatState($state);
+        } else {
+            $state = array_map($this->formatState(...), $state);
+
+            $state = $this->isListedAsJson()
+                ? json_encode($state)
+                : implode(', ', $state);
         }
 
-        $state = array_map($this->formatState(...), $state);
+        $state = ($state === null) ? null : (string) $state;
 
-        if ($this->isListedAsJson()) {
-            return json_encode($state);
+        if ($this->shouldPreventFormulaInjection()) {
+            // Security: Neutralize CSV/spreadsheet formula injection
+            // (CWE-1236) on the final written value by prefixing a
+            // single quote when it starts with a formula trigger.
+            $state = $this->sanitizeStateAgainstFormulaInjection($state);
         }
 
-        return implode(', ', $state);
+        return $state;
     }
 
-    public function getCharacterLimit(): ?int
+    protected function sanitizeStateAgainstFormulaInjection(?string $state): ?string
     {
-        return $this->evaluate($this->characterLimit);
+        if (($state === null) || ($state === '')) {
+            return $state;
+        }
+
+        // The empty-string check above guarantees `$state[0]` is a valid byte.
+        //
+        // A purely numeric string that begins with a sign, such as `-5` or `+42`,
+        // is interpreted by spreadsheet software as a number, not a formula, so it
+        // is safe to leave unescaped. This avoids corrupting legitimate values
+        // (e.g. negative numbers stored as strings). The leading-sign guard keeps
+        // this narrow: `is_numeric()` also accepts a leading tab or carriage return
+        // (e.g. "\t5"), which are formula triggers that must still be escaped.
+        if (in_array($state[0], ['-', '+'], strict: true) && is_numeric($state)) {
+            return $state;
+        }
+
+        // Security: These are the formula-triggering characters escaped by
+        // `League\Csv\EscapeFormula::FORMULA_STARTING_CHARS`, the CSV
+        // library's own protection. XLSX exports use OpenSpout, which has
+        // no equivalent, so the same set is applied at this shared value
+        // layer to cover both formats.
+        if (in_array($state[0], ['=', '+', '-', '@', "\t", "\r"], strict: true)) {
+            return "'" . $state;
+        }
+
+        return $state;
     }
 
-    public function getCharacterLimitEnd(): ?string
+    public function shouldPreventFormulaInjection(): bool
     {
-        return $this->evaluate($this->characterLimitEnd);
+        return (bool) $this->evaluate($this->shouldPreventFormulaInjection);
     }
 
-    public function getWordLimit(): ?int
+    public function getCharacterLimit(mixed $state): ?int
     {
-        return $this->evaluate($this->wordLimit);
+        return $this->evaluate($this->characterLimit, [
+            'state' => $state,
+        ]);
     }
 
-    public function getWordLimitEnd(): ?string
+    public function getCharacterLimitEnd(mixed $state): ?string
     {
-        return $this->evaluate($this->wordLimitEnd);
+        return $this->evaluate($this->characterLimitEnd, [
+            'state' => $state,
+        ]);
     }
 
-    public function getPrefix(): ?string
+    public function getWordLimit(mixed $state): ?int
     {
-        return $this->evaluate($this->prefix);
+        return $this->evaluate($this->wordLimit, [
+            'state' => $state,
+        ]);
     }
 
-    public function getSuffix(): ?string
+    public function getWordLimitEnd(mixed $state): ?string
     {
-        return $this->evaluate($this->suffix);
+        return $this->evaluate($this->wordLimitEnd, [
+            'state' => $state,
+        ]);
+    }
+
+    public function getPrefix(mixed $state): ?string
+    {
+        return $this->evaluate($this->prefix, [
+            'state' => $state,
+        ]);
+    }
+
+    public function getSuffix(mixed $state): ?string
+    {
+        return $this->evaluate($this->suffix, [
+            'state' => $state,
+        ]);
     }
 
     public function listAsJson(bool $condition = true): static

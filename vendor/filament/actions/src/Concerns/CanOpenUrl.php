@@ -47,6 +47,10 @@ trait CanOpenUrl
             return null;
         }
 
+        if (($this->hasAuthorizationNotification() || $this->hasAuthorizationTooltip()) && (! $this->isAuthorized())) {
+            return null;
+        }
+
         return $this->evaluate($this->url) ?? $this->getHasActionsLivewire()?->getDefaultActionUrl($this);
     }
 
@@ -58,5 +62,20 @@ trait CanOpenUrl
     public function shouldPostToUrl(): bool
     {
         return (bool) $this->evaluate($this->shouldPostToUrl);
+    }
+
+    public function hasUrl(): bool
+    {
+        return $this->url !== null;
+    }
+
+    public function hasShouldOpenUrlInNewTab(): bool
+    {
+        return $this->shouldOpenUrlInNewTab !== false;
+    }
+
+    public function hasShouldPostToUrl(): bool
+    {
+        return $this->shouldPostToUrl !== false;
     }
 }

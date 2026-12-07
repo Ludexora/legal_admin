@@ -2,18 +2,18 @@
 
 namespace Filament\Actions\Concerns;
 
+use AnourValar\EloquentSerialize\Facades\EloquentSerializeFacade;
 use Closure;
 use Filament\Actions\Action;
 use Filament\Actions\ExportAction;
 use Filament\Actions\ExportBulkAction;
 use Filament\Actions\Exports\Enums\Contracts\ExportFormat as ExportFormatInterface;
-use Filament\Actions\Exports\Enums\ExportFormat;
 use Filament\Actions\Exports\ExportColumn;
+use Filament\Actions\Exports\ExportDispatcher;
 use Filament\Actions\Exports\Exporter;
-use Filament\Actions\Exports\Jobs\CreateXlsxFile;
-use Filament\Actions\Exports\Jobs\ExportCompletion;
 use Filament\Actions\Exports\Jobs\PrepareCsvExport;
 use Filament\Actions\Exports\Models\Export;
+use Filament\Actions\Testing\ExportFake;
 use Filament\Actions\View\ActionsIconAlias;
 use Filament\Facades\Filament;
 use Filament\Forms;
@@ -23,18 +23,14 @@ use Filament\Schemas\Components\Fieldset;
 use Filament\Schemas\Components\Flex;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
-use Filament\Support\EloquentSerializer\EloquentSerializer;
 use Filament\Support\Enums\Size;
 use Filament\Support\Enums\Width;
 use Filament\Support\Facades\FilamentIcon;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Contracts\HasTable;
-use Illuminate\Bus\PendingBatch;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Foundation\Bus\PendingChain;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Number;
 use Livewire\Component;
 use LogicException;
@@ -61,7 +57,7 @@ trait CanExportRecords
      */
     protected array | Closure $options = [];
 
-    protected string | Closure | null $fileDisk = null;
+    protected string | Closure | null $fileDiskName = null;
 
     protected string | Closure | null $fileName = null;
 
@@ -74,7 +70,7 @@ trait CanExportRecords
 
     protected bool | Closure $hasColumnMapping = true;
 
-    protected bool | Closure $isEnablingVisibleTableColumnsByDefault = false;
+    protected bool | Closure $shouldEnableVisibleTableColumnsByDefault = false;
 
     protected string | Closure | null $authGuard = null;
 
@@ -109,10 +105,10 @@ trait CanExportRecords
                     ],
                 })
                 ->schema(function () use ($action): array {
-                    $isEnablingVisibleTableColumnsByDefault = $action->isEnablingVisibleTableColumnsByDefault();
-                    $visibleTableColumnNames = $isEnablingVisibleTableColumnsByDefault ? $action->getVisibleTableColumnNames() : [];
+                    $shouldEnableVisibleTableColumnsByDefault = $action->shouldEnableVisibleTableColumnsByDefault();
+                    $visibleTableColumnNames = $shouldEnableVisibleTableColumnsByDefault ? $action->getVisibleTableColumnNames() : [];
 
-                    $columns = $action->getExporter()::getColumns();
+                    $columns = $action->getExporter()::getVisibleColumns();
                     $hasMultipleToggleableColumns = count($columns) > 1;
 
                     return [
@@ -160,7 +156,7 @@ trait CanExportRecords
                                     ->label(__('filament-actions::export.modal.form.columns.form.is_enabled.label', ['column' => $column->getName()]))
                                     ->hiddenLabel()
                                     ->default(
-                                        $isEnablingVisibleTableColumnsByDefault
+                                        $shouldEnableVisibleTableColumnsByDefault
                                             ? (in_array($column->getName(), $visibleTableColumnNames) && $column->isEnabledByDefault())
                                             : $column->isEnabledByDefault()
                                     )
@@ -237,19 +233,19 @@ trait CanExportRecords
             $user = auth($authGuard)->user();
 
             if ($action->hasColumnMapping()) {
-                $columnMap = collect($exporter::getColumns())
+                $columnMap = collect($exporter::getVisibleColumns())
                     ->filter(fn (ExportColumn $column): bool => (bool) data_get($data['columnMap'], "{$column->getName()}.isEnabled", false))
                     ->mapWithKeys(fn (ExportColumn $column): array => [
                         $column->getName() => data_get($data['columnMap'], "{$column->getName()}.label", $column->getLabel()),
                     ])
                     ->all();
             } else {
-                $isEnablingVisibleTableColumnsByDefault = $action->isEnablingVisibleTableColumnsByDefault();
-                $visibleTableColumnNames = $isEnablingVisibleTableColumnsByDefault ? $action->getVisibleTableColumnNames() : [];
+                $shouldEnableVisibleTableColumnsByDefault = $action->shouldEnableVisibleTableColumnsByDefault();
+                $visibleTableColumnNames = $shouldEnableVisibleTableColumnsByDefault ? $action->getVisibleTableColumnNames() : [];
 
-                $columnMap = collect($exporter::getColumns())
+                $columnMap = collect($exporter::getVisibleColumns())
                     ->when(
-                        $isEnablingVisibleTableColumnsByDefault,
+                        $shouldEnableVisibleTableColumnsByDefault,
                         fn ($columns): Collection => $columns->filter(
                             fn (ExportColumn $column): bool => in_array($column->getName(), $visibleTableColumnNames) && $column->isEnabledByDefault(),
                         ),
@@ -280,22 +276,23 @@ trait CanExportRecords
                 options: $options,
             );
 
-            $export->file_disk = $action->getFileDisk() ?? $exporter->getFileDisk();
-            // Temporary save to obtain the sequence number of the export file.
-            $export->save();
+            $export->file_disk = $action->getFileDiskName() ?? $exporter->getFileDiskName();
+            $export->getConnection()->transaction(function () use ($action, $export, $exporter): void {
+                // Temporary save to obtain the sequence number of the export file.
+                $export->save();
+
+                $export->file_name = $action->getFileName($export) ?? $exporter->getFileName($export);
+                $export->getFilePath();
+                $export->save();
+            });
 
             // Delete the export directory to prevent data contamination
             // from previous exports with the same ID.
             $export->deleteFileDirectory();
 
-            $export->file_name = $action->getFileName($export) ?? $exporter->getFileName($export);
-            $export->save();
-
             $formats = $action->getFormats() ?? $exporter->getFormats();
-            $hasCsv = in_array(ExportFormat::Csv, $formats);
-            $hasXlsx = in_array(ExportFormat::Xlsx, $formats);
 
-            $serializedQuery = app(EloquentSerializer::class)->serialize($query);
+            $serializedQuery = EloquentSerializeFacade::serialize($query);
 
             $job = $action->getJob();
             $jobQueue = $exporter->getJobQueue();
@@ -307,53 +304,20 @@ trait CanExportRecords
             // are not serializable, such as binary columns.
             $export->unsetRelation('user');
 
-            $makeCreateXlsxFileJob = fn (): CreateXlsxFile => app(CreateXlsxFile::class, [
-                'export' => $export,
-                'columnMap' => $columnMap,
-                'options' => $options,
-            ]);
-
-            Bus::chain([
-                Bus::batch([app($job, [
-                    'export' => $export,
-                    'query' => $serializedQuery,
-                    'columnMap' => $columnMap,
-                    'options' => $options,
-                    'chunkSize' => $action->getChunkSize(),
-                    'records' => $records?->all(),
-                ])])
-                    ->allowFailures()
-                    ->when(
-                        filled($jobQueue),
-                        fn (PendingBatch $batch) => $batch->onQueue($jobQueue),
-                    )
-                    ->when(
-                        filled($jobConnection),
-                        fn (PendingBatch $batch) => $batch->onConnection($jobConnection),
-                    )
-                    ->when(
-                        filled($jobBatchName),
-                        fn (PendingBatch $batch) => $batch->name($jobBatchName),
-                    ),
-                ...(($hasXlsx && (! $hasCsv)) ? [$makeCreateXlsxFileJob()] : []),
-                app(ExportCompletion::class, [
-                    'authGuard' => $authGuard,
-                    'export' => $export,
-                    'columnMap' => $columnMap,
-                    'formats' => $formats,
-                    'options' => $options,
-                ]),
-                ...(($hasXlsx && $hasCsv) ? [$makeCreateXlsxFileJob()] : []),
-            ])
-                ->when(
-                    filled($jobQueue),
-                    fn (PendingChain $chain) => $chain->onQueue($jobQueue),
-                )
-                ->when(
-                    filled($jobConnection),
-                    fn (PendingChain $chain) => $chain->onConnection($jobConnection),
-                )
-                ->dispatch();
+            app(ExportDispatcher::class)->dispatch(
+                export: $export,
+                serializedQuery: $serializedQuery,
+                columnMap: $columnMap,
+                options: $options,
+                formats: $formats,
+                job: $job,
+                chunkSize: $action->getChunkSize(),
+                records: $records?->all(),
+                jobQueue: $jobQueue,
+                jobConnection: $jobConnection,
+                jobBatchName: $jobBatchName,
+                authGuard: $authGuard,
+            );
 
             if (
                 ($jobConnection === 'sync')
@@ -394,6 +358,15 @@ trait CanExportRecords
     public static function getDefaultName(): ?string
     {
         return 'export';
+    }
+
+    public static function fake(): ExportFake
+    {
+        $fake = app(ExportFake::class);
+
+        app()->instance(ExportDispatcher::class, $fake);
+
+        return $fake;
     }
 
     public function columnMappingColumns(int | Closure $columns): static
@@ -454,6 +427,9 @@ trait CanExportRecords
         return $this;
     }
 
+    /**
+     * @deprecated Override `Exporter::getCsvDelimiter()` instead. This method has no effect on exports.
+     */
     public function csvDelimiter(string | Closure | null $delimiter): static
     {
         $this->csvDelimiter = $delimiter;
@@ -507,14 +483,22 @@ trait CanExportRecords
 
     public function fileDisk(string | Closure | null $disk): static
     {
-        $this->fileDisk = $disk;
+        $this->fileDiskName = $disk;
 
         return $this;
     }
 
+    /**
+     * @deprecated Use `getFileDiskName()` instead.
+     */
     public function getFileDisk(): ?string
     {
-        return $this->evaluate($this->fileDisk);
+        return $this->getFileDiskName();
+    }
+
+    public function getFileDiskName(): ?string
+    {
+        return $this->evaluate($this->fileDiskName);
     }
 
     public function fileName(string | Closure | null $name): static
@@ -573,14 +557,22 @@ trait CanExportRecords
 
     public function enableVisibleTableColumnsByDefault(bool | Closure $condition = true): static
     {
-        $this->isEnablingVisibleTableColumnsByDefault = $condition;
+        $this->shouldEnableVisibleTableColumnsByDefault = $condition;
 
         return $this;
     }
 
+    /**
+     * @deprecated Use `shouldEnableVisibleTableColumnsByDefault()` instead.
+     */
     public function isEnablingVisibleTableColumnsByDefault(): bool
     {
-        return (bool) $this->evaluate($this->isEnablingVisibleTableColumnsByDefault);
+        return $this->shouldEnableVisibleTableColumnsByDefault();
+    }
+
+    public function shouldEnableVisibleTableColumnsByDefault(): bool
+    {
+        return (bool) $this->evaluate($this->shouldEnableVisibleTableColumnsByDefault);
     }
 
     public function authGuard(string | Closure | null $authGuard): static

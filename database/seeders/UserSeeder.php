@@ -11,11 +11,20 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
+        $email = env('ADMIN_EMAIL');
+        $password = env('ADMIN_PASSWORD');
+        if (! $email || ! $password) {
+            if (app()->environment('production')) {
+                throw new \RuntimeException('ADMIN_EMAIL and ADMIN_PASSWORD are required before seeding production.');
+            }
+            $this->command?->warn('Skipping admin user: ADMIN_EMAIL or ADMIN_PASSWORD is not set.');
+            return;
+        }
         User::firstOrCreate(
-            ['email' => env('ADMIN_EMAIL', 'admin@ludexora.live')],
+            ['email' => $email],
             [
                 'name'     => env('ADMIN_NAME', 'Admin'),
-                'password' => env('ADMIN_PASSWORD', '2021@Uni'),
+                'password' => $password,
                 'is_admin' => true,
             ]
         );

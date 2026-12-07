@@ -2,10 +2,10 @@
 
 namespace Filament\Actions\Exports\Jobs;
 
+use AnourValar\EloquentSerialize\Facades\EloquentSerializeFacade;
 use Carbon\CarbonInterface;
 use Filament\Actions\Exports\Exporter;
 use Filament\Actions\Exports\Models\Export;
-use Filament\Support\EloquentSerializer\EloquentSerializer;
 use Illuminate\Bus\Batchable;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Auth\Authenticatable;
@@ -17,7 +17,8 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\DB;
 use League\Csv\Writer;
-use SplTempFileObject;
+use League\Flysystem\UnableToWriteFile;
+use LogicException;
 use Throwable;
 
 class ExportCsv implements ShouldQueue
@@ -61,6 +62,11 @@ class ExportCsv implements ShouldQueue
         return $this->exporter->getJobMiddleware();
     }
 
+    public function getExport(): Export
+    {
+        return $this->export;
+    }
+
     public function handle(): void
     {
         if ($this->batch()?->cancelled()) {
@@ -70,62 +76,84 @@ class ExportCsv implements ShouldQueue
         /** @var Authenticatable $user */
         $user = $this->export->user;
 
-        auth()->setUser($user);
+        $guard = auth()->guard();
+        $previousUser = $guard->user();
 
-        $processedRows = 0;
-        $successfulRows = 0;
-
-        $csv = Writer::from(new SplTempFileObject);
-        $csv->setDelimiter($this->exporter::getCsvDelimiter());
-
-        $query = app(EloquentSerializer::class)->unserialize($this->query);
-
-        foreach ($this->exporter->getCachedColumns() as $column) {
-            $column->applyRelationshipAggregates($query);
-            $column->applyEagerLoading($query);
+        if ((! $previousUser) && (! method_exists($guard, 'forgetUser'))) {
+            throw new LogicException('The export auth guard must implement [forgetUser()] to restore its guest state.');
         }
 
-        foreach ($query->find($this->records) as $record) {
-            try {
-                $csv->insertOne(($this->exporter)($record));
+        try {
+            $guard->setUser($user);
 
-                $successfulRows++;
-            } catch (Throwable $exception) {
-                report($exception);
+            $processedRows = 0;
+            $successfulRows = 0;
+
+            $csv = Writer::fromString();
+            $csv->setEscape('');
+            $csv->setDelimiter($this->exporter::getCsvDelimiter());
+
+            $query = EloquentSerializeFacade::unserialize($this->query);
+
+            // Pagination was already applied when selecting the record keys for this job.
+            $query->getQuery()->limit = null;
+            $query->getQuery()->offset = null;
+
+            foreach ($this->exporter->getCachedColumns() as $column) {
+                $column->applyRelationshipAggregates($query);
+                $column->applyEagerLoading($query);
             }
 
-            $processedRows++;
+            foreach ($query->find($this->records) as $record) {
+                try {
+                    $csv->insertOne(($this->exporter)($record));
+
+                    $successfulRows++;
+                } catch (Throwable $exception) {
+                    report($exception);
+                }
+
+                $processedRows++;
+            }
+
+            $filePath = $this->export->getFileDirectory() . DIRECTORY_SEPARATOR . str_pad(strval($this->page), 16, '0', STR_PAD_LEFT) . '.csv';
+
+            DB::transaction(function () use ($csv, $filePath, $processedRows, $successfulRows): void {
+                $this->export::query()
+                    ->whereKey($this->export->getKey())
+                    ->lockForUpdate()
+                    ->update([
+                        'processed_rows' => new Expression('processed_rows + ' . $processedRows),
+                        'successful_rows' => new Expression('successful_rows + ' . $successfulRows),
+                    ]);
+
+                $this->export::query()
+                    ->whereKey($this->export->getKey())
+                    ->whereColumn('processed_rows', '>', 'total_rows')
+                    ->lockForUpdate()
+                    ->update([
+                        'processed_rows' => new Expression('total_rows'),
+                    ]);
+
+                $this->export::query()
+                    ->whereKey($this->export->getKey())
+                    ->whereColumn('successful_rows', '>', 'total_rows')
+                    ->lockForUpdate()
+                    ->update([
+                        'successful_rows' => new Expression('total_rows'),
+                    ]);
+
+                if (! $this->export->getFileDisk()->put($filePath, $csv->toString(), Filesystem::VISIBILITY_PRIVATE)) {
+                    throw UnableToWriteFile::atLocation($filePath);
+                }
+            });
+        } finally {
+            if ($previousUser) {
+                $guard->setUser($previousUser);
+            } else {
+                $guard->forgetUser();
+            }
         }
-
-        $filePath = $this->export->getFileDirectory() . DIRECTORY_SEPARATOR . str_pad(strval($this->page), 16, '0', STR_PAD_LEFT) . '.csv';
-
-        DB::transaction(function () use ($csv, $filePath, $processedRows, $successfulRows): void {
-            $this->export::query()
-                ->whereKey($this->export->getKey())
-                ->lockForUpdate()
-                ->update([
-                    'processed_rows' => new Expression('processed_rows + ' . $processedRows),
-                    'successful_rows' => new Expression('successful_rows + ' . $successfulRows),
-                ]);
-
-            $this->export::query()
-                ->whereKey($this->export->getKey())
-                ->whereColumn('processed_rows', '>', 'total_rows')
-                ->lockForUpdate()
-                ->update([
-                    'processed_rows' => new Expression('total_rows'),
-                ]);
-
-            $this->export::query()
-                ->whereKey($this->export->getKey())
-                ->whereColumn('successful_rows', '>', 'total_rows')
-                ->lockForUpdate()
-                ->update([
-                    'successful_rows' => new Expression('total_rows'),
-                ]);
-
-            $this->export->getFileDisk()->put($filePath, $csv->toString(), Filesystem::VISIBILITY_PRIVATE);
-        });
     }
 
     public function retryUntil(): ?CarbonInterface

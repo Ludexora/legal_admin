@@ -35,4 +35,18 @@ return [
         ],
     ],
 
+    'internal_api' => [
+        'token' => env('API_TOKEN'),
+    ],
+
+    'rag' => [
+        'url' => env('RAG_URL', 'http://rag:8000'),
+        'token' => env('RAG_TOKEN'),
+    ],
+
+    'anthropic' => [
+        'key' => env('ANTHROPIC_API_KEY'),
+        'model' => env('ANTHROPIC_MODEL', 'claude-opus-4-8'),
+    ],
+
 ];

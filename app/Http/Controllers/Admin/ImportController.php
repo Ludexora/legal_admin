@@ -10,6 +10,8 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class ImportController extends Controller
@@ -28,7 +30,7 @@ class ImportController extends Controller
         ]);
 
         $pdfPath = $request->file('pdf_file')->store('imports', 'local');
-        $fullPath = storage_path('app/' . $pdfPath);
+        $fullPath = Storage::disk('local')->path($pdfPath);
 
         // Extract text from PDF using pdftotext if available, otherwise read raw
         $text = $this->extractPdfText($fullPath);
@@ -50,19 +52,20 @@ class ImportController extends Controller
 
     private function extractPdfText(string $path): string
     {
-        if (function_exists('exec')) {
-            $escaped = escapeshellarg($path);
-            $output = shell_exec("pdftotext {$escaped} - 2>/dev/null");
-            if ($output) {
-                return $output;
-            }
+        $command = sprintf('pdftotext -layout %s - 2>&1', escapeshellarg($path));
+        $output = shell_exec($command);
+        if (is_string($output) && trim($output) !== '') {
+            return $output;
         }
-        return file_get_contents($path) ?: '';
+        throw ValidationException::withMessages(['pdf_file' => 'The PDF could not be converted to text. Ensure it contains searchable text.']);
     }
 
     private function callClaudeApi(string $text): array
     {
         $apiKey = config('services.anthropic.key');
+        if (! is_string($apiKey) || $apiKey === '') {
+            throw ValidationException::withMessages(['pdf_file' => 'Anthropic is not configured.']);
+        }
 
         $systemPrompt = <<<'PROMPT'
 You are a legal document parser. Extract the structure of the uploaded Sri Lankan Act into strict JSON.
@@ -93,8 +96,8 @@ PROMPT;
             'x-api-key' => $apiKey,
             'anthropic-version' => '2023-06-01',
             'content-type' => 'application/json',
-        ])->post('https://api.anthropic.com/v1/messages', [
-            'model' => 'claude-opus-4-8',
+        ])->connectTimeout(10)->timeout(180)->retry(2, 500, throw: false)->post('https://api.anthropic.com/v1/messages', [
+            'model' => config('services.anthropic.model'),
             'max_tokens' => 8000,
             'system' => $systemPrompt,
             'messages' => [
@@ -102,7 +105,15 @@ PROMPT;
             ],
         ]);
 
-        $content = $response->json('content.0.text', '{}');
-        return json_decode($content, true) ?? [];
+        if ($response->failed()) {
+            report(new \RuntimeException('Anthropic PDF parsing request failed with HTTP '.$response->status()));
+            throw ValidationException::withMessages(['pdf_file' => 'The document parser is temporarily unavailable.']);
+        }
+        $content = (string) $response->json('content.0.text', '{}');
+        $decoded = json_decode($content, true);
+        if (! is_array($decoded)) {
+            throw ValidationException::withMessages(['pdf_file' => 'The document parser returned an invalid response.']);
+        }
+        return $decoded;
     }
 }

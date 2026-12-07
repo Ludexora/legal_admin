@@ -14,6 +14,9 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 
+/**
+ * @deprecated Use `CompleteExport` instead.
+ */
 class ExportCompletion implements ShouldQueue
 {
     use Dispatchable;
@@ -45,6 +48,11 @@ class ExportCompletion implements ShouldQueue
             $this->columnMap,
             $this->options,
         );
+    }
+
+    public function getExport(): Export
+    {
+        return $this->export;
     }
 
     public function handle(): void

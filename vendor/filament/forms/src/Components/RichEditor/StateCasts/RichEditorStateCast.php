@@ -3,8 +3,10 @@
 namespace Filament\Forms\Components\RichEditor\StateCasts;
 
 use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\RichEditor\RichEditorDocumentNormalizer;
 use Filament\Schemas\Components\StateCasts\Contracts\StateCast;
 use Illuminate\Contracts\Support\Htmlable;
+use Throwable;
 use Tiptap\Editor;
 
 class RichEditorStateCast implements StateCast
@@ -19,10 +21,10 @@ class RichEditorStateCast implements StateCast
     public function get(mixed $state): string | array
     {
         $editor = $this->richEditor->getTipTapEditor()
-            ->setContent($state ?? [
+            ->setContent(app(RichEditorDocumentNormalizer::class)($state ?? [
                 'type' => 'doc',
                 'content' => [],
-            ]);
+            ]));
 
         if ($this->richEditor->getFileAttachmentsVisibility() === 'private') {
             $editor->descendants(function (object &$node): void {
@@ -42,19 +44,21 @@ class RichEditorStateCast implements StateCast
             });
         }
 
-        if ($this->richEditor->getCustomBlocks()) {
-            $editor->descendants(function (object &$node): void {
-                if ($node->type !== 'customBlock') {
-                    return;
-                }
+        $editor->descendants(function (object &$node): void {
+            if ($node->type !== 'customBlock') {
+                return;
+            }
 
-                unset($node->attrs->label);
-                unset($node->attrs->preview);
-                unset($node->attrs->shouldApplyProseStylingToPreview);
-            });
-        }
+            unset($node->attrs->label);
+            unset($node->attrs->preview);
+            unset($node->attrs->shouldApplyProseStylingToPreview);
+        });
 
-        return $editor->{$this->richEditor->isJson() ? 'getDocument' : 'getHtml'}();
+        $this->normalizeMentionAttributes($editor);
+
+        $html = $this->getHtmlOrResetDocument($editor);
+
+        return $this->richEditor->isJson() ? $editor->getDocument() : $html;
     }
 
     /**
@@ -70,7 +74,7 @@ class RichEditorStateCast implements StateCast
         $originalFileAttachmentPaths = $shouldPreventTampering ? $this->richEditor->getOriginalFileAttachmentPaths() : [];
 
         $editor = $this->richEditor->getTipTapEditor()
-            ->setContent($state ?? [
+            ->setContent(app(RichEditorDocumentNormalizer::class)($state ?? [
                 'type' => 'doc',
                 'content' => [
                     [
@@ -78,7 +82,7 @@ class RichEditorStateCast implements StateCast
                         'content' => [],
                     ],
                 ],
-            ])
+            ]))
             ->descendants(function (object &$node) use ($shouldPreventTampering, $originalFileAttachmentPaths): void {
                 if ($node->type !== 'image') {
                     return;
@@ -94,59 +98,88 @@ class RichEditorStateCast implements StateCast
                     return;
                 }
 
-                $node->attrs->src = $this->richEditor->getFileAttachmentUrl($node->attrs->id) ?? $this->richEditor->getFileAttachmentUrlFromAnotherRecord($node->attrs->id) ?? $node->attrs->src ?? null;
+                $node->attrs->src = $this->richEditor->getFileAttachmentUrl($node->attrs->id)
+                    ?? $this->richEditor->getFileAttachmentUrlFromAnotherRecord($node->attrs->id)
+                    ?? ($this->richEditor->getFileAttachmentProvider() ? null : ($node->attrs->src ?? null));
             });
 
-        if ($this->richEditor->getCustomBlocks()) {
-            $editor->descendants(function (object &$node): void {
-                if ($node->type !== 'customBlock') {
-                    return;
-                }
+        $editor->descendants(function (object &$node): void {
+            if ($node->type !== 'customBlock') {
+                return;
+            }
 
-                $block = $this->richEditor->getCustomBlock($node->attrs->id);
+            unset($node->attrs->label);
+            unset($node->attrs->preview);
+            unset($node->attrs->shouldApplyProseStylingToPreview);
 
-                if (blank($block)) {
-                    return;
-                }
+            if (blank($node->attrs->id ?? null)) {
+                return;
+            }
 
-                $nodeConfig = json_decode(json_encode($node->attrs->config ?? []), associative: true);
+            $block = $this->richEditor->getCustomBlock($node->attrs->id);
 
-                $node->attrs->label = $block::getPreviewLabel($nodeConfig);
-                $node->attrs->preview = base64_encode($block::toPreviewHtml($nodeConfig));
-                $node->attrs->shouldApplyProseStylingToPreview = $block::shouldApplyProseStylingToPreview($nodeConfig);
-            });
-        }
+            if (blank($block)) {
+                return;
+            }
 
+            $nodeConfiguration = json_decode(json_encode($node->attrs->config ?? []), associative: true);
+            $nodeConfiguration = is_array($nodeConfiguration) ? $nodeConfiguration : [];
+
+            $node->attrs->label = $block::getPreviewLabel($nodeConfiguration);
+            $node->attrs->preview = base64_encode($block::toPreviewHtml($nodeConfiguration));
+            $node->attrs->shouldApplyProseStylingToPreview = $block::shouldApplyProseStylingToPreview($nodeConfiguration);
+        });
+
+        $this->normalizeMentionAttributes($editor);
         $this->hydrateMentionLabels($editor);
-        $this->normalizeListItemContent($editor);
+
+        $this->getHtmlOrResetDocument($editor);
 
         return $editor->getDocument();
     }
 
-    /**
-     * https://github.com/filamentphp/filament/issues/19529
-     */
-    protected function normalizeListItemContent(Editor $editor): void
+    private function getHtmlOrResetDocument(Editor $editor): string
     {
-        $editor->descendants(function (object &$node): void {
-            if ($node->type !== 'listItem') {
+        try {
+            // TipTap serializes a copy, leaving valid JSON and extension attributes unchanged.
+            return $editor->getHTML();
+        } catch (Throwable) {
+            $editor->setContent(['type' => 'doc', 'content' => []]);
+
+            return '';
+        }
+    }
+
+    /**
+     * @internal Never call or override this method. It is not part of the public API and may change in minor and patch releases.
+     */
+    protected function normalizeMentionAttributes(Editor $editor): void
+    {
+        $extraAttributesByTriggerCharacter = [];
+
+        foreach ($this->richEditor->getMentionProviders() as $provider) {
+            $extraAttributesByTriggerCharacter[$provider->getTriggerCharacter()] ??= $provider->getExtraAttributes();
+        }
+
+        $editor->descendants(function (object &$node) use ($extraAttributesByTriggerCharacter): void {
+            if ($node->type !== 'mention') {
                 return;
             }
 
-            if (! isset($node->content) || ! is_array($node->content)) {
-                return;
+            $node->attrs ??= (object) [];
+
+            $triggerCharacter = $node->attrs->char ?? '@';
+
+            if (! is_string($triggerCharacter)) {
+                unset($node->attrs->char);
+                $triggerCharacter = '@';
             }
 
-            $firstChild = $node->content[0] ?? null;
+            $node->attrs->extra = isset($extraAttributesByTriggerCharacter[$triggerCharacter])
+                ? (object) $extraAttributesByTriggerCharacter[$triggerCharacter]
+                : null;
 
-            if (! $firstChild || $firstChild->type !== 'text') {
-                return;
-            }
-
-            $node->content = [(object) [
-                'type' => 'paragraph',
-                'content' => $node->content,
-            ]];
+            unset($node->attrs->href);
         });
     }
 
@@ -158,52 +191,52 @@ class RichEditorStateCast implements StateCast
             return;
         }
 
-        $mentionsByChar = [];
+        $mentionsByTriggerCharacter = [];
 
-        $editor->descendants(function (object &$node) use (&$mentionsByChar): void {
+        $editor->descendants(function (object &$node) use (&$mentionsByTriggerCharacter): void {
             if ($node->type !== 'mention') {
                 return;
             }
 
-            $char = $node->attrs->char ?? '@';
+            $triggerCharacter = $node->attrs->char ?? '@';
             $id = $node->attrs->id ?? null;
 
             if (blank($id)) {
                 return;
             }
 
-            $mentionsByChar[$char][] = (string) $id;
+            $mentionsByTriggerCharacter[$triggerCharacter][] = (string) $id;
         });
 
-        if (blank($mentionsByChar)) {
+        if (blank($mentionsByTriggerCharacter)) {
             return;
         }
 
-        $labelsByChar = [];
+        $labelsByTriggerCharacter = [];
 
-        foreach ($mentionsByChar as $char => $ids) {
+        foreach ($mentionsByTriggerCharacter as $triggerCharacter => $ids) {
             foreach ($mentionProviders as $provider) {
-                if ($provider->getChar() === $char) {
-                    $labelsByChar[$char] = $provider->getLabels(array_unique($ids));
+                if ($provider->getTriggerCharacter() === $triggerCharacter) {
+                    $labelsByTriggerCharacter[$triggerCharacter] = $provider->getLabels(array_unique($ids));
 
                     break;
                 }
             }
         }
 
-        $editor->descendants(function (object &$node) use ($labelsByChar): void {
+        $editor->descendants(function (object &$node) use ($labelsByTriggerCharacter): void {
             if ($node->type !== 'mention') {
                 return;
             }
 
-            $char = $node->attrs->char ?? '@';
+            $triggerCharacter = $node->attrs->char ?? '@';
             $id = $node->attrs->id ?? null;
 
             if (blank($id)) {
                 return;
             }
 
-            $node->attrs->label = $labelsByChar[$char][(string) $id] ?? '';
+            $node->attrs->label = $labelsByTriggerCharacter[$triggerCharacter][(string) $id] ?? '';
         });
     }
 }

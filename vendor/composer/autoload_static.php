@@ -9,38 +9,28 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
     public static $files = array (
         '6e3fae29631ef280660b3cdad06f25a8' => __DIR__ . '/..' . '/symfony/deprecation-contracts/function.php',
         '0e6d7bf4a5811bfa5cf40c5ccd6fae6a' => __DIR__ . '/..' . '/symfony/polyfill-mbstring/bootstrap.php',
-        '320cde22f66dd4f5d3fd621d3e88b98f' => __DIR__ . '/..' . '/symfony/polyfill-ctype/bootstrap.php',
         'e69f7f6ee287b969198c3c9d6777bd38' => __DIR__ . '/..' . '/symfony/polyfill-intl-normalizer/bootstrap.php',
+        '320cde22f66dd4f5d3fd621d3e88b98f' => __DIR__ . '/..' . '/symfony/polyfill-ctype/bootstrap.php',
         '8825ede83f2f289127722d4e842cf7e8' => __DIR__ . '/..' . '/symfony/polyfill-intl-grapheme/bootstrap.php',
         'b6b991a57620e2fb6b2f66f03fe9ddc2' => __DIR__ . '/..' . '/symfony/string/Resources/functions.php',
+        'a4a119a56e50fbb293281d9a48007e0e' => __DIR__ . '/..' . '/symfony/polyfill-php80/bootstrap.php',
         '667aeda72477189d0494fecd327c3641' => __DIR__ . '/..' . '/symfony/var-dumper/Resources/functions/dump.php',
         '606a39d89246991a373564698c2d8383' => __DIR__ . '/..' . '/symfony/polyfill-php85/bootstrap.php',
+        'f598d06aa772fa33d905e87be6398fb1' => __DIR__ . '/..' . '/symfony/polyfill-intl-idn/bootstrap.php',
         '47e1160838b5e5a10346ac4084b58c23' => __DIR__ . '/..' . '/laravel/prompts/src/helpers.php',
+        '662a729f963d39afe703c9d9b7ab4a8c' => __DIR__ . '/..' . '/symfony/polyfill-php83/bootstrap.php',
         '29ffe97919493792170d47eb03a68da9' => __DIR__ . '/..' . '/blade-ui-kit/blade-icons/src/helpers.php',
         '40275907c8566c390185147049ef6e5d' => __DIR__ . '/..' . '/livewire/livewire/src/helpers.php',
         '2c620c99f96a2b964346b45a4d1d1e64' => __DIR__ . '/..' . '/spatie/invade/src/functions.php',
         'e125f489d647ae664b0af7b573079de7' => __DIR__ . '/..' . '/filament/support/src/helpers.php',
-        '9e4824c5afbdc1482b6025ce3d4dfde8' => __DIR__ . '/..' . '/league/csv/src/functions_include.php',
-        '9261e07cd92c53dcc971c7c88c176c04' => __DIR__ . '/..' . '/danharrin/date-format-converter/src/helpers.php',
-        '9720327d09ed9a4ba00c9b5071b71c7d' => __DIR__ . '/..' . '/danharrin/date-format-converter/src/standards.php',
-        'b6ec61354e97f32c0ae683041c78392a' => __DIR__ . '/..' . '/scrivo/highlight.php/HighlightUtilities/functions.php',
-        'f598d06aa772fa33d905e87be6398fb1' => __DIR__ . '/..' . '/symfony/polyfill-intl-idn/bootstrap.php',
-        '2ad94ea6f6f6013119e9abcf4e302a08' => __DIR__ . '/..' . '/filament/forms/src/helpers.php',
-        'a4a119a56e50fbb293281d9a48007e0e' => __DIR__ . '/..' . '/symfony/polyfill-php80/bootstrap.php',
-        '662a729f963d39afe703c9d9b7ab4a8c' => __DIR__ . '/..' . '/symfony/polyfill-php83/bootstrap.php',
         '35a6ad97d21e794e7e22a17d806652e4' => __DIR__ . '/..' . '/nunomaduro/termwind/src/Functions.php',
         '7b11c4dc42b3b3023073cb14e519683c' => __DIR__ . '/..' . '/ralouphie/getallheaders/src/getallheaders.php',
-        '6d4419a22bfb72a20b561583f68f48b3' => __DIR__ . '/..' . '/filament/notifications/src/Testing/helpers.php',
         '2203a247e6fda86070a5e4e07aed533a' => __DIR__ . '/..' . '/symfony/clock/Resources/now.php',
         '09f6b20656683369174dd6fa83b7e5fb' => __DIR__ . '/..' . '/symfony/polyfill-uuid/bootstrap.php',
         'a1105708a18b76903365ca1c4aa61b02' => __DIR__ . '/..' . '/symfony/translation/Resources/functions.php',
         '37a3dc5111fe8f707ab4c132ef1dbc62' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/functions_include.php',
-        '6124b4c8570aa390c21fafd04a26c69f' => __DIR__ . '/..' . '/myclabs/deep-copy/src/DeepCopy/deep_copy.php',
-        '801c31d8ed748cfa537fa45402288c95' => __DIR__ . '/..' . '/psy/psysh/src/functions.php',
         'e39a8b23c42d4e1452234d762b03835a' => __DIR__ . '/..' . '/ramsey/uuid/src/functions.php',
         '9d2b9fc6db0f153a0a149fefb182415e' => __DIR__ . '/..' . '/symfony/polyfill-php84/bootstrap.php',
-        '89e9938b64b06cc502d7ceca69a380fe' => __DIR__ . '/..' . '/filament/filament/src/global_helpers.php',
-        'ebb446bb6d02e998480945fbbb73dc64' => __DIR__ . '/..' . '/filament/filament/src/helpers.php',
         '476ca15b8d69b04665cd879be9cb4c68' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Collections/functions.php',
         '265b4faa2b3a9766332744949e83bf97' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Collections/helpers.php',
         'c7a3c339e7e14b60e06a2d7fcce9476b' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Events/functions.php',
@@ -50,6 +40,16 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         '91892b814db86b8442ad76273bb7aec5' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Reflection/helpers.php',
         '493c6aea52f6009bab023b26c21a386a' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Support/functions.php',
         '58571171fd5812e6e447dce228f52f4d' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Support/helpers.php',
+        '9e4824c5afbdc1482b6025ce3d4dfde8' => __DIR__ . '/..' . '/league/csv/src/functions_include.php',
+        '9261e07cd92c53dcc971c7c88c176c04' => __DIR__ . '/..' . '/danharrin/date-format-converter/src/helpers.php',
+        '9720327d09ed9a4ba00c9b5071b71c7d' => __DIR__ . '/..' . '/danharrin/date-format-converter/src/standards.php',
+        'b6ec61354e97f32c0ae683041c78392a' => __DIR__ . '/..' . '/scrivo/highlight.php/HighlightUtilities/functions.php',
+        '2ad94ea6f6f6013119e9abcf4e302a08' => __DIR__ . '/..' . '/filament/forms/src/helpers.php',
+        '6d4419a22bfb72a20b561583f68f48b3' => __DIR__ . '/..' . '/filament/notifications/src/Testing/helpers.php',
+        '6124b4c8570aa390c21fafd04a26c69f' => __DIR__ . '/..' . '/myclabs/deep-copy/src/DeepCopy/deep_copy.php',
+        '801c31d8ed748cfa537fa45402288c95' => __DIR__ . '/..' . '/psy/psysh/src/functions.php',
+        '89e9938b64b06cc502d7ceca69a380fe' => __DIR__ . '/..' . '/filament/filament/src/global_helpers.php',
+        'ebb446bb6d02e998480945fbbb73dc64' => __DIR__ . '/..' . '/filament/filament/src/helpers.php',
         'c72349b1fe8d0deeedd3a52e8aa814d8' => __DIR__ . '/..' . '/mockery/mockery/library/helpers.php',
         'ce9671a430e4846b44e1c68c7611f9f5' => __DIR__ . '/..' . '/mockery/mockery/library/Mockery.php',
         'a1cfe24d14977df6878b9bf804af2d1c' => __DIR__ . '/..' . '/nunomaduro/collision/src/Adapters/Phpunit/Autoload.php',
@@ -57,27 +57,27 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
     );
 
     public static $prefixLengthsPsr4 = array (
-        'v' => 
+        'v' =>
         array (
             'voku\\' => 5,
         ),
-        'c' => 
+        'c' =>
         array (
             'chillerlan\\Settings\\' => 20,
             'chillerlan\\QRCode\\' => 18,
         ),
-        'W' => 
+        'W' =>
         array (
             'Whoops\\' => 7,
         ),
-        'T' => 
+        'T' =>
         array (
             'Tiptap\\' => 7,
             'TijsVerkoyen\\CssToInlineStyles\\' => 31,
             'Tests\\' => 6,
             'Termwind\\' => 9,
         ),
-        'S' => 
+        'S' =>
         array (
             'Symfony\\Polyfill\\Uuid\\' => 22,
             'Symfony\\Polyfill\\Php85\\' => 23,
@@ -114,14 +114,14 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
             'Spatie\\LaravelPackageTools\\' => 27,
             'Spatie\\Invade\\' => 14,
         ),
-        'R' => 
+        'R' =>
         array (
             'RyanChandler\\BladeCaptureDirective\\Database\\Factories\\' => 54,
             'RyanChandler\\BladeCaptureDirective\\' => 35,
             'Ramsey\\Uuid\\' => 12,
             'Ramsey\\Collection\\' => 18,
         ),
-        'P' => 
+        'P' =>
         array (
             'Psy\\' => 4,
             'Psr\\SimpleCache\\' => 16,
@@ -138,22 +138,22 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
             'PhpOption\\' => 10,
             'ParagonIE\\ConstantTime\\' => 23,
         ),
-        'O' => 
+        'O' =>
         array (
             'OpenSpout\\' => 10,
         ),
-        'N' => 
+        'N' =>
         array (
             'NunoMaduro\\Collision\\' => 21,
             'Nette\\' => 6,
         ),
-        'M' => 
+        'M' =>
         array (
             'Monolog\\' => 8,
             'Mockery\\' => 8,
             'Masterminds\\' => 12,
         ),
-        'L' => 
+        'L' =>
         array (
             'Livewire\\' => 9,
             'League\\Uri\\' => 11,
@@ -170,16 +170,16 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
             'Laravel\\Prompts\\' => 16,
             'Laravel\\Pail\\' => 13,
         ),
-        'K' => 
+        'K' =>
         array (
             'Kirschbaum\\PowerJoins\\' => 22,
         ),
-        'I' => 
+        'I' =>
         array (
             'Illuminate\\Support\\' => 19,
             'Illuminate\\' => 11,
         ),
-        'G' => 
+        'G' =>
         array (
             'GuzzleHttp\\UriTemplate\\' => 23,
             'GuzzleHttp\\Psr7\\' => 16,
@@ -187,7 +187,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
             'GuzzleHttp\\' => 11,
             'GrahamCampbell\\ResultType\\' => 26,
         ),
-        'F' => 
+        'F' =>
         array (
             'Fruitcake\\Cors\\' => 15,
             'Filament\\Widgets\\' => 17,
@@ -202,11 +202,11 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
             'Filament\\' => 9,
             'Faker\\' => 6,
         ),
-        'E' => 
+        'E' =>
         array (
             'Egulias\\EmailValidator\\' => 23,
         ),
-        'D' => 
+        'D' =>
         array (
             'Dotenv\\' => 7,
             'Doctrine\\Inflector\\' => 19,
@@ -218,514 +218,529 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
             'DanHarrin\\LivewireRateLimiting\\' => 31,
             'DanHarrin\\DateFormatConverter\\' => 30,
         ),
-        'C' => 
+        'C' =>
         array (
             'Cron\\' => 5,
+            'Composer\\Pcre\\' => 14,
+            'Composer\\ClassMapGenerator\\' => 27,
             'Carbon\\Doctrine\\' => 16,
             'Carbon\\' => 7,
         ),
-        'B' => 
+        'B' =>
         array (
             'Brick\\Math\\' => 11,
             'BladeUI\\Icons\\' => 14,
             'BladeUI\\Heroicons\\' => 18,
         ),
-        'A' => 
+        'A' =>
         array (
             'App\\' => 4,
+            'AnourValar\\EloquentSerialize\\' => 29,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'voku\\' => 
+        'voku\\' =>
         array (
             0 => __DIR__ . '/..' . '/voku/portable-ascii/src/voku',
         ),
-        'chillerlan\\Settings\\' => 
+        'chillerlan\\Settings\\' =>
         array (
             0 => __DIR__ . '/..' . '/chillerlan/php-settings-container/src',
         ),
-        'chillerlan\\QRCode\\' => 
+        'chillerlan\\QRCode\\' =>
         array (
             0 => __DIR__ . '/..' . '/chillerlan/php-qrcode/src',
         ),
-        'Whoops\\' => 
+        'Whoops\\' =>
         array (
             0 => __DIR__ . '/..' . '/filp/whoops/src/Whoops',
         ),
-        'Tiptap\\' => 
+        'Tiptap\\' =>
         array (
             0 => __DIR__ . '/..' . '/ueberdosis/tiptap-php/src',
         ),
-        'TijsVerkoyen\\CssToInlineStyles\\' => 
+        'TijsVerkoyen\\CssToInlineStyles\\' =>
         array (
             0 => __DIR__ . '/..' . '/tijsverkoyen/css-to-inline-styles/src',
         ),
-        'Tests\\' => 
+        'Tests\\' =>
         array (
             0 => __DIR__ . '/../..' . '/tests',
         ),
-        'Termwind\\' => 
+        'Termwind\\' =>
         array (
             0 => __DIR__ . '/..' . '/nunomaduro/termwind/src',
         ),
-        'Symfony\\Polyfill\\Uuid\\' => 
+        'Symfony\\Polyfill\\Uuid\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-uuid',
         ),
-        'Symfony\\Polyfill\\Php85\\' => 
+        'Symfony\\Polyfill\\Php85\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-php85',
         ),
-        'Symfony\\Polyfill\\Php84\\' => 
+        'Symfony\\Polyfill\\Php84\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-php84',
         ),
-        'Symfony\\Polyfill\\Php83\\' => 
+        'Symfony\\Polyfill\\Php83\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-php83',
         ),
-        'Symfony\\Polyfill\\Php80\\' => 
+        'Symfony\\Polyfill\\Php80\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-php80',
         ),
-        'Symfony\\Polyfill\\Mbstring\\' => 
+        'Symfony\\Polyfill\\Mbstring\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-mbstring',
         ),
-        'Symfony\\Polyfill\\Intl\\Normalizer\\' => 
+        'Symfony\\Polyfill\\Intl\\Normalizer\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-intl-normalizer',
         ),
-        'Symfony\\Polyfill\\Intl\\Idn\\' => 
+        'Symfony\\Polyfill\\Intl\\Idn\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-intl-idn',
         ),
-        'Symfony\\Polyfill\\Intl\\Grapheme\\' => 
+        'Symfony\\Polyfill\\Intl\\Grapheme\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-intl-grapheme',
         ),
-        'Symfony\\Polyfill\\Ctype\\' => 
+        'Symfony\\Polyfill\\Ctype\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-ctype',
         ),
-        'Symfony\\Contracts\\Translation\\' => 
+        'Symfony\\Contracts\\Translation\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/translation-contracts',
         ),
-        'Symfony\\Contracts\\Service\\' => 
+        'Symfony\\Contracts\\Service\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/service-contracts',
         ),
-        'Symfony\\Contracts\\EventDispatcher\\' => 
+        'Symfony\\Contracts\\EventDispatcher\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/event-dispatcher-contracts',
         ),
-        'Symfony\\Component\\Yaml\\' => 
+        'Symfony\\Component\\Yaml\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/yaml',
         ),
-        'Symfony\\Component\\VarDumper\\' => 
+        'Symfony\\Component\\VarDumper\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/var-dumper',
         ),
-        'Symfony\\Component\\Uid\\' => 
+        'Symfony\\Component\\Uid\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/uid',
         ),
-        'Symfony\\Component\\Translation\\' => 
+        'Symfony\\Component\\Translation\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/translation',
         ),
-        'Symfony\\Component\\String\\' => 
+        'Symfony\\Component\\String\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/string',
         ),
-        'Symfony\\Component\\Routing\\' => 
+        'Symfony\\Component\\Routing\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/routing',
         ),
-        'Symfony\\Component\\Process\\' => 
+        'Symfony\\Component\\Process\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/process',
         ),
-        'Symfony\\Component\\Mime\\' => 
+        'Symfony\\Component\\Mime\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/mime',
         ),
-        'Symfony\\Component\\Mailer\\' => 
+        'Symfony\\Component\\Mailer\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/mailer',
         ),
-        'Symfony\\Component\\HttpKernel\\' => 
+        'Symfony\\Component\\HttpKernel\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/http-kernel',
         ),
-        'Symfony\\Component\\HttpFoundation\\' => 
+        'Symfony\\Component\\HttpFoundation\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/http-foundation',
         ),
-        'Symfony\\Component\\HtmlSanitizer\\' => 
+        'Symfony\\Component\\HtmlSanitizer\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/html-sanitizer',
         ),
-        'Symfony\\Component\\Finder\\' => 
+        'Symfony\\Component\\Finder\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/finder',
         ),
-        'Symfony\\Component\\EventDispatcher\\' => 
+        'Symfony\\Component\\EventDispatcher\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/event-dispatcher',
         ),
-        'Symfony\\Component\\ErrorHandler\\' => 
+        'Symfony\\Component\\ErrorHandler\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/error-handler',
         ),
-        'Symfony\\Component\\CssSelector\\' => 
+        'Symfony\\Component\\CssSelector\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/css-selector',
         ),
-        'Symfony\\Component\\Console\\' => 
+        'Symfony\\Component\\Console\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/console',
         ),
-        'Symfony\\Component\\Clock\\' => 
+        'Symfony\\Component\\Clock\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/clock',
         ),
-        'Spatie\\ShikiPhp\\' => 
+        'Spatie\\ShikiPhp\\' =>
         array (
             0 => __DIR__ . '/..' . '/spatie/shiki-php/src',
         ),
-        'Spatie\\LaravelPackageTools\\' => 
+        'Spatie\\LaravelPackageTools\\' =>
         array (
             0 => __DIR__ . '/..' . '/spatie/laravel-package-tools/src',
         ),
-        'Spatie\\Invade\\' => 
+        'Spatie\\Invade\\' =>
         array (
             0 => __DIR__ . '/..' . '/spatie/invade/src',
         ),
-        'RyanChandler\\BladeCaptureDirective\\Database\\Factories\\' => 
+        'RyanChandler\\BladeCaptureDirective\\Database\\Factories\\' =>
         array (
             0 => __DIR__ . '/..' . '/ryangjchandler/blade-capture-directive/database/factories',
         ),
-        'RyanChandler\\BladeCaptureDirective\\' => 
+        'RyanChandler\\BladeCaptureDirective\\' =>
         array (
             0 => __DIR__ . '/..' . '/ryangjchandler/blade-capture-directive/src',
         ),
-        'Ramsey\\Uuid\\' => 
+        'Ramsey\\Uuid\\' =>
         array (
             0 => __DIR__ . '/..' . '/ramsey/uuid/src',
         ),
-        'Ramsey\\Collection\\' => 
+        'Ramsey\\Collection\\' =>
         array (
             0 => __DIR__ . '/..' . '/ramsey/collection/src',
         ),
-        'Psy\\' => 
+        'Psy\\' =>
         array (
             0 => __DIR__ . '/..' . '/psy/psysh/src',
         ),
-        'Psr\\SimpleCache\\' => 
+        'Psr\\SimpleCache\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/simple-cache/src',
         ),
-        'Psr\\Log\\' => 
+        'Psr\\Log\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/log/src',
         ),
-        'Psr\\Http\\Message\\' => 
+        'Psr\\Http\\Message\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/http-factory/src',
             1 => __DIR__ . '/..' . '/psr/http-message/src',
         ),
-        'Psr\\Http\\Client\\' => 
+        'Psr\\Http\\Client\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/http-client/src',
         ),
-        'Psr\\EventDispatcher\\' => 
+        'Psr\\EventDispatcher\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/event-dispatcher/src',
         ),
-        'Psr\\Container\\' => 
+        'Psr\\Container\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/container/src',
         ),
-        'Psr\\Clock\\' => 
+        'Psr\\Clock\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/clock/src',
         ),
-        'PragmaRX\\Google2FA\\' => 
+        'PragmaRX\\Google2FA\\' =>
         array (
             0 => __DIR__ . '/..' . '/pragmarx/google2fa/src',
         ),
-        'PragmaRX\\Google2FAQRCode\\Tests\\' => 
+        'PragmaRX\\Google2FAQRCode\\Tests\\' =>
         array (
             0 => __DIR__ . '/..' . '/pragmarx/google2fa-qrcode/tests',
         ),
-        'PragmaRX\\Google2FAQRCode\\' => 
+        'PragmaRX\\Google2FAQRCode\\' =>
         array (
             0 => __DIR__ . '/..' . '/pragmarx/google2fa-qrcode/src',
         ),
-        'PhpParser\\' => 
+        'PhpParser\\' =>
         array (
             0 => __DIR__ . '/..' . '/nikic/php-parser/lib/PhpParser',
         ),
-        'PhpOption\\' => 
+        'PhpOption\\' =>
         array (
             0 => __DIR__ . '/..' . '/phpoption/phpoption/src/PhpOption',
         ),
-        'ParagonIE\\ConstantTime\\' => 
+        'ParagonIE\\ConstantTime\\' =>
         array (
             0 => __DIR__ . '/..' . '/paragonie/constant_time_encoding/src',
         ),
-        'OpenSpout\\' => 
+        'OpenSpout\\' =>
         array (
             0 => __DIR__ . '/..' . '/openspout/openspout/src',
         ),
-        'NunoMaduro\\Collision\\' => 
+        'NunoMaduro\\Collision\\' =>
         array (
             0 => __DIR__ . '/..' . '/nunomaduro/collision/src',
         ),
-        'Nette\\' => 
+        'Nette\\' =>
         array (
-            0 => __DIR__ . '/..' . '/nette/php-generator/src',
-            1 => __DIR__ . '/..' . '/nette/schema/src',
+            0 => __DIR__ . '/..' . '/nette/schema/src',
+            1 => __DIR__ . '/..' . '/nette/php-generator/src',
             2 => __DIR__ . '/..' . '/nette/utils/src',
         ),
-        'Monolog\\' => 
+        'Monolog\\' =>
         array (
             0 => __DIR__ . '/..' . '/monolog/monolog/src/Monolog',
         ),
-        'Mockery\\' => 
+        'Mockery\\' =>
         array (
             0 => __DIR__ . '/..' . '/mockery/mockery/library/Mockery',
         ),
-        'Masterminds\\' => 
+        'Masterminds\\' =>
         array (
             0 => __DIR__ . '/..' . '/masterminds/html5/src',
         ),
-        'Livewire\\' => 
+        'Livewire\\' =>
         array (
             0 => __DIR__ . '/..' . '/livewire/livewire/src',
         ),
-        'League\\Uri\\' => 
+        'League\\Uri\\' =>
         array (
-            0 => __DIR__ . '/..' . '/league/uri',
-            1 => __DIR__ . '/..' . '/league/uri-components',
+            0 => __DIR__ . '/..' . '/league/uri-components',
+            1 => __DIR__ . '/..' . '/league/uri',
             2 => __DIR__ . '/..' . '/league/uri-interfaces',
         ),
-        'League\\MimeTypeDetection\\' => 
+        'League\\MimeTypeDetection\\' =>
         array (
             0 => __DIR__ . '/..' . '/league/mime-type-detection/src',
         ),
-        'League\\Flysystem\\Local\\' => 
+        'League\\Flysystem\\Local\\' =>
         array (
             0 => __DIR__ . '/..' . '/league/flysystem-local',
         ),
-        'League\\Flysystem\\' => 
+        'League\\Flysystem\\' =>
         array (
             0 => __DIR__ . '/..' . '/league/flysystem/src',
         ),
-        'League\\Csv\\' => 
+        'League\\Csv\\' =>
         array (
             0 => __DIR__ . '/..' . '/league/csv/src',
         ),
-        'League\\Config\\' => 
+        'League\\Config\\' =>
         array (
             0 => __DIR__ . '/..' . '/league/config/src',
         ),
-        'League\\CommonMark\\' => 
+        'League\\CommonMark\\' =>
         array (
             0 => __DIR__ . '/..' . '/league/commonmark/src',
         ),
-        'Laravel\\Tinker\\' => 
+        'Laravel\\Tinker\\' =>
         array (
             0 => __DIR__ . '/..' . '/laravel/tinker/src',
         ),
-        'Laravel\\SerializableClosure\\' => 
+        'Laravel\\SerializableClosure\\' =>
         array (
             0 => __DIR__ . '/..' . '/laravel/serializable-closure/src',
         ),
-        'Laravel\\Scout\\' => 
+        'Laravel\\Scout\\' =>
         array (
             0 => __DIR__ . '/..' . '/laravel/scout/src',
         ),
-        'Laravel\\Sail\\' => 
+        'Laravel\\Sail\\' =>
         array (
             0 => __DIR__ . '/..' . '/laravel/sail/src',
         ),
-        'Laravel\\Prompts\\' => 
+        'Laravel\\Prompts\\' =>
         array (
             0 => __DIR__ . '/..' . '/laravel/prompts/src',
         ),
-        'Laravel\\Pail\\' => 
+        'Laravel\\Pail\\' =>
         array (
             0 => __DIR__ . '/..' . '/laravel/pail/src',
         ),
-        'Kirschbaum\\PowerJoins\\' => 
+        'Kirschbaum\\PowerJoins\\' =>
         array (
             0 => __DIR__ . '/..' . '/kirschbaum-development/eloquent-power-joins/src',
         ),
-        'Illuminate\\Support\\' => 
+        'Illuminate\\Support\\' =>
         array (
             0 => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Macroable',
             1 => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Collections',
             2 => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Conditionable',
             3 => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Reflection',
         ),
-        'Illuminate\\' => 
+        'Illuminate\\' =>
         array (
             0 => __DIR__ . '/..' . '/laravel/framework/src/Illuminate',
         ),
-        'GuzzleHttp\\UriTemplate\\' => 
+        'GuzzleHttp\\UriTemplate\\' =>
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/uri-template/src',
         ),
-        'GuzzleHttp\\Psr7\\' => 
+        'GuzzleHttp\\Psr7\\' =>
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/psr7/src',
         ),
-        'GuzzleHttp\\Promise\\' => 
+        'GuzzleHttp\\Promise\\' =>
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/promises/src',
         ),
-        'GuzzleHttp\\' => 
+        'GuzzleHttp\\' =>
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/guzzle/src',
         ),
-        'GrahamCampbell\\ResultType\\' => 
+        'GrahamCampbell\\ResultType\\' =>
         array (
             0 => __DIR__ . '/..' . '/graham-campbell/result-type/src',
         ),
-        'Fruitcake\\Cors\\' => 
+        'Fruitcake\\Cors\\' =>
         array (
             0 => __DIR__ . '/..' . '/fruitcake/php-cors/src',
         ),
-        'Filament\\Widgets\\' => 
+        'Filament\\Widgets\\' =>
         array (
             0 => __DIR__ . '/..' . '/filament/widgets/src',
         ),
-        'Filament\\Tables\\' => 
+        'Filament\\Tables\\' =>
         array (
             0 => __DIR__ . '/..' . '/filament/tables/src',
         ),
-        'Filament\\Support\\' => 
+        'Filament\\Support\\' =>
         array (
             0 => __DIR__ . '/..' . '/filament/support/src',
         ),
-        'Filament\\Schemas\\' => 
+        'Filament\\Schemas\\' =>
         array (
             0 => __DIR__ . '/..' . '/filament/schemas/src',
         ),
-        'Filament\\QueryBuilder\\' => 
+        'Filament\\QueryBuilder\\' =>
         array (
             0 => __DIR__ . '/..' . '/filament/query-builder/src',
         ),
-        'Filament\\Notifications\\' => 
+        'Filament\\Notifications\\' =>
         array (
             0 => __DIR__ . '/..' . '/filament/notifications/src',
         ),
-        'Filament\\Infolists\\' => 
+        'Filament\\Infolists\\' =>
         array (
             0 => __DIR__ . '/..' . '/filament/infolists/src',
         ),
-        'Filament\\Forms\\' => 
+        'Filament\\Forms\\' =>
         array (
             0 => __DIR__ . '/..' . '/filament/forms/src',
         ),
-        'Filament\\Actions\\' => 
+        'Filament\\Actions\\' =>
         array (
             0 => __DIR__ . '/..' . '/filament/actions/src',
         ),
-        'Filament\\' => 
+        'Filament\\' =>
         array (
             0 => __DIR__ . '/..' . '/filament/filament/src',
         ),
-        'Faker\\' => 
+        'Faker\\' =>
         array (
             0 => __DIR__ . '/..' . '/fakerphp/faker/src/Faker',
         ),
-        'Egulias\\EmailValidator\\' => 
+        'Egulias\\EmailValidator\\' =>
         array (
             0 => __DIR__ . '/..' . '/egulias/email-validator/src',
         ),
-        'Dotenv\\' => 
+        'Dotenv\\' =>
         array (
             0 => __DIR__ . '/..' . '/vlucas/phpdotenv/src',
         ),
-        'Doctrine\\Inflector\\' => 
+        'Doctrine\\Inflector\\' =>
         array (
             0 => __DIR__ . '/..' . '/doctrine/inflector/src',
         ),
-        'Doctrine\\Common\\Lexer\\' => 
+        'Doctrine\\Common\\Lexer\\' =>
         array (
             0 => __DIR__ . '/..' . '/doctrine/lexer/src',
         ),
-        'Dflydev\\DotAccessData\\' => 
+        'Dflydev\\DotAccessData\\' =>
         array (
             0 => __DIR__ . '/..' . '/dflydev/dot-access-data/src',
         ),
-        'DeepCopy\\' => 
+        'DeepCopy\\' =>
         array (
             0 => __DIR__ . '/..' . '/myclabs/deep-copy/src/DeepCopy',
         ),
-        'Database\\Seeders\\' => 
+        'Database\\Seeders\\' =>
         array (
             0 => __DIR__ . '/../..' . '/database/seeders',
             1 => __DIR__ . '/..' . '/laravel/pint/database/seeders',
         ),
-        'Database\\Factories\\' => 
+        'Database\\Factories\\' =>
         array (
             0 => __DIR__ . '/../..' . '/database/factories',
             1 => __DIR__ . '/..' . '/laravel/pint/database/factories',
         ),
-        'DanHarrin\\LivewireRateLimiting\\' => 
+        'DanHarrin\\LivewireRateLimiting\\' =>
         array (
             0 => __DIR__ . '/..' . '/danharrin/livewire-rate-limiting/src',
         ),
-        'DanHarrin\\DateFormatConverter\\' => 
+        'DanHarrin\\DateFormatConverter\\' =>
         array (
             0 => __DIR__ . '/..' . '/danharrin/date-format-converter/src',
         ),
-        'Cron\\' => 
+        'Cron\\' =>
         array (
             0 => __DIR__ . '/..' . '/dragonmantank/cron-expression/src/Cron',
         ),
-        'Carbon\\Doctrine\\' => 
+        'Composer\\Pcre\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/composer/pcre/src',
+        ),
+        'Composer\\ClassMapGenerator\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/composer/class-map-generator/src',
+        ),
+        'Carbon\\Doctrine\\' =>
         array (
             0 => __DIR__ . '/..' . '/carbonphp/carbon-doctrine-types/src/Carbon/Doctrine',
         ),
-        'Carbon\\' => 
+        'Carbon\\' =>
         array (
             0 => __DIR__ . '/..' . '/nesbot/carbon/src/Carbon',
         ),
-        'Brick\\Math\\' => 
+        'Brick\\Math\\' =>
         array (
             0 => __DIR__ . '/..' . '/brick/math/src',
         ),
-        'BladeUI\\Icons\\' => 
+        'BladeUI\\Icons\\' =>
         array (
             0 => __DIR__ . '/..' . '/blade-ui-kit/blade-icons/src',
         ),
-        'BladeUI\\Heroicons\\' => 
+        'BladeUI\\Heroicons\\' =>
         array (
             0 => __DIR__ . '/..' . '/blade-ui-kit/blade-heroicons/src',
         ),
-        'App\\' => 
+        'App\\' =>
         array (
             0 => __DIR__ . '/../..' . '/app',
             1 => __DIR__ . '/..' . '/laravel/pint/app',
         ),
+        'AnourValar\\EloquentSerialize\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/anourvalar/eloquent-serialize/src',
+        ),
     );
 
     public static $prefixesPsr0 = array (
-        'H' => 
+        'H' =>
         array (
-            'Highlight\\' => 
+            'Highlight\\' =>
             array (
                 0 => __DIR__ . '/..' . '/scrivo/highlight.php',
             ),
-            'HighlightUtilities\\' => 
+            'HighlightUtilities\\' =>
             array (
                 0 => __DIR__ . '/..' . '/scrivo/highlight.php',
             ),
@@ -733,49 +748,50 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
     );
 
     public static $classMap = array (
-        'App\\Filament\\Resources\\ActResource' => __DIR__ . '/../..' . '/app/Filament/Resources/ActResource.php',
-        'App\\Filament\\Resources\\ActResource\\Pages\\CreateAct' => __DIR__ . '/../..' . '/app/Filament/Resources/ActResource/Pages/CreateAct.php',
-        'App\\Filament\\Resources\\ActResource\\Pages\\EditAct' => __DIR__ . '/../..' . '/app/Filament/Resources/ActResource/Pages/EditAct.php',
-        'App\\Filament\\Resources\\ActResource\\Pages\\ListActs' => __DIR__ . '/../..' . '/app/Filament/Resources/ActResource/Pages/ListActs.php',
-        'App\\Filament\\Resources\\ActResource\\RelationManagers\\LawSectionsRelationManager' => __DIR__ . '/../..' . '/app/Filament/Resources/ActResource/RelationManagers/LawSectionsRelationManager.php',
-        'App\\Filament\\Resources\\ChatMessageResource' => __DIR__ . '/../..' . '/app/Filament/Resources/ChatMessageResource.php',
-        'App\\Filament\\Resources\\ChatMessageResource\\Pages\\CreateChatMessage' => __DIR__ . '/../..' . '/app/Filament/Resources/ChatMessageResource/Pages/CreateChatMessage.php',
-        'App\\Filament\\Resources\\ChatMessageResource\\Pages\\EditChatMessage' => __DIR__ . '/../..' . '/app/Filament/Resources/ChatMessageResource/Pages/EditChatMessage.php',
-        'App\\Filament\\Resources\\ChatMessageResource\\Pages\\ListChatMessages' => __DIR__ . '/../..' . '/app/Filament/Resources/ChatMessageResource/Pages/ListChatMessages.php',
-        'App\\Filament\\Resources\\ChatSessionResource' => __DIR__ . '/../..' . '/app/Filament/Resources/ChatSessionResource.php',
-        'App\\Filament\\Resources\\ChatSessionResource\\Pages\\CreateChatSession' => __DIR__ . '/../..' . '/app/Filament/Resources/ChatSessionResource/Pages/CreateChatSession.php',
-        'App\\Filament\\Resources\\ChatSessionResource\\Pages\\EditChatSession' => __DIR__ . '/../..' . '/app/Filament/Resources/ChatSessionResource/Pages/EditChatSession.php',
-        'App\\Filament\\Resources\\ChatSessionResource\\Pages\\ListChatSessions' => __DIR__ . '/../..' . '/app/Filament/Resources/ChatSessionResource/Pages/ListChatSessions.php',
-        'App\\Filament\\Resources\\ChatSessionResource\\RelationManagers\\MessagesRelationManager' => __DIR__ . '/../..' . '/app/Filament/Resources/ChatSessionResource/RelationManagers/MessagesRelationManager.php',
-        'App\\Filament\\Resources\\GazetteResource' => __DIR__ . '/../..' . '/app/Filament/Resources/GazetteResource.php',
-        'App\\Filament\\Resources\\GazetteResource\\Pages\\CreateGazette' => __DIR__ . '/../..' . '/app/Filament/Resources/GazetteResource/Pages/CreateGazette.php',
-        'App\\Filament\\Resources\\GazetteResource\\Pages\\EditGazette' => __DIR__ . '/../..' . '/app/Filament/Resources/GazetteResource/Pages/EditGazette.php',
-        'App\\Filament\\Resources\\GazetteResource\\Pages\\ListGazettes' => __DIR__ . '/../..' . '/app/Filament/Resources/GazetteResource/Pages/ListGazettes.php',
-        'App\\Filament\\Resources\\LawSectionResource' => __DIR__ . '/../..' . '/app/Filament/Resources/LawSectionResource.php',
-        'App\\Filament\\Resources\\LawSectionResource\\Pages\\CreateLawSection' => __DIR__ . '/../..' . '/app/Filament/Resources/LawSectionResource/Pages/CreateLawSection.php',
-        'App\\Filament\\Resources\\LawSectionResource\\Pages\\EditLawSection' => __DIR__ . '/../..' . '/app/Filament/Resources/LawSectionResource/Pages/EditLawSection.php',
-        'App\\Filament\\Resources\\LawSectionResource\\Pages\\ListLawSections' => __DIR__ . '/../..' . '/app/Filament/Resources/LawSectionResource/Pages/ListLawSections.php',
-        'App\\Filament\\Resources\\UserResource' => __DIR__ . '/../..' . '/app/Filament/Resources/UserResource.php',
-        'App\\Filament\\Resources\\UserResource\\Pages\\CreateUser' => __DIR__ . '/../..' . '/app/Filament/Resources/UserResource/Pages/CreateUser.php',
-        'App\\Filament\\Resources\\UserResource\\Pages\\EditUser' => __DIR__ . '/../..' . '/app/Filament/Resources/UserResource/Pages/EditUser.php',
-        'App\\Filament\\Resources\\UserResource\\Pages\\ListUsers' => __DIR__ . '/../..' . '/app/Filament/Resources/UserResource/Pages/ListUsers.php',
-        'App\\Filament\\Widgets\\DatabaseStatsWidget' => __DIR__ . '/../..' . '/app/Filament/Widgets/DatabaseStatsWidget.php',
+        'AnourValar\\EloquentSerialize\\Facades\\EloquentSerializeFacade' => __DIR__ . '/..' . '/anourvalar/eloquent-serialize/src/Facades/EloquentSerializeFacade.php',
+        'AnourValar\\EloquentSerialize\\Grammars\\EloquentBuilderGrammar' => __DIR__ . '/..' . '/anourvalar/eloquent-serialize/src/Grammars/EloquentBuilderGrammar.php',
+        'AnourValar\\EloquentSerialize\\Grammars\\ModelGrammar' => __DIR__ . '/..' . '/anourvalar/eloquent-serialize/src/Grammars/ModelGrammar.php',
+        'AnourValar\\EloquentSerialize\\Grammars\\QueryBuilderGrammar' => __DIR__ . '/..' . '/anourvalar/eloquent-serialize/src/Grammars/QueryBuilderGrammar.php',
+        'AnourValar\\EloquentSerialize\\Package' => __DIR__ . '/..' . '/anourvalar/eloquent-serialize/src/Package.php',
+        'AnourValar\\EloquentSerialize\\Service' => __DIR__ . '/..' . '/anourvalar/eloquent-serialize/src/Service.php',
         'App\\Http\\Controllers\\Admin\\ActController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/ActController.php',
+        'App\\Http\\Controllers\\Admin\\CaseLawController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/CaseLawController.php',
         'App\\Http\\Controllers\\Admin\\CrossReferenceController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/CrossReferenceController.php',
+        'App\\Http\\Controllers\\Admin\\DashboardController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/DashboardController.php',
         'App\\Http\\Controllers\\Admin\\GazetteController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/GazetteController.php',
         'App\\Http\\Controllers\\Admin\\ImportController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/ImportController.php',
         'App\\Http\\Controllers\\Admin\\LegalNodeController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/LegalNodeController.php',
         'App\\Http\\Controllers\\Admin\\SearchController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/SearchController.php',
+        'App\\Http\\Controllers\\Admin\\SettingsController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/SettingsController.php',
+        'App\\Http\\Controllers\\Admin\\StructureController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/StructureController.php',
+        'App\\Http\\Controllers\\Admin\\UserController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/UserController.php',
         'App\\Http\\Controllers\\Api\\ActApiController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/ActApiController.php',
+        'App\\Http\\Controllers\\Api\\ActMetadataApiController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/ActMetadataApiController.php',
+        'App\\Http\\Controllers\\Api\\ActStructureApiController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/ActStructureApiController.php',
+        'App\\Http\\Controllers\\Api\\CaseLawApiController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/CaseLawApiController.php',
         'App\\Http\\Controllers\\Api\\CrossReferenceApiController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/CrossReferenceApiController.php',
         'App\\Http\\Controllers\\Api\\LegalNodeApiController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/LegalNodeApiController.php',
+        'App\\Http\\Controllers\\Api\\PublicActController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/PublicActController.php',
+        'App\\Http\\Controllers\\Api\\PublicGazetteController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/PublicGazetteController.php',
+        'App\\Http\\Controllers\\Api\\PublicLegalNodeController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/PublicLegalNodeController.php',
+        'App\\Http\\Controllers\\Api\\PublicSearchController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/PublicSearchController.php',
+        'App\\Http\\Controllers\\Auth\\LoginController' => __DIR__ . '/../..' . '/app/Http/Controllers/Auth/LoginController.php',
         'App\\Http\\Controllers\\Controller' => __DIR__ . '/../..' . '/app/Http/Controllers/Controller.php',
         'App\\Http\\Controllers\\HomeController' => __DIR__ . '/../..' . '/app/Http/Controllers/HomeController.php',
+        'App\\Http\\Middleware\\EnsureAdmin' => __DIR__ . '/../..' . '/app/Http/Middleware/EnsureAdmin.php',
+        'App\\Http\\Middleware\\VerifyServiceToken' => __DIR__ . '/../..' . '/app/Http/Middleware/VerifyServiceToken.php',
         'App\\Http\\Requests\\StoreActRequest' => __DIR__ . '/../..' . '/app/Http/Requests/StoreActRequest.php',
+        'App\\Http\\Requests\\StoreCaseLawRequest' => __DIR__ . '/../..' . '/app/Http/Requests/StoreCaseLawRequest.php',
         'App\\Http\\Requests\\StoreCrossReferenceRequest' => __DIR__ . '/../..' . '/app/Http/Requests/StoreCrossReferenceRequest.php',
         'App\\Http\\Requests\\StoreGazetteRequest' => __DIR__ . '/../..' . '/app/Http/Requests/StoreGazetteRequest.php',
         'App\\Http\\Requests\\StoreLegalNodeRequest' => __DIR__ . '/../..' . '/app/Http/Requests/StoreLegalNodeRequest.php',
+        'App\\Http\\Resources\\ActResource' => __DIR__ . '/../..' . '/app/Http/Resources/ActResource.php',
+        'App\\Http\\Resources\\GazetteResource' => __DIR__ . '/../..' . '/app/Http/Resources/GazetteResource.php',
+        'App\\Http\\Resources\\LegalNodeResource' => __DIR__ . '/../..' . '/app/Http/Resources/LegalNodeResource.php',
         'App\\Models\\Act' => __DIR__ . '/../..' . '/app/Models/Act.php',
+        'App\\Models\\ActAiMetadata' => __DIR__ . '/../..' . '/app/Models/ActAiMetadata.php',
+        'App\\Models\\ActStatistic' => __DIR__ . '/../..' . '/app/Models/ActStatistic.php',
+        'App\\Models\\CaseLaw' => __DIR__ . '/../..' . '/app/Models/CaseLaw.php',
         'App\\Models\\ChatMessage' => __DIR__ . '/../..' . '/app/Models/ChatMessage.php',
         'App\\Models\\ChatSession' => __DIR__ . '/../..' . '/app/Models/ChatSession.php',
         'App\\Models\\CrossReference' => __DIR__ . '/../..' . '/app/Models/CrossReference.php',
@@ -783,7 +799,6 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'App\\Models\\LegalNode' => __DIR__ . '/../..' . '/app/Models/LegalNode.php',
         'App\\Models\\User' => __DIR__ . '/../..' . '/app/Models/User.php',
         'App\\Providers\\AppServiceProvider' => __DIR__ . '/../..' . '/app/Providers/AppServiceProvider.php',
-        'App\\Providers\\Filament\\AdminPanelProvider' => __DIR__ . '/../..' . '/app/Providers/Filament/AdminPanelProvider.php',
         'App\\Services\\LegalDocumentParser' => __DIR__ . '/../..' . '/app/Services/LegalDocumentParser.php',
         'Attribute' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Attribute.php',
         'BladeUI\\Heroicons\\BladeHeroiconsServiceProvider' => __DIR__ . '/..' . '/blade-ui-kit/blade-heroicons/src/BladeHeroiconsServiceProvider.php',
@@ -909,7 +924,29 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Carbon\\Unit' => __DIR__ . '/..' . '/nesbot/carbon/src/Carbon/Unit.php',
         'Carbon\\WeekDay' => __DIR__ . '/..' . '/nesbot/carbon/src/Carbon/WeekDay.php',
         'Carbon\\WrapperClock' => __DIR__ . '/..' . '/nesbot/carbon/src/Carbon/WrapperClock.php',
+        'Composer\\ClassMapGenerator\\ClassMap' => __DIR__ . '/..' . '/composer/class-map-generator/src/ClassMap.php',
+        'Composer\\ClassMapGenerator\\ClassMapGenerator' => __DIR__ . '/..' . '/composer/class-map-generator/src/ClassMapGenerator.php',
+        'Composer\\ClassMapGenerator\\FileList' => __DIR__ . '/..' . '/composer/class-map-generator/src/FileList.php',
+        'Composer\\ClassMapGenerator\\PhpFileCleaner' => __DIR__ . '/..' . '/composer/class-map-generator/src/PhpFileCleaner.php',
+        'Composer\\ClassMapGenerator\\PhpFileParser' => __DIR__ . '/..' . '/composer/class-map-generator/src/PhpFileParser.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'Composer\\Pcre\\MatchAllResult' => __DIR__ . '/..' . '/composer/pcre/src/MatchAllResult.php',
+        'Composer\\Pcre\\MatchAllStrictGroupsResult' => __DIR__ . '/..' . '/composer/pcre/src/MatchAllStrictGroupsResult.php',
+        'Composer\\Pcre\\MatchAllWithOffsetsResult' => __DIR__ . '/..' . '/composer/pcre/src/MatchAllWithOffsetsResult.php',
+        'Composer\\Pcre\\MatchResult' => __DIR__ . '/..' . '/composer/pcre/src/MatchResult.php',
+        'Composer\\Pcre\\MatchStrictGroupsResult' => __DIR__ . '/..' . '/composer/pcre/src/MatchStrictGroupsResult.php',
+        'Composer\\Pcre\\MatchWithOffsetsResult' => __DIR__ . '/..' . '/composer/pcre/src/MatchWithOffsetsResult.php',
+        'Composer\\Pcre\\PHPStan\\InvalidRegexPatternRule' => __DIR__ . '/..' . '/composer/pcre/src/PHPStan/InvalidRegexPatternRule.php',
+        'Composer\\Pcre\\PHPStan\\PregMatchFlags' => __DIR__ . '/..' . '/composer/pcre/src/PHPStan/PregMatchFlags.php',
+        'Composer\\Pcre\\PHPStan\\PregMatchParameterOutTypeExtension' => __DIR__ . '/..' . '/composer/pcre/src/PHPStan/PregMatchParameterOutTypeExtension.php',
+        'Composer\\Pcre\\PHPStan\\PregMatchTypeSpecifyingExtension' => __DIR__ . '/..' . '/composer/pcre/src/PHPStan/PregMatchTypeSpecifyingExtension.php',
+        'Composer\\Pcre\\PHPStan\\PregReplaceCallbackClosureTypeExtension' => __DIR__ . '/..' . '/composer/pcre/src/PHPStan/PregReplaceCallbackClosureTypeExtension.php',
+        'Composer\\Pcre\\PHPStan\\UnsafeStrictGroupsCallRule' => __DIR__ . '/..' . '/composer/pcre/src/PHPStan/UnsafeStrictGroupsCallRule.php',
+        'Composer\\Pcre\\PcreException' => __DIR__ . '/..' . '/composer/pcre/src/PcreException.php',
+        'Composer\\Pcre\\Preg' => __DIR__ . '/..' . '/composer/pcre/src/Preg.php',
+        'Composer\\Pcre\\Regex' => __DIR__ . '/..' . '/composer/pcre/src/Regex.php',
+        'Composer\\Pcre\\ReplaceResult' => __DIR__ . '/..' . '/composer/pcre/src/ReplaceResult.php',
+        'Composer\\Pcre\\UnexpectedNullMatchException' => __DIR__ . '/..' . '/composer/pcre/src/UnexpectedNullMatchException.php',
         'Cron\\AbstractField' => __DIR__ . '/..' . '/dragonmantank/cron-expression/src/Cron/AbstractField.php',
         'Cron\\CronExpression' => __DIR__ . '/..' . '/dragonmantank/cron-expression/src/Cron/CronExpression.php',
         'Cron\\DayOfMonthField' => __DIR__ . '/..' . '/dragonmantank/cron-expression/src/Cron/DayOfMonthField.php',
@@ -926,6 +963,8 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Database\\Factories\\UserFactory' => __DIR__ . '/../..' . '/database/factories/UserFactory.php',
         'Database\\Seeders\\ConsumerAffairsActSeeder' => __DIR__ . '/../..' . '/database/seeders/ConsumerAffairsActSeeder.php',
         'Database\\Seeders\\DatabaseSeeder' => __DIR__ . '/../..' . '/database/seeders/DatabaseSeeder.php',
+        'Database\\Seeders\\FoodActSeeder' => __DIR__ . '/../..' . '/database/seeders/FoodActSeeder.php',
+        'Database\\Seeders\\UserSeeder' => __DIR__ . '/../..' . '/database/seeders/UserSeeder.php',
         'DateError' => __DIR__ . '/..' . '/symfony/polyfill-php83/Resources/stubs/DateError.php',
         'DateException' => __DIR__ . '/..' . '/symfony/polyfill-php83/Resources/stubs/DateException.php',
         'DateInvalidOperationException' => __DIR__ . '/..' . '/symfony/polyfill-php83/Resources/stubs/DateInvalidOperationException.php',
@@ -1676,6 +1715,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Actions\\Concerns\\CanBeDisabled' => __DIR__ . '/..' . '/filament/actions/src/Concerns/CanBeDisabled.php',
         'Filament\\Actions\\Concerns\\CanBeHidden' => __DIR__ . '/..' . '/filament/actions/src/Concerns/CanBeHidden.php',
         'Filament\\Actions\\Concerns\\CanBeLabeledFrom' => __DIR__ . '/..' . '/filament/actions/src/Concerns/CanBeLabeledFrom.php',
+        'Filament\\Actions\\Concerns\\CanBeLabeledFromBreakpoint' => __DIR__ . '/..' . '/filament/actions/src/Concerns/CanBeLabeledFromBreakpoint.php',
         'Filament\\Actions\\Concerns\\CanBeMounted' => __DIR__ . '/..' . '/filament/actions/src/Concerns/CanBeMounted.php',
         'Filament\\Actions\\Concerns\\CanBeOutlined' => __DIR__ . '/..' . '/filament/actions/src/Concerns/CanBeOutlined.php',
         'Filament\\Actions\\Concerns\\CanBeRateLimited' => __DIR__ . '/..' . '/filament/actions/src/Concerns/CanBeRateLimited.php',
@@ -1732,15 +1772,20 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Actions\\Exceptions\\ActionNotResolvableException' => __DIR__ . '/..' . '/filament/actions/src/Exceptions/ActionNotResolvableException.php',
         'Filament\\Actions\\ExportAction' => __DIR__ . '/..' . '/filament/actions/src/ExportAction.php',
         'Filament\\Actions\\ExportBulkAction' => __DIR__ . '/..' . '/filament/actions/src/ExportBulkAction.php',
+        'Filament\\Actions\\Exports\\Concerns\\CanBeHidden' => __DIR__ . '/..' . '/filament/actions/src/Exports/Concerns/CanBeHidden.php',
         'Filament\\Actions\\Exports\\Concerns\\CanFormatState' => __DIR__ . '/..' . '/filament/actions/src/Exports/Concerns/CanFormatState.php',
+        'Filament\\Actions\\Exports\\ContentGenerators\\CsvExportContentGenerator' => __DIR__ . '/..' . '/filament/actions/src/Exports/ContentGenerators/CsvExportContentGenerator.php',
+        'Filament\\Actions\\Exports\\ContentGenerators\\XlsxExportContentGenerator' => __DIR__ . '/..' . '/filament/actions/src/Exports/ContentGenerators/XlsxExportContentGenerator.php',
         'Filament\\Actions\\Exports\\Downloaders\\Contracts\\Downloader' => __DIR__ . '/..' . '/filament/actions/src/Exports/Downloaders/Contracts/Downloader.php',
         'Filament\\Actions\\Exports\\Downloaders\\CsvDownloader' => __DIR__ . '/..' . '/filament/actions/src/Exports/Downloaders/CsvDownloader.php',
         'Filament\\Actions\\Exports\\Downloaders\\XlsxDownloader' => __DIR__ . '/..' . '/filament/actions/src/Exports/Downloaders/XlsxDownloader.php',
         'Filament\\Actions\\Exports\\Enums\\Contracts\\ExportFormat' => __DIR__ . '/..' . '/filament/actions/src/Exports/Enums/Contracts/ExportFormat.php',
         'Filament\\Actions\\Exports\\Enums\\ExportFormat' => __DIR__ . '/..' . '/filament/actions/src/Exports/Enums/ExportFormat.php',
         'Filament\\Actions\\Exports\\ExportColumn' => __DIR__ . '/..' . '/filament/actions/src/Exports/ExportColumn.php',
+        'Filament\\Actions\\Exports\\ExportDispatcher' => __DIR__ . '/..' . '/filament/actions/src/Exports/ExportDispatcher.php',
         'Filament\\Actions\\Exports\\Exporter' => __DIR__ . '/..' . '/filament/actions/src/Exports/Exporter.php',
         'Filament\\Actions\\Exports\\Http\\Controllers\\DownloadExport' => __DIR__ . '/..' . '/filament/actions/src/Exports/Http/Controllers/DownloadExport.php',
+        'Filament\\Actions\\Exports\\Jobs\\CompleteExport' => __DIR__ . '/..' . '/filament/actions/src/Exports/Jobs/CompleteExport.php',
         'Filament\\Actions\\Exports\\Jobs\\CreateXlsxFile' => __DIR__ . '/..' . '/filament/actions/src/Exports/Jobs/CreateXlsxFile.php',
         'Filament\\Actions\\Exports\\Jobs\\ExportCompletion' => __DIR__ . '/..' . '/filament/actions/src/Exports/Jobs/ExportCompletion.php',
         'Filament\\Actions\\Exports\\Jobs\\ExportCsv' => __DIR__ . '/..' . '/filament/actions/src/Exports/Jobs/ExportCsv.php',
@@ -1748,14 +1793,19 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Actions\\Exports\\Models\\Export' => __DIR__ . '/..' . '/filament/actions/src/Exports/Models/Export.php',
         'Filament\\Actions\\ForceDeleteAction' => __DIR__ . '/..' . '/filament/actions/src/ForceDeleteAction.php',
         'Filament\\Actions\\ForceDeleteBulkAction' => __DIR__ . '/..' . '/filament/actions/src/ForceDeleteBulkAction.php',
+        'Filament\\Actions\\Http\\Middleware\\AuthenticateDownload' => __DIR__ . '/..' . '/filament/actions/src/Http/Middleware/AuthenticateDownload.php',
         'Filament\\Actions\\IconButtonAction' => __DIR__ . '/..' . '/filament/actions/src/IconButtonAction.php',
         'Filament\\Actions\\ImportAction' => __DIR__ . '/..' . '/filament/actions/src/ImportAction.php',
+        'Filament\\Actions\\Imports\\ContentGenerators\\CsvImportFailureContentGenerator' => __DIR__ . '/..' . '/filament/actions/src/Imports/ContentGenerators/CsvImportFailureContentGenerator.php',
+        'Filament\\Actions\\Imports\\Downloaders\\Contracts\\Downloader' => __DIR__ . '/..' . '/filament/actions/src/Imports/Downloaders/Contracts/Downloader.php',
+        'Filament\\Actions\\Imports\\Downloaders\\CsvDownloader' => __DIR__ . '/..' . '/filament/actions/src/Imports/Downloaders/CsvDownloader.php',
         'Filament\\Actions\\Imports\\Events\\ImportChunkProcessed' => __DIR__ . '/..' . '/filament/actions/src/Imports/Events/ImportChunkProcessed.php',
         'Filament\\Actions\\Imports\\Events\\ImportCompleted' => __DIR__ . '/..' . '/filament/actions/src/Imports/Events/ImportCompleted.php',
         'Filament\\Actions\\Imports\\Events\\ImportStarted' => __DIR__ . '/..' . '/filament/actions/src/Imports/Events/ImportStarted.php',
         'Filament\\Actions\\Imports\\Exceptions\\RowImportFailedException' => __DIR__ . '/..' . '/filament/actions/src/Imports/Exceptions/RowImportFailedException.php',
         'Filament\\Actions\\Imports\\Http\\Controllers\\DownloadImportFailureCsv' => __DIR__ . '/..' . '/filament/actions/src/Imports/Http/Controllers/DownloadImportFailureCsv.php',
         'Filament\\Actions\\Imports\\ImportColumn' => __DIR__ . '/..' . '/filament/actions/src/Imports/ImportColumn.php',
+        'Filament\\Actions\\Imports\\ImportDispatcher' => __DIR__ . '/..' . '/filament/actions/src/Imports/ImportDispatcher.php',
         'Filament\\Actions\\Imports\\Importer' => __DIR__ . '/..' . '/filament/actions/src/Imports/Importer.php',
         'Filament\\Actions\\Imports\\Jobs\\ImportCsv' => __DIR__ . '/..' . '/filament/actions/src/Imports/Jobs/ImportCsv.php',
         'Filament\\Actions\\Imports\\Models\\FailedImportRow' => __DIR__ . '/..' . '/filament/actions/src/Imports/Models/FailedImportRow.php',
@@ -1764,17 +1814,23 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Actions\\RestoreAction' => __DIR__ . '/..' . '/filament/actions/src/RestoreAction.php',
         'Filament\\Actions\\RestoreBulkAction' => __DIR__ . '/..' . '/filament/actions/src/RestoreBulkAction.php',
         'Filament\\Actions\\SelectAction' => __DIR__ . '/..' . '/filament/actions/src/SelectAction.php',
+        'Filament\\Actions\\Testing\\ExportFake' => __DIR__ . '/..' . '/filament/actions/src/Testing/ExportFake.php',
+        'Filament\\Actions\\Testing\\ImportFake' => __DIR__ . '/..' . '/filament/actions/src/Testing/ImportFake.php',
         'Filament\\Actions\\Testing\\TestAction' => __DIR__ . '/..' . '/filament/actions/src/Testing/TestAction.php',
+        'Filament\\Actions\\Testing\\TestableExport' => __DIR__ . '/..' . '/filament/actions/src/Testing/TestableExport.php',
+        'Filament\\Actions\\Testing\\TestableImport' => __DIR__ . '/..' . '/filament/actions/src/Testing/TestableImport.php',
         'Filament\\Actions\\Testing\\TestsActions' => __DIR__ . '/..' . '/filament/actions/src/Testing/TestsActions.php',
         'Filament\\Actions\\ViewAction' => __DIR__ . '/..' . '/filament/actions/src/ViewAction.php',
         'Filament\\Actions\\View\\ActionsIconAlias' => __DIR__ . '/..' . '/filament/actions/src/View/ActionsIconAlias.php',
         'Filament\\Actions\\View\\ActionsRenderHook' => __DIR__ . '/..' . '/filament/actions/src/View/ActionsRenderHook.php',
+        'Filament\\Auth\\Events\\EmailChangeVerified' => __DIR__ . '/..' . '/filament/filament/src/Auth/Events/EmailChangeVerified.php',
         'Filament\\Auth\\Events\\Registered' => __DIR__ . '/..' . '/filament/filament/src/Auth/Events/Registered.php',
         'Filament\\Auth\\Http\\Controllers\\BlockEmailChangeVerificationController' => __DIR__ . '/..' . '/filament/filament/src/Auth/Http/Controllers/BlockEmailChangeVerificationController.php',
         'Filament\\Auth\\Http\\Controllers\\EmailChangeVerificationController' => __DIR__ . '/..' . '/filament/filament/src/Auth/Http/Controllers/EmailChangeVerificationController.php',
         'Filament\\Auth\\Http\\Controllers\\EmailVerificationController' => __DIR__ . '/..' . '/filament/filament/src/Auth/Http/Controllers/EmailVerificationController.php',
         'Filament\\Auth\\Http\\Controllers\\LogoutController' => __DIR__ . '/..' . '/filament/filament/src/Auth/Http/Controllers/LogoutController.php',
         'Filament\\Auth\\Http\\Requests\\BlockEmailChangeVerificationRequest' => __DIR__ . '/..' . '/filament/filament/src/Auth/Http/Requests/BlockEmailChangeVerificationRequest.php',
+        'Filament\\Auth\\Http\\Requests\\Concerns\\CanConsumeEmailChangeVerification' => __DIR__ . '/..' . '/filament/filament/src/Auth/Http/Requests/Concerns/CanConsumeEmailChangeVerification.php',
         'Filament\\Auth\\Http\\Requests\\EmailChangeVerificationRequest' => __DIR__ . '/..' . '/filament/filament/src/Auth/Http/Requests/EmailChangeVerificationRequest.php',
         'Filament\\Auth\\Http\\Responses\\BlockEmailChangeVerificationResponse' => __DIR__ . '/..' . '/filament/filament/src/Auth/Http/Responses/BlockEmailChangeVerificationResponse.php',
         'Filament\\Auth\\Http\\Responses\\Contracts\\BlockEmailChangeVerificationResponse' => __DIR__ . '/..' . '/filament/filament/src/Auth/Http/Responses/Contracts/BlockEmailChangeVerificationResponse.php',
@@ -1798,6 +1854,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Auth\\MultiFactor\\App\\Concerns\\InteractsWithAppAuthenticationRecovery' => __DIR__ . '/..' . '/filament/filament/src/Auth/MultiFactor/App/Concerns/InteractsWithAppAuthenticationRecovery.php',
         'Filament\\Auth\\MultiFactor\\App\\Contracts\\HasAppAuthentication' => __DIR__ . '/..' . '/filament/filament/src/Auth/MultiFactor/App/Contracts/HasAppAuthentication.php',
         'Filament\\Auth\\MultiFactor\\App\\Contracts\\HasAppAuthenticationRecovery' => __DIR__ . '/..' . '/filament/filament/src/Auth/MultiFactor/App/Contracts/HasAppAuthenticationRecovery.php',
+        'Filament\\Auth\\MultiFactor\\Concerns\\HasCacheStore' => __DIR__ . '/..' . '/filament/filament/src/Auth/MultiFactor/Concerns/HasCacheStore.php',
         'Filament\\Auth\\MultiFactor\\Contracts\\HasBeforeChallengeHook' => __DIR__ . '/..' . '/filament/filament/src/Auth/MultiFactor/Contracts/HasBeforeChallengeHook.php',
         'Filament\\Auth\\MultiFactor\\Contracts\\MultiFactorAuthenticationProvider' => __DIR__ . '/..' . '/filament/filament/src/Auth/MultiFactor/Contracts/MultiFactorAuthenticationProvider.php',
         'Filament\\Auth\\MultiFactor\\Email\\Actions\\DisableEmailAuthenticationAction' => __DIR__ . '/..' . '/filament/filament/src/Auth/MultiFactor/Email/Actions/DisableEmailAuthenticationAction.php',
@@ -1807,7 +1864,9 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Auth\\MultiFactor\\Email\\EmailAuthentication' => __DIR__ . '/..' . '/filament/filament/src/Auth/MultiFactor/Email/EmailAuthentication.php',
         'Filament\\Auth\\MultiFactor\\Email\\Notifications\\VerifyEmailAuthentication' => __DIR__ . '/..' . '/filament/filament/src/Auth/MultiFactor/Email/Notifications/VerifyEmailAuthentication.php',
         'Filament\\Auth\\MultiFactor\\Http\\Middleware\\EnsureMultiFactorAuthenticationIsEnabled' => __DIR__ . '/..' . '/filament/filament/src/Auth/MultiFactor/Http/Middleware/EnsureMultiFactorAuthenticationIsEnabled.php',
+        'Filament\\Auth\\MultiFactor\\MultiFactorChallenge' => __DIR__ . '/..' . '/filament/filament/src/Auth/MultiFactor/MultiFactorChallenge.php',
         'Filament\\Auth\\MultiFactor\\Pages\\SetUpRequiredMultiFactorAuthentication' => __DIR__ . '/..' . '/filament/filament/src/Auth/MultiFactor/Pages/SetUpRequiredMultiFactorAuthentication.php',
+        'Filament\\Auth\\Notifications\\Concerns\\HasIntendedMailRecipient' => __DIR__ . '/..' . '/filament/filament/src/Auth/Notifications/Concerns/HasIntendedMailRecipient.php',
         'Filament\\Auth\\Notifications\\NoticeOfEmailChangeRequest' => __DIR__ . '/..' . '/filament/filament/src/Auth/Notifications/NoticeOfEmailChangeRequest.php',
         'Filament\\Auth\\Notifications\\ResetPassword' => __DIR__ . '/..' . '/filament/filament/src/Auth/Notifications/ResetPassword.php',
         'Filament\\Auth\\Notifications\\VerifyEmail' => __DIR__ . '/..' . '/filament/filament/src/Auth/Notifications/VerifyEmail.php',
@@ -1902,6 +1961,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Forms\\Components\\Concerns\\CanDisableOptionsWhenSelectedInSiblingRepeaterItems' => __DIR__ . '/..' . '/filament/forms/src/Components/Concerns/CanDisableOptionsWhenSelectedInSiblingRepeaterItems.php',
         'Filament\\Forms\\Components\\Concerns\\CanFixIndistinctState' => __DIR__ . '/..' . '/filament/forms/src/Components/Concerns/CanFixIndistinctState.php',
         'Filament\\Forms\\Components\\Concerns\\CanGenerateUuids' => __DIR__ . '/..' . '/filament/forms/src/Components/Concerns/CanGenerateUuids.php',
+        'Filament\\Forms\\Components\\Concerns\\CanLimitItemsCount' => __DIR__ . '/..' . '/filament/forms/src/Components/Concerns/CanLimitItemsCount.php',
         'Filament\\Forms\\Components\\Concerns\\CanLimitItemsLength' => __DIR__ . '/..' . '/filament/forms/src/Components/Concerns/CanLimitItemsLength.php',
         'Filament\\Forms\\Components\\Concerns\\CanSelectPlaceholder' => __DIR__ . '/..' . '/filament/forms/src/Components/Concerns/CanSelectPlaceholder.php',
         'Filament\\Forms\\Components\\Concerns\\HasAffixes' => __DIR__ . '/..' . '/filament/forms/src/Components/Concerns/HasAffixes.php',
@@ -1918,7 +1978,9 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Forms\\Components\\Concerns\\HasHint' => __DIR__ . '/..' . '/filament/forms/src/Components/Concerns/HasHint.php',
         'Filament\\Forms\\Components\\Concerns\\HasIcons' => __DIR__ . '/..' . '/filament/forms/src/Components/Concerns/HasIcons.php',
         'Filament\\Forms\\Components\\Concerns\\HasInputMode' => __DIR__ . '/..' . '/filament/forms/src/Components/Concerns/HasInputMode.php',
+        'Filament\\Forms\\Components\\Concerns\\HasJsRenderer' => __DIR__ . '/..' . '/filament/forms/src/Components/Concerns/HasJsRenderer.php',
         'Filament\\Forms\\Components\\Concerns\\HasLoadingMessage' => __DIR__ . '/..' . '/filament/forms/src/Components/Concerns/HasLoadingMessage.php',
+        'Filament\\Forms\\Components\\Concerns\\HasLoadingPlaceholder' => __DIR__ . '/..' . '/filament/forms/src/Components/Concerns/HasLoadingPlaceholder.php',
         'Filament\\Forms\\Components\\Concerns\\HasMaxHeight' => __DIR__ . '/..' . '/filament/forms/src/Components/Concerns/HasMaxHeight.php',
         'Filament\\Forms\\Components\\Concerns\\HasMinHeight' => __DIR__ . '/..' . '/filament/forms/src/Components/Concerns/HasMinHeight.php',
         'Filament\\Forms\\Components\\Concerns\\HasNestedRecursiveValidationRules' => __DIR__ . '/..' . '/filament/forms/src/Components/Concerns/HasNestedRecursiveValidationRules.php',
@@ -1932,9 +1994,11 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Forms\\Components\\Concerns\\HasTooltips' => __DIR__ . '/..' . '/filament/forms/src/Components/Concerns/HasTooltips.php',
         'Filament\\Forms\\Components\\Concerns\\HasUploadingMessage' => __DIR__ . '/..' . '/filament/forms/src/Components/Concerns/HasUploadingMessage.php',
         'Filament\\Forms\\Components\\Concerns\\InteractsWithToolbarButtons' => __DIR__ . '/..' . '/filament/forms/src/Components/Concerns/InteractsWithToolbarButtons.php',
+        'Filament\\Forms\\Components\\ContentFaker' => __DIR__ . '/..' . '/filament/forms/src/Components/ContentFaker.php',
         'Filament\\Forms\\Components\\Contracts\\CanBeLengthConstrained' => __DIR__ . '/..' . '/filament/forms/src/Components/Contracts/CanBeLengthConstrained.php',
         'Filament\\Forms\\Components\\Contracts\\CanDisableOptions' => __DIR__ . '/..' . '/filament/forms/src/Components/Contracts/CanDisableOptions.php',
         'Filament\\Forms\\Components\\Contracts\\CanHaveNumericState' => __DIR__ . '/..' . '/filament/forms/src/Components/Contracts/CanHaveNumericState.php',
+        'Filament\\Forms\\Components\\Contracts\\HasAffixes' => __DIR__ . '/..' . '/filament/forms/src/Components/Contracts/HasAffixes.php',
         'Filament\\Forms\\Components\\Contracts\\HasNestedRecursiveValidationRules' => __DIR__ . '/..' . '/filament/forms/src/Components/Contracts/HasNestedRecursiveValidationRules.php',
         'Filament\\Forms\\Components\\Contracts\\HasValidationRules' => __DIR__ . '/..' . '/filament/forms/src/Components/Contracts/HasValidationRules.php',
         'Filament\\Forms\\Components\\DatePicker' => __DIR__ . '/..' . '/filament/forms/src/Components/DatePicker.php',
@@ -1942,9 +2006,11 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Forms\\Components\\Field' => __DIR__ . '/..' . '/filament/forms/src/Components/Field.php',
         'Filament\\Forms\\Components\\FileUpload' => __DIR__ . '/..' . '/filament/forms/src/Components/FileUpload.php',
         'Filament\\Forms\\Components\\Hidden' => __DIR__ . '/..' . '/filament/forms/src/Components/Hidden.php',
+        'Filament\\Forms\\Components\\JsField' => __DIR__ . '/..' . '/filament/forms/src/Components/JsField.php',
         'Filament\\Forms\\Components\\KeyValue' => __DIR__ . '/..' . '/filament/forms/src/Components/KeyValue.php',
         'Filament\\Forms\\Components\\LivewireField' => __DIR__ . '/..' . '/filament/forms/src/Components/LivewireField.php',
         'Filament\\Forms\\Components\\MarkdownEditor' => __DIR__ . '/..' . '/filament/forms/src/Components/MarkdownEditor.php',
+        'Filament\\Forms\\Components\\MarkdownEditor\\MarkdownFaker' => __DIR__ . '/..' . '/filament/forms/src/Components/MarkdownEditor/MarkdownFaker.php',
         'Filament\\Forms\\Components\\ModalTableSelect' => __DIR__ . '/..' . '/filament/forms/src/Components/ModalTableSelect.php',
         'Filament\\Forms\\Components\\MorphToSelect' => __DIR__ . '/..' . '/filament/forms/src/Components/MorphToSelect.php',
         'Filament\\Forms\\Components\\MorphToSelect\\Type' => __DIR__ . '/..' . '/filament/forms/src/Components/MorphToSelect/Type.php',
@@ -1961,6 +2027,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Forms\\Components\\RichEditor\\Actions\\GridAction' => __DIR__ . '/..' . '/filament/forms/src/Components/RichEditor/Actions/GridAction.php',
         'Filament\\Forms\\Components\\RichEditor\\Actions\\LinkAction' => __DIR__ . '/..' . '/filament/forms/src/Components/RichEditor/Actions/LinkAction.php',
         'Filament\\Forms\\Components\\RichEditor\\Actions\\TextColorAction' => __DIR__ . '/..' . '/filament/forms/src/Components/RichEditor/Actions/TextColorAction.php',
+        'Filament\\Forms\\Components\\RichEditor\\Contracts\\CanGenerateFakeConfiguration' => __DIR__ . '/..' . '/filament/forms/src/Components/RichEditor/Contracts/CanGenerateFakeConfiguration.php',
         'Filament\\Forms\\Components\\RichEditor\\EditorCommand' => __DIR__ . '/..' . '/filament/forms/src/Components/RichEditor/EditorCommand.php',
         'Filament\\Forms\\Components\\RichEditor\\FileAttachmentProviders\\Contracts\\FileAttachmentProvider' => __DIR__ . '/..' . '/filament/forms/src/Components/RichEditor/FileAttachmentProviders/Contracts/FileAttachmentProvider.php',
         'Filament\\Forms\\Components\\RichEditor\\MentionProvider' => __DIR__ . '/..' . '/filament/forms/src/Components/RichEditor/MentionProvider.php',
@@ -1971,7 +2038,9 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Forms\\Components\\RichEditor\\Plugins\\Contracts\\RichContentPlugin' => __DIR__ . '/..' . '/filament/forms/src/Components/RichEditor/Plugins/Contracts/RichContentPlugin.php',
         'Filament\\Forms\\Components\\RichEditor\\RichContentAttribute' => __DIR__ . '/..' . '/filament/forms/src/Components/RichEditor/RichContentAttribute.php',
         'Filament\\Forms\\Components\\RichEditor\\RichContentCustomBlock' => __DIR__ . '/..' . '/filament/forms/src/Components/RichEditor/RichContentCustomBlock.php',
+        'Filament\\Forms\\Components\\RichEditor\\RichContentFaker' => __DIR__ . '/..' . '/filament/forms/src/Components/RichEditor/RichContentFaker.php',
         'Filament\\Forms\\Components\\RichEditor\\RichContentRenderer' => __DIR__ . '/..' . '/filament/forms/src/Components/RichEditor/RichContentRenderer.php',
+        'Filament\\Forms\\Components\\RichEditor\\RichEditorDocumentNormalizer' => __DIR__ . '/..' . '/filament/forms/src/Components/RichEditor/RichEditorDocumentNormalizer.php',
         'Filament\\Forms\\Components\\RichEditor\\RichEditorTool' => __DIR__ . '/..' . '/filament/forms/src/Components/RichEditor/RichEditorTool.php',
         'Filament\\Forms\\Components\\RichEditor\\StateCasts\\RichEditorStateCast' => __DIR__ . '/..' . '/filament/forms/src/Components/RichEditor/StateCasts/RichEditorStateCast.php',
         'Filament\\Forms\\Components\\RichEditor\\TextColor' => __DIR__ . '/..' . '/filament/forms/src/Components/RichEditor/TextColor.php',
@@ -2008,6 +2077,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Forms\\Components\\ViewField' => __DIR__ . '/..' . '/filament/forms/src/Components/ViewField.php',
         'Filament\\Forms\\Concerns\\InteractsWithForms' => __DIR__ . '/..' . '/filament/forms/src/Concerns/InteractsWithForms.php',
         'Filament\\Forms\\Contracts\\HasForms' => __DIR__ . '/..' . '/filament/forms/src/Contracts/HasForms.php',
+        'Filament\\Forms\\FakerProvider' => __DIR__ . '/..' . '/filament/forms/src/FakerProvider.php',
         'Filament\\Forms\\FormsComponent' => __DIR__ . '/..' . '/filament/forms/src/FormsComponent.php',
         'Filament\\Forms\\FormsServiceProvider' => __DIR__ . '/..' . '/filament/forms/src/FormsServiceProvider.php',
         'Filament\\Forms\\Testing\\TestsFormComponentActions' => __DIR__ . '/..' . '/filament/forms/src/Testing/TestsFormComponentActions.php',
@@ -2062,9 +2132,11 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Livewire\\DatabaseNotifications' => __DIR__ . '/..' . '/filament/filament/src/Livewire/DatabaseNotifications.php',
         'Filament\\Livewire\\GlobalSearch' => __DIR__ . '/..' . '/filament/filament/src/Livewire/GlobalSearch.php',
         'Filament\\Livewire\\Notifications' => __DIR__ . '/..' . '/filament/filament/src/Livewire/Notifications.php',
+        'Filament\\Livewire\\ScopedModelPropertiesComponentHook' => __DIR__ . '/..' . '/filament/filament/src/Livewire/ScopedModelPropertiesComponentHook.php',
         'Filament\\Livewire\\Sidebar' => __DIR__ . '/..' . '/filament/filament/src/Livewire/Sidebar.php',
         'Filament\\Livewire\\SimpleUserMenu' => __DIR__ . '/..' . '/filament/filament/src/Livewire/SimpleUserMenu.php',
         'Filament\\Livewire\\Topbar' => __DIR__ . '/..' . '/filament/filament/src/Livewire/Topbar.php',
+        'Filament\\Livewire\\ValidatePanelOrigin' => __DIR__ . '/..' . '/filament/filament/src/Livewire/ValidatePanelOrigin.php',
         'Filament\\Models\\Contracts\\FilamentUser' => __DIR__ . '/..' . '/filament/filament/src/Models/Contracts/FilamentUser.php',
         'Filament\\Models\\Contracts\\HasAvatar' => __DIR__ . '/..' . '/filament/filament/src/Models/Contracts/HasAvatar.php',
         'Filament\\Models\\Contracts\\HasCurrentTenantLabel' => __DIR__ . '/..' . '/filament/filament/src/Models/Contracts/HasCurrentTenantLabel.php',
@@ -2092,9 +2164,12 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Notifications\\Concerns\\HasTitle' => __DIR__ . '/..' . '/filament/notifications/src/Concerns/HasTitle.php',
         'Filament\\Notifications\\DatabaseNotification' => __DIR__ . '/..' . '/filament/notifications/src/DatabaseNotification.php',
         'Filament\\Notifications\\Events\\DatabaseNotificationsSent' => __DIR__ . '/..' . '/filament/notifications/src/Events/DatabaseNotificationsSent.php',
+        'Filament\\Notifications\\Http\\Middleware\\InitializeNotificationMailbox' => __DIR__ . '/..' . '/filament/notifications/src/Http/Middleware/InitializeNotificationMailbox.php',
+        'Filament\\Notifications\\Http\\Middleware\\PublishNotifications' => __DIR__ . '/..' . '/filament/notifications/src/Http/Middleware/PublishNotifications.php',
         'Filament\\Notifications\\Livewire\\DatabaseNotifications' => __DIR__ . '/..' . '/filament/notifications/src/Livewire/DatabaseNotifications.php',
         'Filament\\Notifications\\Livewire\\Notifications' => __DIR__ . '/..' . '/filament/notifications/src/Livewire/Notifications.php',
         'Filament\\Notifications\\Notification' => __DIR__ . '/..' . '/filament/notifications/src/Notification.php',
+        'Filament\\Notifications\\NotificationMailbox' => __DIR__ . '/..' . '/filament/notifications/src/NotificationMailbox.php',
         'Filament\\Notifications\\NotificationsServiceProvider' => __DIR__ . '/..' . '/filament/notifications/src/NotificationsServiceProvider.php',
         'Filament\\Notifications\\Testing\\TestsNotifications' => __DIR__ . '/..' . '/filament/notifications/src/Testing/TestsNotifications.php',
         'Filament\\Notifications\\View\\Components\\NotificationComponent' => __DIR__ . '/..' . '/filament/notifications/src/View/Components/NotificationComponent.php',
@@ -2160,6 +2235,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Panel\\Concerns\\HasTopbar' => __DIR__ . '/..' . '/filament/filament/src/Panel/Concerns/HasTopbar.php',
         'Filament\\Panel\\Concerns\\HasUnsavedChangesAlerts' => __DIR__ . '/..' . '/filament/filament/src/Panel/Concerns/HasUnsavedChangesAlerts.php',
         'Filament\\Panel\\Concerns\\HasUserMenu' => __DIR__ . '/..' . '/filament/filament/src/Panel/Concerns/HasUserMenu.php',
+        'Filament\\QueryBuilder\\Concerns\\HasConstraints' => __DIR__ . '/..' . '/filament/query-builder/src/Concerns/HasConstraints.php',
         'Filament\\QueryBuilder\\Constraints\\BooleanConstraint' => __DIR__ . '/..' . '/filament/query-builder/src/Constraints/BooleanConstraint.php',
         'Filament\\QueryBuilder\\Constraints\\BooleanConstraint\\Operators\\IsTrueOperator' => __DIR__ . '/..' . '/filament/query-builder/src/Constraints/BooleanConstraint/Operators/IsTrueOperator.php',
         'Filament\\QueryBuilder\\Constraints\\Concerns\\CanBeNullable' => __DIR__ . '/..' . '/filament/query-builder/src/Constraints/Concerns/CanBeNullable.php',
@@ -2169,6 +2245,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\QueryBuilder\\Constraints\\Constraint' => __DIR__ . '/..' . '/filament/query-builder/src/Constraints/Constraint.php',
         'Filament\\QueryBuilder\\Constraints\\DateConstraint' => __DIR__ . '/..' . '/filament/query-builder/src/Constraints/DateConstraint.php',
         'Filament\\QueryBuilder\\Constraints\\DateConstraint\\DateUnit' => __DIR__ . '/..' . '/filament/query-builder/src/Constraints/DateConstraint/DateUnit.php',
+        'Filament\\QueryBuilder\\Constraints\\DateConstraint\\Operators\\Concerns\\CanQueryDateRanges' => __DIR__ . '/..' . '/filament/query-builder/src/Constraints/DateConstraint/Operators/Concerns/CanQueryDateRanges.php',
         'Filament\\QueryBuilder\\Constraints\\DateConstraint\\Operators\\IsAfterOperator' => __DIR__ . '/..' . '/filament/query-builder/src/Constraints/DateConstraint/Operators/IsAfterOperator.php',
         'Filament\\QueryBuilder\\Constraints\\DateConstraint\\Operators\\IsBeforeOperator' => __DIR__ . '/..' . '/filament/query-builder/src/Constraints/DateConstraint/Operators/IsBeforeOperator.php',
         'Filament\\QueryBuilder\\Constraints\\DateConstraint\\Operators\\IsDateOperator' => __DIR__ . '/..' . '/filament/query-builder/src/Constraints/DateConstraint/Operators/IsDateOperator.php',
@@ -2199,6 +2276,10 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\QueryBuilder\\Models\\Scopes\\QueryBuilderScope' => __DIR__ . '/..' . '/filament/query-builder/src/Models/Scopes/QueryBuilderScope.php',
         'Filament\\QueryBuilder\\QueryBuilderServiceProvider' => __DIR__ . '/..' . '/filament/query-builder/src/QueryBuilderServiceProvider.php',
         'Filament\\QueryBuilder\\View\\QueryBuilderIconAlias' => __DIR__ . '/..' . '/filament/query-builder/src/View/QueryBuilderIconAlias.php',
+        'Filament\\Queue\\Middleware\\RestoreExportPanel' => __DIR__ . '/..' . '/filament/filament/src/Queue/Middleware/RestoreExportPanel.php',
+        'Filament\\Queue\\Middleware\\RestoreImportPanel' => __DIR__ . '/..' . '/filament/filament/src/Queue/Middleware/RestoreImportPanel.php',
+        'Filament\\Queue\\Middleware\\RestoreImportTenant' => __DIR__ . '/..' . '/filament/filament/src/Queue/Middleware/RestoreImportTenant.php',
+        'Filament\\Queue\\Middleware\\RestorePanel' => __DIR__ . '/..' . '/filament/filament/src/Queue/Middleware/RestorePanel.php',
         'Filament\\Resources\\Concerns\\HasTabs' => __DIR__ . '/..' . '/filament/filament/src/Resources/Concerns/HasTabs.php',
         'Filament\\Resources\\Concerns\\InteractsWithRelationshipTable' => __DIR__ . '/..' . '/filament/filament/src/Resources/Concerns/InteractsWithRelationshipTable.php',
         'Filament\\Resources\\Events\\RecordCreated' => __DIR__ . '/..' . '/filament/filament/src/Resources/Events/RecordCreated.php',
@@ -2221,6 +2302,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Resources\\Pages\\PageRegistration' => __DIR__ . '/..' . '/filament/filament/src/Resources/Pages/PageRegistration.php',
         'Filament\\Resources\\Pages\\ViewRecord' => __DIR__ . '/..' . '/filament/filament/src/Resources/Pages/ViewRecord.php',
         'Filament\\Resources\\ParentResourceRegistration' => __DIR__ . '/..' . '/filament/filament/src/Resources/ParentResourceRegistration.php',
+        'Filament\\Resources\\RelationManagers\\Concerns\\CanAuthorizeAccess' => __DIR__ . '/..' . '/filament/filament/src/Resources/RelationManagers/Concerns/CanAuthorizeAccess.php',
         'Filament\\Resources\\RelationManagers\\RelationGroup' => __DIR__ . '/..' . '/filament/filament/src/Resources/RelationManagers/RelationGroup.php',
         'Filament\\Resources\\RelationManagers\\RelationManager' => __DIR__ . '/..' . '/filament/filament/src/Resources/RelationManagers/RelationManager.php',
         'Filament\\Resources\\RelationManagers\\RelationManagerConfiguration' => __DIR__ . '/..' . '/filament/filament/src/Resources/RelationManagers/RelationManagerConfiguration.php',
@@ -2251,7 +2333,6 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Schemas\\Components\\Concerns\\BelongsToModel' => __DIR__ . '/..' . '/filament/schemas/src/Components/Concerns/BelongsToModel.php',
         'Filament\\Schemas\\Components\\Concerns\\CanBeCollapsed' => __DIR__ . '/..' . '/filament/schemas/src/Components/Concerns/CanBeCollapsed.php',
         'Filament\\Schemas\\Components\\Concerns\\CanBeCompact' => __DIR__ . '/..' . '/filament/schemas/src/Components/Concerns/CanBeCompact.php',
-        'Filament\\Schemas\\Components\\Concerns\\CanBeConcealed' => __DIR__ . '/..' . '/filament/schemas/src/Components/Concerns/CanBeConcealed.php',
         'Filament\\Schemas\\Components\\Concerns\\CanBeDisabled' => __DIR__ . '/..' . '/filament/schemas/src/Components/Concerns/CanBeDisabled.php',
         'Filament\\Schemas\\Components\\Concerns\\CanBeDivided' => __DIR__ . '/..' . '/filament/schemas/src/Components/Concerns/CanBeDivided.php',
         'Filament\\Schemas\\Components\\Concerns\\CanBeGridContainer' => __DIR__ . '/..' . '/filament/schemas/src/Components/Concerns/CanBeGridContainer.php',
@@ -2260,6 +2341,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Schemas\\Components\\Concerns\\CanBeRepeated' => __DIR__ . '/..' . '/filament/schemas/src/Components/Concerns/CanBeRepeated.php',
         'Filament\\Schemas\\Components\\Concerns\\CanBeSecondary' => __DIR__ . '/..' . '/filament/schemas/src/Components/Concerns/CanBeSecondary.php',
         'Filament\\Schemas\\Components\\Concerns\\CanGetStateFromRelationships' => __DIR__ . '/..' . '/filament/schemas/src/Components/Concerns/CanGetStateFromRelationships.php',
+        'Filament\\Schemas\\Components\\Concerns\\CanLimitItemsForProcessing' => __DIR__ . '/..' . '/filament/schemas/src/Components/Concerns/CanLimitItemsForProcessing.php',
         'Filament\\Schemas\\Components\\Concerns\\CanOpenUrl' => __DIR__ . '/..' . '/filament/schemas/src/Components/Concerns/CanOpenUrl.php',
         'Filament\\Schemas\\Components\\Concerns\\CanPartiallyRender' => __DIR__ . '/..' . '/filament/schemas/src/Components/Concerns/CanPartiallyRender.php',
         'Filament\\Schemas\\Components\\Concerns\\CanPersistTab' => __DIR__ . '/..' . '/filament/schemas/src/Components/Concerns/CanPersistTab.php',
@@ -2281,6 +2363,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Schemas\\Components\\Concerns\\HasHeadings' => __DIR__ . '/..' . '/filament/schemas/src/Components/Concerns/HasHeadings.php',
         'Filament\\Schemas\\Components\\Concerns\\HasId' => __DIR__ . '/..' . '/filament/schemas/src/Components/Concerns/HasId.php',
         'Filament\\Schemas\\Components\\Concerns\\HasInlineLabel' => __DIR__ . '/..' . '/filament/schemas/src/Components/Concerns/HasInlineLabel.php',
+        'Filament\\Schemas\\Components\\Concerns\\HasJsRenderer' => __DIR__ . '/..' . '/filament/schemas/src/Components/Concerns/HasJsRenderer.php',
         'Filament\\Schemas\\Components\\Concerns\\HasKey' => __DIR__ . '/..' . '/filament/schemas/src/Components/Concerns/HasKey.php',
         'Filament\\Schemas\\Components\\Concerns\\HasLabel' => __DIR__ . '/..' . '/filament/schemas/src/Components/Concerns/HasLabel.php',
         'Filament\\Schemas\\Components\\Concerns\\HasMaxWidth' => __DIR__ . '/..' . '/filament/schemas/src/Components/Concerns/HasMaxWidth.php',
@@ -2304,10 +2387,12 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Schemas\\Components\\Html' => __DIR__ . '/..' . '/filament/schemas/src/Components/Html.php',
         'Filament\\Schemas\\Components\\Icon' => __DIR__ . '/..' . '/filament/schemas/src/Components/Icon.php',
         'Filament\\Schemas\\Components\\Image' => __DIR__ . '/..' . '/filament/schemas/src/Components/Image.php',
+        'Filament\\Schemas\\Components\\JsComponent' => __DIR__ . '/..' . '/filament/schemas/src/Components/JsComponent.php',
         'Filament\\Schemas\\Components\\Livewire' => __DIR__ . '/..' . '/filament/schemas/src/Components/Livewire.php',
         'Filament\\Schemas\\Components\\RenderHook' => __DIR__ . '/..' . '/filament/schemas/src/Components/RenderHook.php',
         'Filament\\Schemas\\Components\\Section' => __DIR__ . '/..' . '/filament/schemas/src/Components/Section.php',
         'Filament\\Schemas\\Components\\StateCasts\\BooleanStateCast' => __DIR__ . '/..' . '/filament/schemas/src/Components/StateCasts/BooleanStateCast.php',
+        'Filament\\Schemas\\Components\\StateCasts\\Contracts\\ReadOnlyStateCast' => __DIR__ . '/..' . '/filament/schemas/src/Components/StateCasts/Contracts/ReadOnlyStateCast.php',
         'Filament\\Schemas\\Components\\StateCasts\\Contracts\\StateCast' => __DIR__ . '/..' . '/filament/schemas/src/Components/StateCasts/Contracts/StateCast.php',
         'Filament\\Schemas\\Components\\StateCasts\\DateTimeStateCast' => __DIR__ . '/..' . '/filament/schemas/src/Components/StateCasts/DateTimeStateCast.php',
         'Filament\\Schemas\\Components\\StateCasts\\EnumArrayStateCast' => __DIR__ . '/..' . '/filament/schemas/src/Components/StateCasts/EnumArrayStateCast.php',
@@ -2319,6 +2404,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Schemas\\Components\\StateCasts\\OptionsArrayStateCast' => __DIR__ . '/..' . '/filament/schemas/src/Components/StateCasts/OptionsArrayStateCast.php',
         'Filament\\Schemas\\Components\\StateCasts\\SliderStateCast' => __DIR__ . '/..' . '/filament/schemas/src/Components/StateCasts/SliderStateCast.php',
         'Filament\\Schemas\\Components\\StateCasts\\StripCharactersStateCast' => __DIR__ . '/..' . '/filament/schemas/src/Components/StateCasts/StripCharactersStateCast.php',
+        'Filament\\Schemas\\Components\\StateCasts\\TrimStateCast' => __DIR__ . '/..' . '/filament/schemas/src/Components/StateCasts/TrimStateCast.php',
         'Filament\\Schemas\\Components\\Tabs' => __DIR__ . '/..' . '/filament/schemas/src/Components/Tabs.php',
         'Filament\\Schemas\\Components\\Tabs\\Tab' => __DIR__ . '/..' . '/filament/schemas/src/Components/Tabs/Tab.php',
         'Filament\\Schemas\\Components\\Text' => __DIR__ . '/..' . '/filament/schemas/src/Components/Text.php',
@@ -2351,15 +2437,18 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Schemas\\Concerns\\HasStateBindingModifiers' => __DIR__ . '/..' . '/filament/schemas/src/Concerns/HasStateBindingModifiers.php',
         'Filament\\Schemas\\Concerns\\InteractsWithSchemas' => __DIR__ . '/..' . '/filament/schemas/src/Concerns/InteractsWithSchemas.php',
         'Filament\\Schemas\\Concerns\\ResolvesDynamicLivewireProperties' => __DIR__ . '/..' . '/filament/schemas/src/Concerns/ResolvesDynamicLivewireProperties.php',
+        'Filament\\Schemas\\Concerns\\RestrictsFileUploadsToSchemaComponents' => __DIR__ . '/..' . '/filament/schemas/src/Concerns/RestrictsFileUploadsToSchemaComponents.php',
         'Filament\\Schemas\\Contracts\\HasRenderHookScopes' => __DIR__ . '/..' . '/filament/schemas/src/Contracts/HasRenderHookScopes.php',
         'Filament\\Schemas\\Contracts\\HasSchemas' => __DIR__ . '/..' . '/filament/schemas/src/Contracts/HasSchemas.php',
         'Filament\\Schemas\\JsContent' => __DIR__ . '/..' . '/filament/schemas/src/JsContent.php',
         'Filament\\Schemas\\Schema' => __DIR__ . '/..' . '/filament/schemas/src/Schema.php',
         'Filament\\Schemas\\SchemasServiceProvider' => __DIR__ . '/..' . '/filament/schemas/src/SchemasServiceProvider.php',
+        'Filament\\Schemas\\StatePathSegment' => __DIR__ . '/..' . '/filament/schemas/src/StatePathSegment.php',
         'Filament\\Schemas\\Testing\\TestsSchemas' => __DIR__ . '/..' . '/filament/schemas/src/Testing/TestsSchemas.php',
         'Filament\\Schemas\\View\\Components\\IconComponent' => __DIR__ . '/..' . '/filament/schemas/src/View/Components/IconComponent.php',
         'Filament\\Schemas\\View\\Components\\TextComponent' => __DIR__ . '/..' . '/filament/schemas/src/View/Components/TextComponent.php',
         'Filament\\Schemas\\View\\SchemaIconAlias' => __DIR__ . '/..' . '/filament/schemas/src/View/SchemaIconAlias.php',
+        'Filament\\Schemas\\View\\SchemasIconAlias' => __DIR__ . '/..' . '/filament/schemas/src/View/SchemasIconAlias.php',
         'Filament\\Support\\ArrayRecord' => __DIR__ . '/..' . '/filament/support/src/ArrayRecord.php',
         'Filament\\Support\\Assets\\AlpineComponent' => __DIR__ . '/..' . '/filament/support/src/Assets/AlpineComponent.php',
         'Filament\\Support\\Assets\\Asset' => __DIR__ . '/..' . '/filament/support/src/Assets/Asset.php',
@@ -2384,8 +2473,10 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Support\\Commands\\Concerns\\CanAskForSchema' => __DIR__ . '/..' . '/filament/support/src/Commands/Concerns/CanAskForSchema.php',
         'Filament\\Support\\Commands\\Concerns\\CanAskForViewLocation' => __DIR__ . '/..' . '/filament/support/src/Commands/Concerns/CanAskForViewLocation.php',
         'Filament\\Support\\Commands\\Concerns\\CanCachePanelComponents' => __DIR__ . '/..' . '/filament/support/src/Commands/Concerns/CanCachePanelComponents.php',
+        'Filament\\Support\\Commands\\Concerns\\CanConfigureVite' => __DIR__ . '/..' . '/filament/support/src/Commands/Concerns/CanConfigureVite.php',
         'Filament\\Support\\Commands\\Concerns\\CanGeneratePanels' => __DIR__ . '/..' . '/filament/support/src/Commands/Concerns/CanGeneratePanels.php',
         'Filament\\Support\\Commands\\Concerns\\CanIndentStrings' => __DIR__ . '/..' . '/filament/support/src/Commands/Concerns/CanIndentStrings.php',
+        'Filament\\Support\\Commands\\Concerns\\CanManageJavaScriptPackages' => __DIR__ . '/..' . '/filament/support/src/Commands/Concerns/CanManageJavaScriptPackages.php',
         'Filament\\Support\\Commands\\Concerns\\CanManipulateFiles' => __DIR__ . '/..' . '/filament/support/src/Commands/Concerns/CanManipulateFiles.php',
         'Filament\\Support\\Commands\\Concerns\\CanOpenUrlInBrowser' => __DIR__ . '/..' . '/filament/support/src/Commands/Concerns/CanOpenUrlInBrowser.php',
         'Filament\\Support\\Commands\\Concerns\\CanReadModelSchemas' => __DIR__ . '/..' . '/filament/support/src/Commands/Concerns/CanReadModelSchemas.php',
@@ -2399,13 +2490,16 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Support\\Commands\\FileGenerators\\Concerns\\CanCheckFileGenerationFlags' => __DIR__ . '/..' . '/filament/support/src/Commands/FileGenerators/Concerns/CanCheckFileGenerationFlags.php',
         'Filament\\Support\\Commands\\FileGenerators\\Concerns\\CanGenerateViewProperty' => __DIR__ . '/..' . '/filament/support/src/Commands/FileGenerators/Concerns/CanGenerateViewProperty.php',
         'Filament\\Support\\Commands\\FileGenerators\\Contracts\\FileGenerator' => __DIR__ . '/..' . '/filament/support/src/Commands/FileGenerators/Contracts/FileGenerator.php',
+        'Filament\\Support\\Commands\\FileGenerators\\Contracts\\HasSkippedColumns' => __DIR__ . '/..' . '/filament/support/src/Commands/FileGenerators/Contracts/HasSkippedColumns.php',
         'Filament\\Support\\Commands\\FileGenerators\\FileGenerationFlag' => __DIR__ . '/..' . '/filament/support/src/Commands/FileGenerators/FileGenerationFlag.php',
         'Filament\\Support\\Commands\\InstallCommand' => __DIR__ . '/..' . '/filament/support/src/Commands/InstallCommand.php',
         'Filament\\Support\\Commands\\MakeIssueCommand' => __DIR__ . '/..' . '/filament/support/src/Commands/MakeIssueCommand.php',
         'Filament\\Support\\Commands\\OptimizeClearCommand' => __DIR__ . '/..' . '/filament/support/src/Commands/OptimizeClearCommand.php',
         'Filament\\Support\\Commands\\OptimizeCommand' => __DIR__ . '/..' . '/filament/support/src/Commands/OptimizeCommand.php',
         'Filament\\Support\\Commands\\UpgradeCommand' => __DIR__ . '/..' . '/filament/support/src/Commands/UpgradeCommand.php',
+        'Filament\\Support\\Components\\Attributes\\Exposed' => __DIR__ . '/..' . '/filament/support/src/Components/Attributes/Exposed.php',
         'Filament\\Support\\Components\\Attributes\\ExposedLivewireMethod' => __DIR__ . '/..' . '/filament/support/src/Components/Attributes/ExposedLivewireMethod.php',
+        'Filament\\Support\\Components\\Attributes\\Unexposed' => __DIR__ . '/..' . '/filament/support/src/Components/Attributes/Unexposed.php',
         'Filament\\Support\\Components\\Component' => __DIR__ . '/..' . '/filament/support/src/Components/Component.php',
         'Filament\\Support\\Components\\ComponentManager' => __DIR__ . '/..' . '/filament/support/src/Components/ComponentManager.php',
         'Filament\\Support\\Components\\Contracts\\HasEmbeddedView' => __DIR__ . '/..' . '/filament/support/src/Components/Contracts/HasEmbeddedView.php',
@@ -2415,8 +2509,11 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Support\\Concerns\\CanBeContained' => __DIR__ . '/..' . '/filament/support/src/Concerns/CanBeContained.php',
         'Filament\\Support\\Concerns\\CanBeCopied' => __DIR__ . '/..' . '/filament/support/src/Concerns/CanBeCopied.php',
         'Filament\\Support\\Concerns\\CanBeLazy' => __DIR__ . '/..' . '/filament/support/src/Concerns/CanBeLazy.php',
+        'Filament\\Support\\Concerns\\CanBeLazyLoaded' => __DIR__ . '/..' . '/filament/support/src/Concerns/CanBeLazyLoaded.php',
+        'Filament\\Support\\Concerns\\CanCallHooks' => __DIR__ . '/..' . '/filament/support/src/Concerns/CanCallHooks.php',
         'Filament\\Support\\Concerns\\CanConfigureCommonMark' => __DIR__ . '/..' . '/filament/support/src/Concerns/CanConfigureCommonMark.php',
         'Filament\\Support\\Concerns\\CanGrow' => __DIR__ . '/..' . '/filament/support/src/Concerns/CanGrow.php',
+        'Filament\\Support\\Concerns\\CanLazyLoadState' => __DIR__ . '/..' . '/filament/support/src/Concerns/CanLazyLoadState.php',
         'Filament\\Support\\Concerns\\CanOrderColumns' => __DIR__ . '/..' . '/filament/support/src/Concerns/CanOrderColumns.php',
         'Filament\\Support\\Concerns\\CanSpanColumns' => __DIR__ . '/..' . '/filament/support/src/Concerns/CanSpanColumns.php',
         'Filament\\Support\\Concerns\\CanWrap' => __DIR__ . '/..' . '/filament/support/src/Concerns/CanWrap.php',
@@ -2438,7 +2535,9 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Support\\Concerns\\HasIconPosition' => __DIR__ . '/..' . '/filament/support/src/Concerns/HasIconPosition.php',
         'Filament\\Support\\Concerns\\HasIconSize' => __DIR__ . '/..' . '/filament/support/src/Concerns/HasIconSize.php',
         'Filament\\Support\\Concerns\\HasLineClamp' => __DIR__ . '/..' . '/filament/support/src/Concerns/HasLineClamp.php',
+        'Filament\\Support\\Concerns\\HasLoadingPlaceholder' => __DIR__ . '/..' . '/filament/support/src/Concerns/HasLoadingPlaceholder.php',
         'Filament\\Support\\Concerns\\HasPlaceholder' => __DIR__ . '/..' . '/filament/support/src/Concerns/HasPlaceholder.php',
+        'Filament\\Support\\Concerns\\HasRelatedRecord' => __DIR__ . '/..' . '/filament/support/src/Concerns/HasRelatedRecord.php',
         'Filament\\Support\\Concerns\\HasReorderAnimationDuration' => __DIR__ . '/..' . '/filament/support/src/Concerns/HasReorderAnimationDuration.php',
         'Filament\\Support\\Concerns\\HasTooltip' => __DIR__ . '/..' . '/filament/support/src/Concerns/HasTooltip.php',
         'Filament\\Support\\Concerns\\HasVerticalAlignment' => __DIR__ . '/..' . '/filament/support/src/Concerns/HasVerticalAlignment.php',
@@ -2453,11 +2552,6 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Support\\Contracts\\LoadingIndicator' => __DIR__ . '/..' . '/filament/support/src/Contracts/LoadingIndicator.php',
         'Filament\\Support\\Contracts\\ScalableIcon' => __DIR__ . '/..' . '/filament/support/src/Contracts/ScalableIcon.php',
         'Filament\\Support\\Contracts\\TranslatableContentDriver' => __DIR__ . '/..' . '/filament/support/src/Contracts/TranslatableContentDriver.php',
-        'Filament\\Support\\EloquentSerializer\\EloquentSerializer' => __DIR__ . '/..' . '/filament/support/src/EloquentSerializer/EloquentSerializer.php',
-        'Filament\\Support\\EloquentSerializer\\Grammars\\EloquentBuilderGrammar' => __DIR__ . '/..' . '/filament/support/src/EloquentSerializer/Grammars/EloquentBuilderGrammar.php',
-        'Filament\\Support\\EloquentSerializer\\Grammars\\ModelGrammar' => __DIR__ . '/..' . '/filament/support/src/EloquentSerializer/Grammars/ModelGrammar.php',
-        'Filament\\Support\\EloquentSerializer\\Grammars\\QueryBuilderGrammar' => __DIR__ . '/..' . '/filament/support/src/EloquentSerializer/Grammars/QueryBuilderGrammar.php',
-        'Filament\\Support\\EloquentSerializer\\Package' => __DIR__ . '/..' . '/filament/support/src/EloquentSerializer/Package.php',
         'Filament\\Support\\Enums\\Alignment' => __DIR__ . '/..' . '/filament/support/src/Enums/Alignment.php',
         'Filament\\Support\\Enums\\ArgumentValue' => __DIR__ . '/..' . '/filament/support/src/Enums/ArgumentValue.php',
         'Filament\\Support\\Enums\\FontFamily' => __DIR__ . '/..' . '/filament/support/src/Enums/FontFamily.php',
@@ -2483,14 +2577,19 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Support\\Facades\\FilamentView' => __DIR__ . '/..' . '/filament/support/src/Facades/FilamentView.php',
         'Filament\\Support\\Icons\\Heroicon' => __DIR__ . '/..' . '/filament/support/src/Icons/Heroicon.php',
         'Filament\\Support\\Icons\\IconManager' => __DIR__ . '/..' . '/filament/support/src/Icons/IconManager.php',
+        'Filament\\Support\\Livewire\\MethodAccess' => __DIR__ . '/..' . '/filament/support/src/Livewire/MethodAccess.php',
         'Filament\\Support\\Livewire\\Partials\\DataStoreOverride' => __DIR__ . '/..' . '/filament/support/src/Livewire/Partials/DataStoreOverride.php',
         'Filament\\Support\\Livewire\\Partials\\PartialsComponentHook' => __DIR__ . '/..' . '/filament/support/src/Livewire/Partials/PartialsComponentHook.php',
         'Filament\\Support\\Markdown' => __DIR__ . '/..' . '/filament/support/src/Markdown.php',
         'Filament\\Support\\RawJs' => __DIR__ . '/..' . '/filament/support/src/RawJs.php',
+        'Filament\\Support\\Services\\FilesystemPathResolver' => __DIR__ . '/..' . '/filament/support/src/Services/FilesystemPathResolver.php',
         'Filament\\Support\\Services\\RelationshipJoiner' => __DIR__ . '/..' . '/filament/support/src/Services/RelationshipJoiner.php',
         'Filament\\Support\\Services\\RelationshipOrderer' => __DIR__ . '/..' . '/filament/support/src/Services/RelationshipOrderer.php',
+        'Filament\\Support\\State\\LazyLoadedState' => __DIR__ . '/..' . '/filament/support/src/State/LazyLoadedState.php',
+        'Filament\\Support\\State\\LazyLoadedStateGroup' => __DIR__ . '/..' . '/filament/support/src/State/LazyLoadedStateGroup.php',
         'Filament\\Support\\SupportServiceProvider' => __DIR__ . '/..' . '/filament/support/src/SupportServiceProvider.php',
         'Filament\\Support\\TimezoneManager' => __DIR__ . '/..' . '/filament/support/src/TimezoneManager.php',
+        'Filament\\Support\\View\\ComponentAttributeBag' => __DIR__ . '/..' . '/filament/support/src/View/ComponentAttributeBag.php',
         'Filament\\Support\\View\\Components\\BadgeComponent' => __DIR__ . '/..' . '/filament/support/src/View/Components/BadgeComponent.php',
         'Filament\\Support\\View\\Components\\ButtonComponent' => __DIR__ . '/..' . '/filament/support/src/View/Components/ButtonComponent.php',
         'Filament\\Support\\View\\Components\\CalloutComponent' => __DIR__ . '/..' . '/filament/support/src/View/Components/CalloutComponent.php',
@@ -2512,9 +2611,14 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Support\\View\\Components\\ToggleComponent' => __DIR__ . '/..' . '/filament/support/src/View/Components/ToggleComponent.php',
         'Filament\\Support\\View\\Concerns\\CanGenerateBadgeHtml' => __DIR__ . '/..' . '/filament/support/src/View/Concerns/CanGenerateBadgeHtml.php',
         'Filament\\Support\\View\\Concerns\\CanGenerateButtonHtml' => __DIR__ . '/..' . '/filament/support/src/View/Concerns/CanGenerateButtonHtml.php',
+        'Filament\\Support\\View\\Concerns\\CanGenerateDropdownHtml' => __DIR__ . '/..' . '/filament/support/src/View/Concerns/CanGenerateDropdownHtml.php',
         'Filament\\Support\\View\\Concerns\\CanGenerateDropdownItemHtml' => __DIR__ . '/..' . '/filament/support/src/View/Concerns/CanGenerateDropdownItemHtml.php',
         'Filament\\Support\\View\\Concerns\\CanGenerateIconButtonHtml' => __DIR__ . '/..' . '/filament/support/src/View/Concerns/CanGenerateIconButtonHtml.php',
+        'Filament\\Support\\View\\Concerns\\CanGenerateInputHtml' => __DIR__ . '/..' . '/filament/support/src/View/Concerns/CanGenerateInputHtml.php',
         'Filament\\Support\\View\\Concerns\\CanGenerateLinkHtml' => __DIR__ . '/..' . '/filament/support/src/View/Concerns/CanGenerateLinkHtml.php',
+        'Filament\\Support\\View\\Concerns\\CanGenerateModalHtml' => __DIR__ . '/..' . '/filament/support/src/View/Concerns/CanGenerateModalHtml.php',
+        'Filament\\Support\\View\\Concerns\\CanGeneratePaginationHtml' => __DIR__ . '/..' . '/filament/support/src/View/Concerns/CanGeneratePaginationHtml.php',
+        'Filament\\Support\\View\\Concerns\\InteractsWithLivewireRendering' => __DIR__ . '/..' . '/filament/support/src/View/Concerns/InteractsWithLivewireRendering.php',
         'Filament\\Support\\View\\DefaultLoadingIndicator' => __DIR__ . '/..' . '/filament/support/src/View/DefaultLoadingIndicator.php',
         'Filament\\Support\\View\\SupportIconAlias' => __DIR__ . '/..' . '/filament/support/src/View/SupportIconAlias.php',
         'Filament\\Support\\View\\ViewManager' => __DIR__ . '/..' . '/filament/support/src/View/ViewManager.php',
@@ -2528,6 +2632,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Tables\\Columns\\Concerns\\BelongsToGroup' => __DIR__ . '/..' . '/filament/tables/src/Columns/Concerns/BelongsToGroup.php',
         'Filament\\Tables\\Columns\\Concerns\\BelongsToLayout' => __DIR__ . '/..' . '/filament/tables/src/Columns/Concerns/BelongsToLayout.php',
         'Filament\\Tables\\Columns\\Concerns\\BelongsToTable' => __DIR__ . '/..' . '/filament/tables/src/Columns/Concerns/BelongsToTable.php',
+        'Filament\\Tables\\Columns\\Concerns\\CanBeAuthorized' => __DIR__ . '/..' . '/filament/tables/src/Columns/Concerns/CanBeAuthorized.php',
         'Filament\\Tables\\Columns\\Concerns\\CanBeCopied' => __DIR__ . '/..' . '/filament/tables/src/Columns/Concerns/CanBeCopied.php',
         'Filament\\Tables\\Columns\\Concerns\\CanBeDisabled' => __DIR__ . '/..' . '/filament/tables/src/Columns/Concerns/CanBeDisabled.php',
         'Filament\\Tables\\Columns\\Concerns\\CanBeHidden' => __DIR__ . '/..' . '/filament/tables/src/Columns/Concerns/CanBeHidden.php',
@@ -2551,6 +2656,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Tables\\Columns\\Concerns\\HasLabel' => __DIR__ . '/..' . '/filament/tables/src/Columns/Concerns/HasLabel.php',
         'Filament\\Tables\\Columns\\Concerns\\HasName' => __DIR__ . '/..' . '/filament/tables/src/Columns/Concerns/HasName.php',
         'Filament\\Tables\\Columns\\Concerns\\HasRecord' => __DIR__ . '/..' . '/filament/tables/src/Columns/Concerns/HasRecord.php',
+        'Filament\\Tables\\Columns\\Concerns\\HasRowLoop' => __DIR__ . '/..' . '/filament/tables/src/Columns/Concerns/HasRowLoop.php',
         'Filament\\Tables\\Columns\\Concerns\\HasRowLoopObject' => __DIR__ . '/..' . '/filament/tables/src/Columns/Concerns/HasRowLoopObject.php',
         'Filament\\Tables\\Columns\\Concerns\\HasSpace' => __DIR__ . '/..' . '/filament/tables/src/Columns/Concerns/HasSpace.php',
         'Filament\\Tables\\Columns\\Concerns\\HasTooltip' => __DIR__ . '/..' . '/filament/tables/src/Columns/Concerns/HasTooltip.php',
@@ -2588,6 +2694,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Tables\\Commands\\MakeColumnCommand' => __DIR__ . '/..' . '/filament/tables/src/Commands/MakeColumnCommand.php',
         'Filament\\Tables\\Commands\\MakeLivewireTableCommand' => __DIR__ . '/..' . '/filament/tables/src/Commands/MakeLivewireTableCommand.php',
         'Filament\\Tables\\Commands\\MakeTableCommand' => __DIR__ . '/..' . '/filament/tables/src/Commands/MakeTableCommand.php',
+        'Filament\\Tables\\Concerns\\CanBeLazyLoaded' => __DIR__ . '/..' . '/filament/tables/src/Concerns/CanBeLazyLoaded.php',
         'Filament\\Tables\\Concerns\\CanBeStriped' => __DIR__ . '/..' . '/filament/tables/src/Concerns/CanBeStriped.php',
         'Filament\\Tables\\Concerns\\CanDeferLoading' => __DIR__ . '/..' . '/filament/tables/src/Concerns/CanDeferLoading.php',
         'Filament\\Tables\\Concerns\\CanGroupRecords' => __DIR__ . '/..' . '/filament/tables/src/Concerns/CanGroupRecords.php',
@@ -2623,6 +2730,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Tables\\Filters\\Concerns\\CanSpanColumns' => __DIR__ . '/..' . '/filament/tables/src/Filters/Concerns/CanSpanColumns.php',
         'Filament\\Tables\\Filters\\Concerns\\HasColumns' => __DIR__ . '/..' . '/filament/tables/src/Filters/Concerns/HasColumns.php',
         'Filament\\Tables\\Filters\\Concerns\\HasDefaultState' => __DIR__ . '/..' . '/filament/tables/src/Filters/Concerns/HasDefaultState.php',
+        'Filament\\Tables\\Filters\\Concerns\\HasForm' => __DIR__ . '/..' . '/filament/tables/src/Filters/Concerns/HasForm.php',
         'Filament\\Tables\\Filters\\Concerns\\HasIndicators' => __DIR__ . '/..' . '/filament/tables/src/Filters/Concerns/HasIndicators.php',
         'Filament\\Tables\\Filters\\Concerns\\HasLabel' => __DIR__ . '/..' . '/filament/tables/src/Filters/Concerns/HasLabel.php',
         'Filament\\Tables\\Filters\\Concerns\\HasName' => __DIR__ . '/..' . '/filament/tables/src/Filters/Concerns/HasName.php',
@@ -2673,11 +2781,15 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Tables\\Table' => __DIR__ . '/..' . '/filament/tables/src/Table.php',
         'Filament\\Tables\\TableComponent' => __DIR__ . '/..' . '/filament/tables/src/TableComponent.php',
         'Filament\\Tables\\Table\\Concerns\\BelongsToLivewire' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/BelongsToLivewire.php',
+        'Filament\\Tables\\Table\\Concerns\\CanBeLazyLoaded' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/CanBeLazyLoaded.php',
+        'Filament\\Tables\\Table\\Concerns\\CanBeReadOnly' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/CanBeReadOnly.php',
+        'Filament\\Tables\\Table\\Concerns\\CanBeRendered' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/CanBeRendered.php',
         'Filament\\Tables\\Table\\Concerns\\CanBeStackedOnMobile' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/CanBeStackedOnMobile.php',
         'Filament\\Tables\\Table\\Concerns\\CanBeStriped' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/CanBeStriped.php',
         'Filament\\Tables\\Table\\Concerns\\CanDeferLoading' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/CanDeferLoading.php',
         'Filament\\Tables\\Table\\Concerns\\CanGroupRecords' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/CanGroupRecords.php',
         'Filament\\Tables\\Table\\Concerns\\CanPaginateRecords' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/CanPaginateRecords.php',
+        'Filament\\Tables\\Table\\Concerns\\CanPersistInSession' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/CanPersistInSession.php',
         'Filament\\Tables\\Table\\Concerns\\CanPollRecords' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/CanPollRecords.php',
         'Filament\\Tables\\Table\\Concerns\\CanReorderRecords' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/CanReorderRecords.php',
         'Filament\\Tables\\Table\\Concerns\\CanSearchRecords' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/CanSearchRecords.php',
@@ -2695,6 +2807,8 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Tables\\Table\\Concerns\\HasHeader' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/HasHeader.php',
         'Filament\\Tables\\Table\\Concerns\\HasHeaderActions' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/HasHeaderActions.php',
         'Filament\\Tables\\Table\\Concerns\\HasHeadings' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/HasHeadings.php',
+        'Filament\\Tables\\Table\\Concerns\\HasIdentifier' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/HasIdentifier.php',
+        'Filament\\Tables\\Table\\Concerns\\HasLoadingSkeleton' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/HasLoadingSkeleton.php',
         'Filament\\Tables\\Table\\Concerns\\HasQuery' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/HasQuery.php',
         'Filament\\Tables\\Table\\Concerns\\HasQueryStringIdentifier' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/HasQueryStringIdentifier.php',
         'Filament\\Tables\\Table\\Concerns\\HasRecordAction' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/HasRecordAction.php',
@@ -2702,6 +2816,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Tables\\Table\\Concerns\\HasRecordClasses' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/HasRecordClasses.php',
         'Filament\\Tables\\Table\\Concerns\\HasRecordUrl' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/HasRecordUrl.php',
         'Filament\\Tables\\Table\\Concerns\\HasRecords' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/HasRecords.php',
+        'Filament\\Tables\\Table\\Concerns\\HasToolbar' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/HasToolbar.php',
         'Filament\\Tables\\Table\\Concerns\\HasToolbarActions' => __DIR__ . '/..' . '/filament/tables/src/Table/Concerns/HasToolbarActions.php',
         'Filament\\Tables\\TablesServiceProvider' => __DIR__ . '/..' . '/filament/tables/src/TablesServiceProvider.php',
         'Filament\\Tables\\Testing\\TestsActions' => __DIR__ . '/..' . '/filament/tables/src/Testing/TestsActions.php',
@@ -2724,13 +2839,17 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Widgets\\BarChartWidget' => __DIR__ . '/..' . '/filament/widgets/src/BarChartWidget.php',
         'Filament\\Widgets\\BubbleChartWidget' => __DIR__ . '/..' . '/filament/widgets/src/BubbleChartWidget.php',
         'Filament\\Widgets\\ChartWidget' => __DIR__ . '/..' . '/filament/widgets/src/ChartWidget.php',
+        'Filament\\Widgets\\ChartWidget\\Concerns\\HasEmptyState' => __DIR__ . '/..' . '/filament/widgets/src/ChartWidget/Concerns/HasEmptyState.php',
+        'Filament\\Widgets\\ChartWidget\\Concerns\\HasFiltersForm' => __DIR__ . '/..' . '/filament/widgets/src/ChartWidget/Concerns/HasFiltersForm.php',
         'Filament\\Widgets\\ChartWidget\\Concerns\\HasFiltersSchema' => __DIR__ . '/..' . '/filament/widgets/src/ChartWidget/Concerns/HasFiltersSchema.php',
         'Filament\\Widgets\\Commands\\FileGenerators\\ChartWidgetClassGenerator' => __DIR__ . '/..' . '/filament/widgets/src/Commands/FileGenerators/ChartWidgetClassGenerator.php',
         'Filament\\Widgets\\Commands\\FileGenerators\\CustomWidgetClassGenerator' => __DIR__ . '/..' . '/filament/widgets/src/Commands/FileGenerators/CustomWidgetClassGenerator.php',
         'Filament\\Widgets\\Commands\\FileGenerators\\StatsOverviewWidgetClassGenerator' => __DIR__ . '/..' . '/filament/widgets/src/Commands/FileGenerators/StatsOverviewWidgetClassGenerator.php',
         'Filament\\Widgets\\Commands\\FileGenerators\\TableWidgetClassGenerator' => __DIR__ . '/..' . '/filament/widgets/src/Commands/FileGenerators/TableWidgetClassGenerator.php',
         'Filament\\Widgets\\Commands\\MakeWidgetCommand' => __DIR__ . '/..' . '/filament/widgets/src/Commands/MakeWidgetCommand.php',
+        'Filament\\Widgets\\Concerns\\CanAuthorizeAccess' => __DIR__ . '/..' . '/filament/widgets/src/Concerns/CanAuthorizeAccess.php',
         'Filament\\Widgets\\Concerns\\CanPoll' => __DIR__ . '/..' . '/filament/widgets/src/Concerns/CanPoll.php',
+        'Filament\\Widgets\\Concerns\\HasJsRenderer' => __DIR__ . '/..' . '/filament/widgets/src/Concerns/HasJsRenderer.php',
         'Filament\\Widgets\\Concerns\\InteractsWithPageFilters' => __DIR__ . '/..' . '/filament/filament/src/Widgets/Concerns/InteractsWithPageFilters.php',
         'Filament\\Widgets\\Concerns\\InteractsWithPageTable' => __DIR__ . '/..' . '/filament/filament/src/Widgets/Concerns/InteractsWithPageTable.php',
         'Filament\\Widgets\\DoughnutChartWidget' => __DIR__ . '/..' . '/filament/widgets/src/DoughnutChartWidget.php',
@@ -2741,9 +2860,11 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Filament\\Widgets\\RadarChartWidget' => __DIR__ . '/..' . '/filament/widgets/src/RadarChartWidget.php',
         'Filament\\Widgets\\ScatterChartWidget' => __DIR__ . '/..' . '/filament/widgets/src/ScatterChartWidget.php',
         'Filament\\Widgets\\StatsOverviewWidget' => __DIR__ . '/..' . '/filament/widgets/src/StatsOverviewWidget.php',
+        'Filament\\Widgets\\StatsOverviewWidget\\Concerns\\HasChartData' => __DIR__ . '/..' . '/filament/widgets/src/StatsOverviewWidget/Concerns/HasChartData.php',
         'Filament\\Widgets\\StatsOverviewWidget\\Stat' => __DIR__ . '/..' . '/filament/widgets/src/StatsOverviewWidget/Stat.php',
         'Filament\\Widgets\\TableWidget' => __DIR__ . '/..' . '/filament/widgets/src/TableWidget.php',
         'Filament\\Widgets\\View\\Components\\ChartWidgetComponent' => __DIR__ . '/..' . '/filament/widgets/src/View/Components/ChartWidgetComponent.php',
+        'Filament\\Widgets\\View\\Components\\StatsOverviewWidgetComponent\\StatComponent\\ChartComponent' => __DIR__ . '/..' . '/filament/widgets/src/View/Components/StatsOverviewWidgetComponent/StatComponent/ChartComponent.php',
         'Filament\\Widgets\\View\\Components\\StatsOverviewWidgetComponent\\StatComponent\\DescriptionComponent' => __DIR__ . '/..' . '/filament/widgets/src/View/Components/StatsOverviewWidgetComponent/StatComponent/DescriptionComponent.php',
         'Filament\\Widgets\\View\\Components\\StatsOverviewWidgetComponent\\StatComponent\\StatsOverviewWidgetStatChartComponent' => __DIR__ . '/..' . '/filament/widgets/src/View/Components/StatsOverviewWidgetComponent/StatComponent/StatsOverviewWidgetStatChartComponent.php',
         'Filament\\Widgets\\View\\WidgetsIconAlias' => __DIR__ . '/..' . '/filament/widgets/src/View/WidgetsIconAlias.php',
@@ -2782,14 +2903,20 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'GuzzleHttp\\Handler\\CurlFactoryInterface' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/Handler/CurlFactoryInterface.php',
         'GuzzleHttp\\Handler\\CurlHandler' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/Handler/CurlHandler.php',
         'GuzzleHttp\\Handler\\CurlMultiHandler' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php',
+        'GuzzleHttp\\Handler\\CurlShareHandleState' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/Handler/CurlShareHandleState.php',
+        'GuzzleHttp\\Handler\\CurlVersion' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/Handler/CurlVersion.php',
         'GuzzleHttp\\Handler\\EasyHandle' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/Handler/EasyHandle.php',
         'GuzzleHttp\\Handler\\HeaderProcessor' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/Handler/HeaderProcessor.php',
+        'GuzzleHttp\\Handler\\HostValidator' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/Handler/HostValidator.php',
         'GuzzleHttp\\Handler\\MockHandler' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/Handler/MockHandler.php',
         'GuzzleHttp\\Handler\\Proxy' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/Handler/Proxy.php',
+        'GuzzleHttp\\Handler\\ProxyEnvironment' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/Handler/ProxyEnvironment.php',
         'GuzzleHttp\\Handler\\StreamHandler' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/Handler/StreamHandler.php',
+        'GuzzleHttp\\Handler\\TlsVersion' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/Handler/TlsVersion.php',
         'GuzzleHttp\\MessageFormatter' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/MessageFormatter.php',
         'GuzzleHttp\\MessageFormatterInterface' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/MessageFormatterInterface.php',
         'GuzzleHttp\\Middleware' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/Middleware.php',
+        'GuzzleHttp\\Multiplexing' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/Multiplexing.php',
         'GuzzleHttp\\Pool' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/Pool.php',
         'GuzzleHttp\\PrepareBodyMiddleware' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/PrepareBodyMiddleware.php',
         'GuzzleHttp\\Promise\\AggregateException' => __DIR__ . '/..' . '/guzzlehttp/promises/src/AggregateException.php',
@@ -2805,6 +2932,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'GuzzleHttp\\Promise\\PromisorInterface' => __DIR__ . '/..' . '/guzzlehttp/promises/src/PromisorInterface.php',
         'GuzzleHttp\\Promise\\RejectedPromise' => __DIR__ . '/..' . '/guzzlehttp/promises/src/RejectedPromise.php',
         'GuzzleHttp\\Promise\\RejectionException' => __DIR__ . '/..' . '/guzzlehttp/promises/src/RejectionException.php',
+        'GuzzleHttp\\Promise\\State' => __DIR__ . '/..' . '/guzzlehttp/promises/src/State.php',
         'GuzzleHttp\\Promise\\TaskQueue' => __DIR__ . '/..' . '/guzzlehttp/promises/src/TaskQueue.php',
         'GuzzleHttp\\Promise\\TaskQueueInterface' => __DIR__ . '/..' . '/guzzlehttp/promises/src/TaskQueueInterface.php',
         'GuzzleHttp\\Promise\\Utils' => __DIR__ . '/..' . '/guzzlehttp/promises/src/Utils.php',
@@ -2828,6 +2956,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'GuzzleHttp\\Psr7\\Query' => __DIR__ . '/..' . '/guzzlehttp/psr7/src/Query.php',
         'GuzzleHttp\\Psr7\\Request' => __DIR__ . '/..' . '/guzzlehttp/psr7/src/Request.php',
         'GuzzleHttp\\Psr7\\Response' => __DIR__ . '/..' . '/guzzlehttp/psr7/src/Response.php',
+        'GuzzleHttp\\Psr7\\Rfc3986' => __DIR__ . '/..' . '/guzzlehttp/psr7/src/Rfc3986.php',
         'GuzzleHttp\\Psr7\\Rfc7230' => __DIR__ . '/..' . '/guzzlehttp/psr7/src/Rfc7230.php',
         'GuzzleHttp\\Psr7\\ServerRequest' => __DIR__ . '/..' . '/guzzlehttp/psr7/src/ServerRequest.php',
         'GuzzleHttp\\Psr7\\Stream' => __DIR__ . '/..' . '/guzzlehttp/psr7/src/Stream.php',
@@ -2843,6 +2972,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'GuzzleHttp\\RequestOptions' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/RequestOptions.php',
         'GuzzleHttp\\RetryMiddleware' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/RetryMiddleware.php',
         'GuzzleHttp\\TransferStats' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/TransferStats.php',
+        'GuzzleHttp\\TransportSharing' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/TransportSharing.php',
         'GuzzleHttp\\UriTemplate\\UriTemplate' => __DIR__ . '/..' . '/guzzlehttp/uri-template/src/UriTemplate.php',
         'GuzzleHttp\\Utils' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/Utils.php',
         'Hamcrest\\Arrays\\IsArray' => __DIR__ . '/..' . '/hamcrest/hamcrest-php/hamcrest/Hamcrest/Arrays/IsArray.php',
@@ -3600,7 +3730,17 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Illuminate\\Foundation\\Bus\\PendingClosureDispatch' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Foundation/Bus/PendingClosureDispatch.php',
         'Illuminate\\Foundation\\Bus\\PendingDispatch' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Foundation/Bus/PendingDispatch.php',
         'Illuminate\\Foundation\\CacheBasedMaintenanceMode' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Foundation/CacheBasedMaintenanceMode.php',
-        'Illuminate\\Foundation\\Cloud' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Foundation/Cloud.php',
+        'Illuminate\\Foundation\\CloudBootstrapper' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Foundation/CloudBootstrapper.php',
+        'Illuminate\\Foundation\\Cloud\\AgentAwareLostConnectionDetector' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Foundation/Cloud/AgentAwareLostConnectionDetector.php',
+        'Illuminate\\Foundation\\Cloud\\AgentUnreachableException' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Foundation/Cloud/AgentUnreachableException.php',
+        'Illuminate\\Foundation\\Cloud\\CloudJob' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Foundation/Cloud/CloudJob.php',
+        'Illuminate\\Foundation\\Cloud\\Events' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Foundation/Cloud/Events.php',
+        'Illuminate\\Foundation\\Cloud\\ExceptionReporter' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Foundation/Cloud/ExceptionReporter.php',
+        'Illuminate\\Foundation\\Cloud\\FailedJobProvider' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Foundation/Cloud/FailedJobProvider.php',
+        'Illuminate\\Foundation\\Cloud\\LineFormatter' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Foundation/Cloud/LineFormatter.php',
+        'Illuminate\\Foundation\\Cloud\\ManagedQueueNotFoundException' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Foundation/Cloud/ManagedQueueNotFoundException.php',
+        'Illuminate\\Foundation\\Cloud\\Queue' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Foundation/Cloud/Queue.php',
+        'Illuminate\\Foundation\\Cloud\\QueueConnector' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Foundation/Cloud/QueueConnector.php',
         'Illuminate\\Foundation\\ComposerScripts' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Foundation/ComposerScripts.php',
         'Illuminate\\Foundation\\Concerns\\ResolvesDumpSource' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Foundation/Concerns/ResolvesDumpSource.php',
         'Illuminate\\Foundation\\Configuration\\ApplicationBuilder' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php',
@@ -3710,6 +3850,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Illuminate\\Foundation\\Http\\Middleware\\ValidatePostSize' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ValidatePostSize.php',
         'Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Foundation/Http/Middleware/VerifyCsrfToken.php',
         'Illuminate\\Foundation\\Inspiring' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Foundation/Inspiring.php',
+        'Illuminate\\Foundation\\LaravelCloudJsonFormatter' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Foundation/LaravelCloudJsonFormatter.php',
         'Illuminate\\Foundation\\MaintenanceModeManager' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Foundation/MaintenanceModeManager.php',
         'Illuminate\\Foundation\\Mix' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Foundation/Mix.php',
         'Illuminate\\Foundation\\MixFileNotFoundException' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Foundation/MixFileNotFoundException.php',
@@ -3833,8 +3974,13 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Illuminate\\Http\\Testing\\FileFactory' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Http/Testing/FileFactory.php',
         'Illuminate\\Http\\Testing\\MimeType' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Http/Testing/MimeType.php',
         'Illuminate\\Http\\UploadedFile' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Http/UploadedFile.php',
+        'Illuminate\\JsonSchema\\Deserializer' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/JsonSchema/Deserializer.php',
         'Illuminate\\JsonSchema\\JsonSchema' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/JsonSchema/JsonSchema.php',
         'Illuminate\\JsonSchema\\JsonSchemaTypeFactory' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/JsonSchema/JsonSchemaTypeFactory.php',
+        'Illuminate\\JsonSchema\\Rules\\DistinctArrayItems' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/JsonSchema/Rules/DistinctArrayItems.php',
+        'Illuminate\\JsonSchema\\Rules\\MatchesAnyOf' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/JsonSchema/Rules/MatchesAnyOf.php',
+        'Illuminate\\JsonSchema\\Rules\\MatchesEnum' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/JsonSchema/Rules/MatchesEnum.php',
+        'Illuminate\\JsonSchema\\Rules\\RejectEmptyString' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/JsonSchema/Rules/RejectEmptyString.php',
         'Illuminate\\JsonSchema\\Serializer' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/JsonSchema/Serializer.php',
         'Illuminate\\JsonSchema\\Types\\ArrayType' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/JsonSchema/Types/ArrayType.php',
         'Illuminate\\JsonSchema\\Types\\BooleanType' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/JsonSchema/Types/BooleanType.php',
@@ -3843,6 +3989,8 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Illuminate\\JsonSchema\\Types\\ObjectType' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/JsonSchema/Types/ObjectType.php',
         'Illuminate\\JsonSchema\\Types\\StringType' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/JsonSchema/Types/StringType.php',
         'Illuminate\\JsonSchema\\Types\\Type' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/JsonSchema/Types/Type.php',
+        'Illuminate\\JsonSchema\\Types\\UnionType' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/JsonSchema/Types/UnionType.php',
+        'Illuminate\\JsonSchema\\ValidationRules' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/JsonSchema/ValidationRules.php',
         'Illuminate\\Log\\Context\\ContextLogProcessor' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Log/Context/ContextLogProcessor.php',
         'Illuminate\\Log\\Context\\ContextServiceProvider' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Log/Context/ContextServiceProvider.php',
         'Illuminate\\Log\\Context\\Events\\ContextDehydrating' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Log/Context/Events/ContextDehydrating.php',
@@ -4027,6 +4175,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Illuminate\\Queue\\TimeoutExceededException' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Queue/TimeoutExceededException.php',
         'Illuminate\\Queue\\Worker' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Queue/Worker.php',
         'Illuminate\\Queue\\WorkerOptions' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Queue/WorkerOptions.php',
+        'Illuminate\\Queue\\WorkerStopReason' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Queue/WorkerStopReason.php',
         'Illuminate\\Redis\\Connections\\Connection' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Redis/Connections/Connection.php',
         'Illuminate\\Redis\\Connections\\PacksPhpRedisValues' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Redis/Connections/PacksPhpRedisValues.php',
         'Illuminate\\Redis\\Connections\\PhpRedisClusterConnection' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Redis/Connections/PhpRedisClusterConnection.php',
@@ -4056,6 +4205,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Illuminate\\Routing\\Controllers\\HasMiddleware' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Routing/Controllers/HasMiddleware.php',
         'Illuminate\\Routing\\Controllers\\Middleware' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Routing/Controllers/Middleware.php',
         'Illuminate\\Routing\\CreatesRegularExpressionRouteConstraints' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Routing/CreatesRegularExpressionRouteConstraints.php',
+        'Illuminate\\Routing\\EncodedParameter' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Routing/EncodedParameter.php',
         'Illuminate\\Routing\\Events\\PreparingResponse' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Routing/Events/PreparingResponse.php',
         'Illuminate\\Routing\\Events\\ResponsePrepared' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Routing/Events/ResponsePrepared.php',
         'Illuminate\\Routing\\Events\\RouteMatched' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Routing/Events/RouteMatched.php',
@@ -4231,6 +4381,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Illuminate\\Support\\Traits\\ReflectsClosures' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Reflection/Traits/ReflectsClosures.php',
         'Illuminate\\Support\\Traits\\Tappable' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Support/Traits/Tappable.php',
         'Illuminate\\Support\\Traits\\TransformsToResourceCollection' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Collections/Traits/TransformsToResourceCollection.php',
+        'Illuminate\\Support\\UndefinedValue' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Support/UndefinedValue.php',
         'Illuminate\\Support\\Uri' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Support/Uri.php',
         'Illuminate\\Support\\UriQueryString' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Support/UriQueryString.php',
         'Illuminate\\Support\\ValidatedInput' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Support/ValidatedInput.php',
@@ -4541,6 +4692,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'League\\CommonMark\\Delimiter\\Processor\\DelimiterProcessorCollection' => __DIR__ . '/..' . '/league/commonmark/src/Delimiter/Processor/DelimiterProcessorCollection.php',
         'League\\CommonMark\\Delimiter\\Processor\\DelimiterProcessorCollectionInterface' => __DIR__ . '/..' . '/league/commonmark/src/Delimiter/Processor/DelimiterProcessorCollectionInterface.php',
         'League\\CommonMark\\Delimiter\\Processor\\DelimiterProcessorInterface' => __DIR__ . '/..' . '/league/commonmark/src/Delimiter/Processor/DelimiterProcessorInterface.php',
+        'League\\CommonMark\\Delimiter\\Processor\\NonWrappingDelimiterProcessorInterface' => __DIR__ . '/..' . '/league/commonmark/src/Delimiter/Processor/NonWrappingDelimiterProcessorInterface.php',
         'League\\CommonMark\\Delimiter\\Processor\\StaggeredDelimiterProcessor' => __DIR__ . '/..' . '/league/commonmark/src/Delimiter/Processor/StaggeredDelimiterProcessor.php',
         'League\\CommonMark\\Environment\\Environment' => __DIR__ . '/..' . '/league/commonmark/src/Environment/Environment.php',
         'League\\CommonMark\\Environment\\EnvironmentAwareInterface' => __DIR__ . '/..' . '/league/commonmark/src/Environment/EnvironmentAwareInterface.php',
@@ -4701,8 +4853,11 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'League\\CommonMark\\Extension\\Mention\\Mention' => __DIR__ . '/..' . '/league/commonmark/src/Extension/Mention/Mention.php',
         'League\\CommonMark\\Extension\\Mention\\MentionExtension' => __DIR__ . '/..' . '/league/commonmark/src/Extension/Mention/MentionExtension.php',
         'League\\CommonMark\\Extension\\Mention\\MentionParser' => __DIR__ . '/..' . '/league/commonmark/src/Extension/Mention/MentionParser.php',
+        'League\\CommonMark\\Extension\\NormalizeHeadings\\NormalizeHeadingsExtension' => __DIR__ . '/..' . '/league/commonmark/src/Extension/NormalizeHeadings/NormalizeHeadingsExtension.php',
+        'League\\CommonMark\\Extension\\NormalizeHeadings\\NormalizeHeadingsProcessor' => __DIR__ . '/..' . '/league/commonmark/src/Extension/NormalizeHeadings/NormalizeHeadingsProcessor.php',
         'League\\CommonMark\\Extension\\SmartPunct\\DashParser' => __DIR__ . '/..' . '/league/commonmark/src/Extension/SmartPunct/DashParser.php',
         'League\\CommonMark\\Extension\\SmartPunct\\EllipsesParser' => __DIR__ . '/..' . '/league/commonmark/src/Extension/SmartPunct/EllipsesParser.php',
+        'League\\CommonMark\\Extension\\SmartPunct\\EscapedEllipsesParser' => __DIR__ . '/..' . '/league/commonmark/src/Extension/SmartPunct/EscapedEllipsesParser.php',
         'League\\CommonMark\\Extension\\SmartPunct\\Quote' => __DIR__ . '/..' . '/league/commonmark/src/Extension/SmartPunct/Quote.php',
         'League\\CommonMark\\Extension\\SmartPunct\\QuoteParser' => __DIR__ . '/..' . '/league/commonmark/src/Extension/SmartPunct/QuoteParser.php',
         'League\\CommonMark\\Extension\\SmartPunct\\QuoteProcessor' => __DIR__ . '/..' . '/league/commonmark/src/Extension/SmartPunct/QuoteProcessor.php',
@@ -4714,6 +4869,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'League\\CommonMark\\Extension\\Strikethrough\\StrikethroughRenderer' => __DIR__ . '/..' . '/league/commonmark/src/Extension/Strikethrough/StrikethroughRenderer.php',
         'League\\CommonMark\\Extension\\TableOfContents\\Node\\TableOfContents' => __DIR__ . '/..' . '/league/commonmark/src/Extension/TableOfContents/Node/TableOfContents.php',
         'League\\CommonMark\\Extension\\TableOfContents\\Node\\TableOfContentsPlaceholder' => __DIR__ . '/..' . '/league/commonmark/src/Extension/TableOfContents/Node/TableOfContentsPlaceholder.php',
+        'League\\CommonMark\\Extension\\TableOfContents\\Node\\TableOfContentsReference' => __DIR__ . '/..' . '/league/commonmark/src/Extension/TableOfContents/Node/TableOfContentsReference.php',
         'League\\CommonMark\\Extension\\TableOfContents\\Normalizer\\AsIsNormalizerStrategy' => __DIR__ . '/..' . '/league/commonmark/src/Extension/TableOfContents/Normalizer/AsIsNormalizerStrategy.php',
         'League\\CommonMark\\Extension\\TableOfContents\\Normalizer\\FlatNormalizerStrategy' => __DIR__ . '/..' . '/league/commonmark/src/Extension/TableOfContents/Normalizer/FlatNormalizerStrategy.php',
         'League\\CommonMark\\Extension\\TableOfContents\\Normalizer\\NormalizerStrategyInterface' => __DIR__ . '/..' . '/league/commonmark/src/Extension/TableOfContents/Normalizer/NormalizerStrategyInterface.php',
@@ -4724,6 +4880,8 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'League\\CommonMark\\Extension\\TableOfContents\\TableOfContentsGeneratorInterface' => __DIR__ . '/..' . '/league/commonmark/src/Extension/TableOfContents/TableOfContentsGeneratorInterface.php',
         'League\\CommonMark\\Extension\\TableOfContents\\TableOfContentsPlaceholderParser' => __DIR__ . '/..' . '/league/commonmark/src/Extension/TableOfContents/TableOfContentsPlaceholderParser.php',
         'League\\CommonMark\\Extension\\TableOfContents\\TableOfContentsPlaceholderRenderer' => __DIR__ . '/..' . '/league/commonmark/src/Extension/TableOfContents/TableOfContentsPlaceholderRenderer.php',
+        'League\\CommonMark\\Extension\\TableOfContents\\TableOfContentsReferenceRenderer' => __DIR__ . '/..' . '/league/commonmark/src/Extension/TableOfContents/TableOfContentsReferenceRenderer.php',
+        'League\\CommonMark\\Extension\\TableOfContents\\TableOfContentsRenderCache' => __DIR__ . '/..' . '/league/commonmark/src/Extension/TableOfContents/TableOfContentsRenderCache.php',
         'League\\CommonMark\\Extension\\TableOfContents\\TableOfContentsRenderer' => __DIR__ . '/..' . '/league/commonmark/src/Extension/TableOfContents/TableOfContentsRenderer.php',
         'League\\CommonMark\\Extension\\Table\\Table' => __DIR__ . '/..' . '/league/commonmark/src/Extension/Table/Table.php',
         'League\\CommonMark\\Extension\\Table\\TableCell' => __DIR__ . '/..' . '/league/commonmark/src/Extension/Table/TableCell.php',
@@ -4841,6 +4999,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'League\\Config\\SchemaBuilderInterface' => __DIR__ . '/..' . '/league/config/src/SchemaBuilderInterface.php',
         'League\\Csv\\AbstractCsv' => __DIR__ . '/..' . '/league/csv/src/AbstractCsv.php',
         'League\\Csv\\Bom' => __DIR__ . '/..' . '/league/csv/src/Bom.php',
+        'League\\Csv\\BomSkippingIterator' => __DIR__ . '/..' . '/league/csv/src/BomSkippingIterator.php',
         'League\\Csv\\Buffer' => __DIR__ . '/..' . '/league/csv/src/Buffer.php',
         'League\\Csv\\ByteSequence' => __DIR__ . '/..' . '/league/csv/src/ByteSequence.php',
         'League\\Csv\\CallbackStreamFilter' => __DIR__ . '/..' . '/league/csv/src/CallbackStreamFilter.php',
@@ -4874,10 +5033,34 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'League\\Csv\\Query\\Row' => __DIR__ . '/..' . '/league/csv/src/Query/Row.php',
         'League\\Csv\\Query\\Sort' => __DIR__ . '/..' . '/league/csv/src/Query/Sort.php',
         'League\\Csv\\Query\\SortCombinator' => __DIR__ . '/..' . '/league/csv/src/Query/SortCombinator.php',
+        'League\\Csv\\Quoting' => __DIR__ . '/..' . '/league/csv/src/Quoting.php',
         'League\\Csv\\RFC4180Field' => __DIR__ . '/..' . '/league/csv/src/RFC4180Field.php',
         'League\\Csv\\RdbmsResult' => __DIR__ . '/..' . '/league/csv/src/RdbmsResult.php',
         'League\\Csv\\Reader' => __DIR__ . '/..' . '/league/csv/src/Reader.php',
         'League\\Csv\\ResultSet' => __DIR__ . '/..' . '/league/csv/src/ResultSet.php',
+        'League\\Csv\\Schema\\BooleanField' => __DIR__ . '/..' . '/league/csv/src/Schema/BooleanField.php',
+        'League\\Csv\\Schema\\CallbackFieldParser' => __DIR__ . '/..' . '/league/csv/src/Schema/CallbackFieldParser.php',
+        'League\\Csv\\Schema\\CustomField' => __DIR__ . '/..' . '/league/csv/src/Schema/CustomField.php',
+        'League\\Csv\\Schema\\DateTimeField' => __DIR__ . '/..' . '/league/csv/src/Schema/DateTimeField.php',
+        'League\\Csv\\Schema\\EnumField' => __DIR__ . '/..' . '/league/csv/src/Schema/EnumField.php',
+        'League\\Csv\\Schema\\Field' => __DIR__ . '/..' . '/league/csv/src/Schema/Field.php',
+        'League\\Csv\\Schema\\FieldEvaluator' => __DIR__ . '/..' . '/league/csv/src/Schema/FieldEvaluator.php',
+        'League\\Csv\\Schema\\FieldList' => __DIR__ . '/..' . '/league/csv/src/Schema/FieldList.php',
+        'League\\Csv\\Schema\\FieldMetadata' => __DIR__ . '/..' . '/league/csv/src/Schema/FieldMetadata.php',
+        'League\\Csv\\Schema\\FieldParser' => __DIR__ . '/..' . '/league/csv/src/Schema/FieldParser.php',
+        'League\\Csv\\Schema\\FieldType' => __DIR__ . '/..' . '/league/csv/src/Schema/FieldType.php',
+        'League\\Csv\\Schema\\Inspector' => __DIR__ . '/..' . '/league/csv/src/Schema/Inspector.php',
+        'League\\Csv\\Schema\\JsonField' => __DIR__ . '/..' . '/league/csv/src/Schema/JsonField.php',
+        'League\\Csv\\Schema\\NumericField' => __DIR__ . '/..' . '/league/csv/src/Schema/NumericField.php',
+        'League\\Csv\\Schema\\Schema' => __DIR__ . '/..' . '/league/csv/src/Schema/Schema.php',
+        'League\\Csv\\Schema\\SetField' => __DIR__ . '/..' . '/league/csv/src/Schema/SetField.php',
+        'League\\Csv\\Schema\\StringConstraint' => __DIR__ . '/..' . '/league/csv/src/Schema/StringConstraint.php',
+        'League\\Csv\\Schema\\StringField' => __DIR__ . '/..' . '/league/csv/src/Schema/StringField.php',
+        'League\\Csv\\Schema\\StringLengthConstraint' => __DIR__ . '/..' . '/league/csv/src/Schema/StringLengthConstraint.php',
+        'League\\Csv\\Schema\\StructuredStringConstraint' => __DIR__ . '/..' . '/league/csv/src/Schema/StructuredStringConstraint.php',
+        'League\\Csv\\Schema\\TimeField' => __DIR__ . '/..' . '/league/csv/src/Schema/TimeField.php',
+        'League\\Csv\\Schema\\TimePadding' => __DIR__ . '/..' . '/league/csv/src/Schema/TimePadding.php',
+        'League\\Csv\\Schema\\TimePrecision' => __DIR__ . '/..' . '/league/csv/src/Schema/TimePrecision.php',
         'League\\Csv\\Serializer\\AfterMapping' => __DIR__ . '/..' . '/league/csv/src/Serializer/AfterMapping.php',
         'League\\Csv\\Serializer\\ArrayShape' => __DIR__ . '/..' . '/league/csv/src/Serializer/ArrayShape.php',
         'League\\Csv\\Serializer\\CallbackCasting' => __DIR__ . '/..' . '/league/csv/src/Serializer/CallbackCasting.php',
@@ -4909,6 +5092,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'League\\Csv\\TabularDataProvider' => __DIR__ . '/..' . '/league/csv/src/TabularDataProvider.php',
         'League\\Csv\\TabularDataReader' => __DIR__ . '/..' . '/league/csv/src/TabularDataReader.php',
         'League\\Csv\\TabularDataWriter' => __DIR__ . '/..' . '/league/csv/src/TabularDataWriter.php',
+        'League\\Csv\\TypeFormatter' => __DIR__ . '/..' . '/league/csv/src/TypeFormatter.php',
         'League\\Csv\\UnableToProcessCsv' => __DIR__ . '/..' . '/league/csv/src/UnableToProcessCsv.php',
         'League\\Csv\\UnavailableFeature' => __DIR__ . '/..' . '/league/csv/src/UnavailableFeature.php',
         'League\\Csv\\UnavailableStream' => __DIR__ . '/..' . '/league/csv/src/UnavailableStream.php',
@@ -5227,6 +5411,8 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Livewire\\Features\\SupportReleaseTokens\\HandlesReleaseTokens' => __DIR__ . '/..' . '/livewire/livewire/src/Features/SupportReleaseTokens/HandlesReleaseTokens.php',
         'Livewire\\Features\\SupportReleaseTokens\\ReleaseToken' => __DIR__ . '/..' . '/livewire/livewire/src/Features/SupportReleaseTokens/ReleaseToken.php',
         'Livewire\\Features\\SupportReleaseTokens\\SupportReleaseTokens' => __DIR__ . '/..' . '/livewire/livewire/src/Features/SupportReleaseTokens/SupportReleaseTokens.php',
+        'Livewire\\Features\\SupportRenderless\\BaseRenderless' => __DIR__ . '/..' . '/livewire/livewire/src/Features/SupportRenderless/BaseRenderless.php',
+        'Livewire\\Features\\SupportRenderless\\HandlesRenderless' => __DIR__ . '/..' . '/livewire/livewire/src/Features/SupportRenderless/HandlesRenderless.php',
         'Livewire\\Features\\SupportScriptsAndAssets\\SupportScriptsAndAssets' => __DIR__ . '/..' . '/livewire/livewire/src/Features/SupportScriptsAndAssets/SupportScriptsAndAssets.php',
         'Livewire\\Features\\SupportSession\\BaseSession' => __DIR__ . '/..' . '/livewire/livewire/src/Features/SupportSession/BaseSession.php',
         'Livewire\\Features\\SupportSingleAndMultiFileComponents\\SupportSingleAndMultiFileComponents' => __DIR__ . '/..' . '/livewire/livewire/src/Features/SupportSingleAndMultiFileComponents/SupportSingleAndMultiFileComponents.php',
@@ -5278,12 +5464,12 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Livewire\\Mechanisms\\ExtendBlade\\ExtendBlade' => __DIR__ . '/..' . '/livewire/livewire/src/Mechanisms/ExtendBlade/ExtendBlade.php',
         'Livewire\\Mechanisms\\ExtendBlade\\ExtendedCompilerEngine' => __DIR__ . '/..' . '/livewire/livewire/src/Mechanisms/ExtendBlade/ExtendedCompilerEngine.php',
         'Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets' => __DIR__ . '/..' . '/livewire/livewire/src/Mechanisms/FrontendAssets/FrontendAssets.php',
-        'Livewire\\Mechanisms\\HandleComponents\\BaseRenderless' => __DIR__ . '/..' . '/livewire/livewire/src/Mechanisms/HandleComponents/BaseRenderless.php',
         'Livewire\\Mechanisms\\HandleComponents\\Checksum' => __DIR__ . '/..' . '/livewire/livewire/src/Mechanisms/HandleComponents/Checksum.php',
         'Livewire\\Mechanisms\\HandleComponents\\ComponentContext' => __DIR__ . '/..' . '/livewire/livewire/src/Mechanisms/HandleComponents/ComponentContext.php',
         'Livewire\\Mechanisms\\HandleComponents\\CorruptComponentPayloadException' => __DIR__ . '/..' . '/livewire/livewire/src/Mechanisms/HandleComponents/CorruptComponentPayloadException.php',
         'Livewire\\Mechanisms\\HandleComponents\\HandleComponents' => __DIR__ . '/..' . '/livewire/livewire/src/Mechanisms/HandleComponents/HandleComponents.php',
         'Livewire\\Mechanisms\\HandleComponents\\SecurityPolicy' => __DIR__ . '/..' . '/livewire/livewire/src/Mechanisms/HandleComponents/SecurityPolicy.php',
+        'Livewire\\Mechanisms\\HandleComponents\\Synthesizers\\ArrayShapedSynth' => __DIR__ . '/..' . '/livewire/livewire/src/Mechanisms/HandleComponents/Synthesizers/ArrayShapedSynth.php',
         'Livewire\\Mechanisms\\HandleComponents\\Synthesizers\\ArraySynth' => __DIR__ . '/..' . '/livewire/livewire/src/Mechanisms/HandleComponents/Synthesizers/ArraySynth.php',
         'Livewire\\Mechanisms\\HandleComponents\\Synthesizers\\CarbonSynth' => __DIR__ . '/..' . '/livewire/livewire/src/Mechanisms/HandleComponents/Synthesizers/CarbonSynth.php',
         'Livewire\\Mechanisms\\HandleComponents\\Synthesizers\\CollectionSynth' => __DIR__ . '/..' . '/livewire/livewire/src/Mechanisms/HandleComponents/Synthesizers/CollectionSynth.php',
@@ -5300,6 +5486,9 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Livewire\\Mechanisms\\HandleRequests\\StreamedResponse' => __DIR__ . '/..' . '/livewire/livewire/src/Mechanisms/HandleRequests/StreamedResponse.php',
         'Livewire\\Mechanisms\\HandleRouting\\HandleRouting' => __DIR__ . '/..' . '/livewire/livewire/src/Mechanisms/HandleRouting/HandleRouting.php',
         'Livewire\\Mechanisms\\HandleRouting\\LivewirePageController' => __DIR__ . '/..' . '/livewire/livewire/src/Mechanisms/HandleRouting/LivewirePageController.php',
+        'Livewire\\Mechanisms\\HandleSynths\\CorruptPersistedValueException' => __DIR__ . '/..' . '/livewire/livewire/src/Mechanisms/HandleSynths/CorruptPersistedValueException.php',
+        'Livewire\\Mechanisms\\HandleSynths\\HandleSynths' => __DIR__ . '/..' . '/livewire/livewire/src/Mechanisms/HandleSynths/HandleSynths.php',
+        'Livewire\\Mechanisms\\HandleSynths\\PersistedValueCodec' => __DIR__ . '/..' . '/livewire/livewire/src/Mechanisms/HandleSynths/PersistedValueCodec.php',
         'Livewire\\Mechanisms\\Mechanism' => __DIR__ . '/..' . '/livewire/livewire/src/Mechanisms/Mechanism.php',
         'Livewire\\Mechanisms\\PersistentMiddleware\\PersistentMiddleware' => __DIR__ . '/..' . '/livewire/livewire/src/Mechanisms/PersistentMiddleware/PersistentMiddleware.php',
         'Livewire\\Mechanisms\\RenderComponent' => __DIR__ . '/..' . '/livewire/livewire/src/Mechanisms/RenderComponent.php',
@@ -5327,7 +5516,6 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Masterminds\\HTML5\\Parser\\Tokenizer' => __DIR__ . '/..' . '/masterminds/html5/src/HTML5/Parser/Tokenizer.php',
         'Masterminds\\HTML5\\Parser\\TreeBuildingRules' => __DIR__ . '/..' . '/masterminds/html5/src/HTML5/Parser/TreeBuildingRules.php',
         'Masterminds\\HTML5\\Parser\\UTF8Utils' => __DIR__ . '/..' . '/masterminds/html5/src/HTML5/Parser/UTF8Utils.php',
-        'Masterminds\\HTML5\\Serializer\\HTML5Entities' => __DIR__ . '/..' . '/masterminds/html5/src/HTML5/Serializer/HTML5Entities.php',
         'Masterminds\\HTML5\\Serializer\\OutputRules' => __DIR__ . '/..' . '/masterminds/html5/src/HTML5/Serializer/OutputRules.php',
         'Masterminds\\HTML5\\Serializer\\RulesInterface' => __DIR__ . '/..' . '/masterminds/html5/src/HTML5/Serializer/RulesInterface.php',
         'Masterminds\\HTML5\\Serializer\\Traverser' => __DIR__ . '/..' . '/masterminds/html5/src/HTML5/Serializer/Traverser.php',
@@ -7908,6 +8096,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'SebastianBergmann\\Type\\UnknownType' => __DIR__ . '/..' . '/sebastian/type/src/type/UnknownType.php',
         'SebastianBergmann\\Type\\VoidType' => __DIR__ . '/..' . '/sebastian/type/src/type/VoidType.php',
         'SebastianBergmann\\Version' => __DIR__ . '/..' . '/sebastian/version/src/Version.php',
+        'SortDirection' => __DIR__ . '/..' . '/league/csv/polyfill/SortDirection.php',
         'Spatie\\Invade\\Invader' => __DIR__ . '/..' . '/spatie/invade/src/Invader.php',
         'Spatie\\Invade\\StaticInvader' => __DIR__ . '/..' . '/spatie/invade/src/StaticInvader.php',
         'Spatie\\LaravelPackageTools\\Commands\\Concerns\\AskToRunMigrations' => __DIR__ . '/..' . '/spatie/laravel-package-tools/src/Commands/Concerns/AskToRunMigrations.php',
@@ -8203,6 +8392,8 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Symfony\\Component\\HtmlSanitizer\\TextSanitizer\\StringSanitizer' => __DIR__ . '/..' . '/symfony/html-sanitizer/TextSanitizer/StringSanitizer.php',
         'Symfony\\Component\\HtmlSanitizer\\TextSanitizer\\UrlSanitizer' => __DIR__ . '/..' . '/symfony/html-sanitizer/TextSanitizer/UrlSanitizer.php',
         'Symfony\\Component\\HtmlSanitizer\\Visitor\\AttributeSanitizer\\AttributeSanitizerInterface' => __DIR__ . '/..' . '/symfony/html-sanitizer/Visitor/AttributeSanitizer/AttributeSanitizerInterface.php',
+        'Symfony\\Component\\HtmlSanitizer\\Visitor\\AttributeSanitizer\\LinkTargetAttributeSanitizer' => __DIR__ . '/..' . '/symfony/html-sanitizer/Visitor/AttributeSanitizer/LinkTargetAttributeSanitizer.php',
+        'Symfony\\Component\\HtmlSanitizer\\Visitor\\AttributeSanitizer\\MetaRefreshAttributeSanitizer' => __DIR__ . '/..' . '/symfony/html-sanitizer/Visitor/AttributeSanitizer/MetaRefreshAttributeSanitizer.php',
         'Symfony\\Component\\HtmlSanitizer\\Visitor\\AttributeSanitizer\\UrlAttributeSanitizer' => __DIR__ . '/..' . '/symfony/html-sanitizer/Visitor/AttributeSanitizer/UrlAttributeSanitizer.php',
         'Symfony\\Component\\HtmlSanitizer\\Visitor\\DomVisitor' => __DIR__ . '/..' . '/symfony/html-sanitizer/Visitor/DomVisitor.php',
         'Symfony\\Component\\HtmlSanitizer\\Visitor\\Model\\Cursor' => __DIR__ . '/..' . '/symfony/html-sanitizer/Visitor/Model/Cursor.php',
@@ -8689,6 +8880,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Symfony\\Component\\Routing\\Loader\\Configurator\\RoutesReference' => __DIR__ . '/..' . '/symfony/routing/Loader/Configurator/RoutesReference.php',
         'Symfony\\Component\\Routing\\Loader\\Configurator\\RoutingConfigurator' => __DIR__ . '/..' . '/symfony/routing/Loader/Configurator/RoutingConfigurator.php',
         'Symfony\\Component\\Routing\\Loader\\Configurator\\Traits\\AddTrait' => __DIR__ . '/..' . '/symfony/routing/Loader/Configurator/Traits/AddTrait.php',
+        'Symfony\\Component\\Routing\\Loader\\Configurator\\Traits\\GlobResourceTrait' => __DIR__ . '/..' . '/symfony/routing/Loader/Configurator/Traits/GlobResourceTrait.php',
         'Symfony\\Component\\Routing\\Loader\\Configurator\\Traits\\HostTrait' => __DIR__ . '/..' . '/symfony/routing/Loader/Configurator/Traits/HostTrait.php',
         'Symfony\\Component\\Routing\\Loader\\Configurator\\Traits\\LocalizedRouteTrait' => __DIR__ . '/..' . '/symfony/routing/Loader/Configurator/Traits/LocalizedRouteTrait.php',
         'Symfony\\Component\\Routing\\Loader\\Configurator\\Traits\\PrefixTrait' => __DIR__ . '/..' . '/symfony/routing/Loader/Configurator/Traits/PrefixTrait.php',
@@ -8949,6 +9141,7 @@ class ComposerStaticInit53b5d56b3b7e3cbac1713e68c8850f6c
         'Symfony\\Component\\Yaml\\Exception\\RuntimeException' => __DIR__ . '/..' . '/symfony/yaml/Exception/RuntimeException.php',
         'Symfony\\Component\\Yaml\\Inline' => __DIR__ . '/..' . '/symfony/yaml/Inline.php',
         'Symfony\\Component\\Yaml\\Parser' => __DIR__ . '/..' . '/symfony/yaml/Parser.php',
+        'Symfony\\Component\\Yaml\\ParserState' => __DIR__ . '/..' . '/symfony/yaml/ParserState.php',
         'Symfony\\Component\\Yaml\\Tag\\TaggedValue' => __DIR__ . '/..' . '/symfony/yaml/Tag/TaggedValue.php',
         'Symfony\\Component\\Yaml\\Unescaper' => __DIR__ . '/..' . '/symfony/yaml/Unescaper.php',
         'Symfony\\Component\\Yaml\\Yaml' => __DIR__ . '/..' . '/symfony/yaml/Yaml.php',

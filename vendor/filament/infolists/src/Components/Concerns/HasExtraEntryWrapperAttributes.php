@@ -3,6 +3,7 @@
 namespace Filament\Infolists\Components\Concerns;
 
 use Closure;
+use Filament\Support\View\ComponentAttributeBag as FilamentComponentAttributeBag;
 use Illuminate\View\ComponentAttributeBag;
 
 trait HasExtraEntryWrapperAttributes
@@ -21,6 +22,10 @@ trait HasExtraEntryWrapperAttributes
         // pass unsanitized user input as attribute names or values.
 
         if ($merge) {
+            if (is_array($attributes) && in_array($attributes, $this->extraEntryWrapperAttributes, strict: true)) {
+                return $this;
+            }
+
             $this->extraEntryWrapperAttributes[] = $attributes;
         } else {
             $this->extraEntryWrapperAttributes = [$attributes];
@@ -34,7 +39,7 @@ trait HasExtraEntryWrapperAttributes
      */
     public function getExtraEntryWrapperAttributes(): array
     {
-        $temporaryAttributeBag = new ComponentAttributeBag;
+        $temporaryAttributeBag = new FilamentComponentAttributeBag;
 
         foreach ($this->extraEntryWrapperAttributes as $extraEntryWrapperAttributes) {
             $temporaryAttributeBag = $temporaryAttributeBag->merge($this->evaluate($extraEntryWrapperAttributes), escape: false);
@@ -43,8 +48,16 @@ trait HasExtraEntryWrapperAttributes
         return $temporaryAttributeBag->getAttributes();
     }
 
+    /**
+     * @deprecated Use `getExtraEntryWrapperAttributeBag()` instead.
+     */
     public function getExtraEntryWrapperAttributesBag(): ComponentAttributeBag
     {
-        return new ComponentAttributeBag($this->getExtraEntryWrapperAttributes());
+        return $this->getExtraEntryWrapperAttributeBag();
+    }
+
+    public function getExtraEntryWrapperAttributeBag(): ComponentAttributeBag
+    {
+        return new FilamentComponentAttributeBag($this->getExtraEntryWrapperAttributes());
     }
 }

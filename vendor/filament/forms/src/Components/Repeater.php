@@ -6,36 +6,43 @@ use Closure;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Repeater\TableColumn;
 use Filament\Forms\View\FormsIconAlias;
+use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Concerns\CanBeCollapsed;
 use Filament\Schemas\Components\Concerns\CanBeCompact;
+use Filament\Schemas\Components\Concerns\CanLimitItemsForProcessing;
 use Filament\Schemas\Components\Concerns\HasContainerGridLayout;
-use Filament\Schemas\Components\Contracts\CanConcealComponents;
 use Filament\Schemas\Components\Contracts\HasExtraItemActions;
-use Filament\Schemas\Contracts\HasSchemas;
 use Filament\Schemas\Schema;
+use Filament\Schemas\StatePathSegment;
+use Filament\Support\Components\Contracts\HasEmbeddedView;
 use Filament\Support\Concerns\HasReorderAnimationDuration;
 use Filament\Support\Enums\Alignment;
 use Filament\Support\Enums\Size;
+use Filament\Support\Enums\VerticalAlignment;
+use Filament\Support\Facades\FilamentAsset;
 use Filament\Support\Facades\FilamentIcon;
 use Filament\Support\Icons\Heroicon;
+use Filament\Support\View\ComponentAttributeBag as FilamentComponentAttributeBag;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasOneOrMany;
+use Illuminate\Support\Js;
 use Illuminate\Support\Str;
 use LogicException;
 
 use function Filament\Forms\array_move_after;
 use function Filament\Forms\array_move_before;
 
-class Repeater extends Field implements CanConcealComponents, HasExtraItemActions
+class Repeater extends Field implements HasEmbeddedView, HasExtraItemActions
 {
     use CanBeCollapsed;
     use CanBeCompact;
+    use CanLimitItemsForProcessing;
     use Concerns\CanBeCloned;
     use Concerns\CanGenerateUuids;
-    use Concerns\CanLimitItemsLength;
+    use Concerns\CanLimitItemsCount;
     use Concerns\HasExtraItemActions;
     use HasContainerGridLayout;
     use HasReorderAnimationDuration;
@@ -55,6 +62,11 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
     protected bool | Closure $isReorderableWithButtons = false;
 
     protected ?Collection $cachedExistingRecords = null;
+
+    /**
+     * @var array<bool> | null
+     */
+    protected ?array $cachedItemsRawStateStructure = null;
 
     protected string | Closure | null $orderColumn = null;
 
@@ -126,7 +138,7 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
 
     protected bool $shouldMergeHydratedDefaultStateWithItemsStateAfterStateHydrated = true;
 
-    protected bool | Closure $shouldPartiallyRenderAfterActionsCalled = true;
+    protected bool | Closure | null $shouldPartiallyRenderAfterActionsCalled = null;
 
     protected function setUp(): void
     {
@@ -134,35 +146,8 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
 
         $this->defaultItems(1);
 
-        $this->afterStateHydrated(static function (Repeater $component, ?array $rawState): void {
-            if (
-                is_array($component->hydratedDefaultState) &&
-                $component->shouldMergeHydratedDefaultStateWithItemsStateAfterStateHydrated
-            ) {
-                $component->mergeHydratedDefaultStateWithItemsState();
-            }
-
-            if (is_array($component->hydratedDefaultState)) {
-                return;
-            }
-
-            $items = [];
-
-            $simpleField = $component->getSimpleField();
-
-            foreach ($rawState ?? [] as $itemData) {
-                if ($simpleField) {
-                    $itemData = [$simpleField->getName() => $itemData];
-                }
-
-                if ($uuid = $component->generateUuid()) {
-                    $items[$uuid] = $itemData;
-                } else {
-                    $items[] = $itemData;
-                }
-            }
-
-            $component->rawState($items);
+        $this->afterStateHydrated(static function (Repeater $component): void {
+            $component->hydrateItems();
         });
 
         $this->registerActions([
@@ -180,15 +165,56 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
         ]);
 
         $this->mutateDehydratedStateUsing(static function (Repeater $component, ?array $state): array {
-            if ($simpleField = $component->getSimpleField()) {
-                return collect($state ?? [])
-                    ->values()
-                    ->pluck($simpleField->getName())
-                    ->all();
+            return $component->dehydrateItems($state);
+        });
+    }
+
+    public function hydrateItems(): void
+    {
+        if (
+            is_array($this->hydratedDefaultState) &&
+            $this->shouldMergeHydratedDefaultStateWithItemsStateAfterStateHydrated
+        ) {
+            $this->mergeHydratedDefaultStateWithItemsState();
+        }
+
+        if (is_array($this->hydratedDefaultState)) {
+            return;
+        }
+
+        $items = [];
+
+        $simpleField = $this->getSimpleField();
+
+        foreach ($this->getRawState() ?? [] as $itemData) {
+            if ($simpleField) {
+                $itemData = [$simpleField->getName() => $itemData];
             }
 
-            return array_values($state ?? []);
-        });
+            if ($uuid = $this->generateUuid()) {
+                $items[$uuid] = $itemData;
+            } else {
+                $items[] = $itemData;
+            }
+        }
+
+        $this->rawState($items);
+    }
+
+    /**
+     * @param  array<string, array<string, mixed>> | null  $state
+     * @return array<int, array<string, mixed>>
+     */
+    public function dehydrateItems(?array $state): array
+    {
+        if ($simpleField = $this->getSimpleField()) {
+            return collect($state ?? [])
+                ->values()
+                ->pluck($simpleField->getName())
+                ->all();
+        }
+
+        return array_values($state ?? []);
     }
 
     public function getAddAction(): Action
@@ -266,21 +292,27 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
             ->label(fn (Repeater $component) => $component->getAddBetweenActionLabel())
             ->color('gray')
             ->action(function (array $arguments, Repeater $component): void {
+                $state = $component->getRawState() ?? [];
+
+                if (! array_key_exists($arguments['afterItem'], $state)) {
+                    return;
+                }
+
                 $newKey = $component->generateUuid();
+
+                if (! $newKey) {
+                    $state[] = [];
+                    $newKey = array_key_last($state);
+                    unset($state[$newKey]);
+                }
 
                 $items = [];
 
-                foreach ($component->getRawState() ?? [] as $key => $item) {
+                foreach ($state as $key => $item) {
                     $items[$key] = $item;
 
-                    if ($key === $arguments['afterItem']) {
-                        if ($newKey) {
-                            $items[$newKey] = [];
-                        } else {
-                            $items[] = [];
-
-                            $newKey = array_key_last($items);
-                        }
+                    if ((string) $key === (string) $arguments['afterItem']) {
+                        $items[$newKey] = [];
                     }
                 }
 
@@ -338,9 +370,13 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
             ->icon(FilamentIcon::resolve(FormsIconAlias::COMPONENTS_REPEATER_ACTIONS_CLONE) ?? Heroicon::Square2Stack)
             ->color('gray')
             ->action(function (array $arguments, Repeater $component): void {
-                $newUuid = $component->generateUuid();
+                $items = $component->getRawState() ?? [];
 
-                $items = $component->getRawState();
+                if (! array_key_exists($arguments['item'], $items)) {
+                    return;
+                }
+
+                $newUuid = $component->generateUuid();
 
                 if ($newUuid) {
                     $items[$newUuid] = $items[$arguments['item']];
@@ -366,7 +402,7 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
             ]) ?? $action;
         }
 
-        return $action;
+        return $action->extraAttributes(fn (array $arguments): array => $this->getItemActionAttributes($arguments), merge: true);
     }
 
     public function cloneAction(?Closure $callback): static
@@ -388,7 +424,12 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
             ->icon(FilamentIcon::resolve(FormsIconAlias::COMPONENTS_REPEATER_ACTIONS_DELETE) ?? Heroicon::Trash)
             ->color('danger')
             ->action(function (array $arguments, Repeater $component): void {
-                $items = $component->getRawState();
+                $items = $component->getRawState() ?? [];
+
+                if (! array_key_exists($arguments['item'], $items)) {
+                    return;
+                }
+
                 unset($items[$arguments['item']]);
 
                 $component->rawState($items);
@@ -407,7 +448,7 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
             ]) ?? $action;
         }
 
-        return $action;
+        return $action->extraAttributes(fn (array $arguments): array => $this->getItemActionAttributes($arguments), merge: true);
     }
 
     public function deleteAction(?Closure $callback): static
@@ -429,7 +470,13 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
             ->icon(FilamentIcon::resolve(FormsIconAlias::COMPONENTS_REPEATER_ACTIONS_MOVE_DOWN) ?? Heroicon::ArrowDown)
             ->color('gray')
             ->action(function (array $arguments, Repeater $component): void {
-                $items = array_move_after($component->getRawState(), $arguments['item']);
+                $items = $component->getRawState() ?? [];
+
+                if (! array_key_exists($arguments['item'], $items)) {
+                    return;
+                }
+
+                $items = array_move_after($items, $arguments['item']);
 
                 $component->rawState($items);
 
@@ -447,7 +494,10 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
             ]) ?? $action;
         }
 
-        return $action;
+        return $action->extraAttributes(
+            fn (Action $action): array => $this->getReorderingActionAttributes($action, 'down', ! $this->isReorderableWithButtons()),
+            merge: true,
+        );
     }
 
     public function moveDownAction(?Closure $callback): static
@@ -469,7 +519,13 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
             ->icon(FilamentIcon::resolve(FormsIconAlias::COMPONENTS_REPEATER_ACTIONS_MOVE_UP) ?? Heroicon::ArrowUp)
             ->color('gray')
             ->action(function (array $arguments, Repeater $component): void {
-                $items = array_move_before($component->getRawState(), $arguments['item']);
+                $items = $component->getRawState() ?? [];
+
+                if (! array_key_exists($arguments['item'], $items)) {
+                    return;
+                }
+
+                $items = array_move_before($items, $arguments['item']);
 
                 $component->rawState($items);
 
@@ -487,7 +543,10 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
             ]) ?? $action;
         }
 
-        return $action;
+        return $action->extraAttributes(
+            fn (Action $action): array => $this->getReorderingActionAttributes($action, 'up', ! $this->isReorderableWithButtons()),
+            merge: true,
+        );
     }
 
     public function moveUpAction(?Closure $callback): static
@@ -509,10 +568,14 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
             ->icon(FilamentIcon::resolve(FormsIconAlias::COMPONENTS_REPEATER_ACTIONS_REORDER) ?? Heroicon::ArrowsUpDown)
             ->color('gray')
             ->action(function (array $arguments, Repeater $component): void {
-                $items = [
-                    ...array_flip($arguments['items']),
-                    ...$component->getRawState(),
-                ];
+                $items = $component->getRawState() ?? [];
+                $order = array_flip($arguments['items']);
+
+                if (array_diff_key($order, $items)) {
+                    return;
+                }
+
+                $items = array_replace($order, $items);
 
                 $component->rawState($items);
 
@@ -531,7 +594,7 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
             ]) ?? $action;
         }
 
-        return $action;
+        return $action->extraAttributes(['x-sortable-handle' => true], merge: true);
     }
 
     public function reorderAction(?Closure $callback): static
@@ -825,17 +888,42 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
      */
     public function getItems(): array
     {
-        $relationship = $this->getRelationship();
+        return $this->getCachedDefaultChildSchemas();
+    }
 
+    /**
+     * @return array<Schema>
+     */
+    public function getDefaultChildSchemas(): array
+    {
+        $this->ensureItemsCanBeProcessed($this->getItemsCount());
+
+        $relationship = $this->getRelationship();
         $records = $relationship ? $this->getCachedExistingRecords() : null;
+
+        $rawState = ($this->getRawState() ?? []);
+        $rawStateWithSafeKeys = $this->rekeyItemsWithUnsafeKeys($rawState);
+
+        if ($rawStateWithSafeKeys !== $rawState) {
+            foreach (array_keys($rawState) as $itemKey) {
+                if (($records?->has($itemKey)) && (! StatePathSegment::isSafe($itemKey))) {
+                    throw new LogicException('Repeater relationship records must have primary keys that can be used as state path segments.');
+                }
+            }
+
+            $this->rawState($rawStateWithSafeKeys);
+            $rawState = $rawStateWithSafeKeys;
+        }
+
+        $this->cachedItemsRawStateStructure = array_map(is_array(...), $rawState);
 
         $items = [];
 
-        foreach ($this->getRawState() ?? [] as $itemKey => $itemData) {
+        foreach ($rawState as $itemKey => $itemData) {
             $items[$itemKey] = $this
                 ->getChildSchema()
                 ->statePath($itemKey)
-                ->constantState(((! ($relationship && $records->has($itemKey))) && is_array($itemData)) ? $itemData : null)
+                ->constantState(($relationship && $records->has($itemKey)) ? null : (is_array($itemData) ? $itemData : []))
                 ->model($relationship ? $records[$itemKey] ?? $this->getRelatedModel() : null)
                 ->inlineLabel(false)
                 ->getClone();
@@ -845,11 +933,27 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
     }
 
     /**
-     * @return array<Schema>
+     * Item schemas only depend on the raw state's structure - the item keys, their
+     * order, and whether each item holds an array - since fields inside the items
+     * read their values from the live raw state. Comparing a structural fingerprint
+     * instead of the item values keeps this check cheap when it runs often, and
+     * avoids rebuilding the item schemas every time a value inside an item changes.
+     * The existing records that relationship items embed are not observable through
+     * the raw state, so `clearCachedExistingRecords()` clears the items explicitly.
      */
-    public function getDefaultChildSchemas(): array
+    protected function areCachedDefaultChildSchemasFresh(): bool
     {
-        return $this->getItems();
+        return $this->cachedItemsRawStateStructure === array_map(is_array(...), $this->getRawState() ?? []);
+    }
+
+    protected function isCachedDefaultChildSchemaFresh(string | int $key): bool
+    {
+        $rawState = $this->getRawState();
+
+        return is_array($rawState)
+            && array_key_exists($key, $rawState)
+            && array_key_exists($key, $this->cachedItemsRawStateStructure ?? [])
+            && ($this->cachedItemsRawStateStructure[$key] === is_array($rawState[$key]));
     }
 
     public function getAddActionLabel(): string
@@ -903,7 +1007,7 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
     public function orderColumn(string | Closure | null $column = 'sort'): static
     {
         $this->orderColumn = $column;
-        $this->reorderable($column);
+        $this->reorderable($column ?? false);
 
         return $this;
     }
@@ -938,88 +1042,8 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
             $component->fillFromRelationship();
         });
 
-        $this->saveRelationshipsUsing(static function (Repeater $component, HasSchemas $livewire, ?array $state): void {
-            if (! is_array($state)) {
-                $state = [];
-            }
-
-            $relationship = $component->getRelationship();
-
-            $existingRecords = $component->getCachedExistingRecords();
-
-            $recordsToDelete = [];
-
-            foreach ($existingRecords->pluck($relationship->getRelated()->getKeyName()) as $keyToCheckForDeletion) {
-                if (array_key_exists("record-{$keyToCheckForDeletion}", $state)) {
-                    continue;
-                }
-
-                $recordsToDelete[] = $keyToCheckForDeletion;
-                $existingRecords->forget("record-{$keyToCheckForDeletion}");
-            }
-
-            if (filled($recordsToDelete)) {
-                $relationship
-                    ->whereKey($recordsToDelete)
-                    ->get()
-                    ->each(static function (Model $record) use ($component): void {
-                        $record->delete();
-                        $component->callAfterDelete($record);
-                    });
-            }
-
-            $itemOrder = 1;
-            $orderColumn = $component->getOrderColumn();
-
-            $translatableContentDriver = $livewire->makeFilamentTranslatableContentDriver();
-
-            foreach ($component->getItems() as $itemKey => $item) {
-                $itemData = $item->getState(shouldCallHooksBefore: false);
-
-                if ($orderColumn) {
-                    $itemData[$orderColumn] = $itemOrder;
-
-                    $itemOrder++;
-                }
-
-                if ($record = ($existingRecords[$itemKey] ?? null)) {
-                    $itemData = $component->mutateRelationshipDataBeforeSave($itemData, record: $record);
-
-                    if ($itemData === null) {
-                        continue;
-                    }
-
-                    $translatableContentDriver ?
-                        $translatableContentDriver->updateRecord($record, $itemData) :
-                        $record->fill($itemData)->save();
-
-                    $component->callAfterUpdate($itemData, $record);
-
-                    continue;
-                }
-
-                $relatedModel = $component->getRelatedModel();
-
-                $itemData = $component->mutateRelationshipDataBeforeCreate($itemData);
-
-                if ($itemData === null) {
-                    continue;
-                }
-
-                if ($translatableContentDriver) {
-                    $record = $translatableContentDriver->makeRecord($relatedModel, $itemData);
-                } else {
-                    $record = new $relatedModel;
-                    $record->fill($itemData);
-                }
-
-                $record = $relationship->save($record);
-                $item->model($record)->saveRelationships();
-                $component->callAfterCreate($itemData, $record);
-                $existingRecords->push($record);
-            }
-
-            $component->getRecord()->setRelation($component->getRelationshipName(), $existingRecords);
+        $this->saveRelationshipsUsing(static function (Repeater $component): void {
+            $component->saveToRelationship();
         });
 
         $this->dehydrated(false);
@@ -1027,6 +1051,104 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
         $this->reorderable(false);
 
         return $this;
+    }
+
+    public function saveToRelationship(): void
+    {
+        $state = $this->getState();
+
+        if (! is_array($state)) {
+            $state = [];
+        }
+
+        $relationship = $this->getRelationship();
+
+        $existingRecords = $this->getCachedExistingRecords();
+
+        $recordsToDelete = [];
+
+        foreach ($existingRecords->pluck($relationship->getRelated()->getKeyName()) as $keyToCheckForDeletion) {
+            if ((! $this->isDeletable()) || array_key_exists("record-{$keyToCheckForDeletion}", $state)) {
+                continue;
+            }
+
+            $recordsToDelete[] = $keyToCheckForDeletion;
+            $existingRecords->forget("record-{$keyToCheckForDeletion}");
+        }
+
+        if (filled($recordsToDelete)) {
+            $relationship
+                ->whereKey($recordsToDelete)
+                ->get()
+                ->each(function (Model $record): void {
+                    $record->delete();
+                    $this->callAfterDelete($record);
+                });
+        }
+
+        $orderColumn = $this->getOrderColumn();
+        $isReorderable = (! $orderColumn) || $this->isReorderable();
+        $itemOrder = 1;
+
+        if ($orderColumn && (! $isReorderable)) {
+            $itemOrder = ($this->getRelationship()
+                ->withoutGlobalScopes()
+                ->whereKey($existingRecords->modelKeys())
+                ->max($relationship->getRelated()->qualifyColumn($orderColumn)) ?? 0) + 1;
+        }
+
+        $translatableContentDriver = $this->getLivewire()->makeFilamentTranslatableContentDriver();
+
+        foreach ($this->getItems() as $itemKey => $item) {
+            $itemData = $item->getState(shouldCallHooksBefore: false);
+            $record = $existingRecords[$itemKey] ?? null;
+
+            if ($orderColumn) {
+                if ($record && (! $isReorderable)) {
+                    unset($itemData[$orderColumn]);
+                } else {
+                    $itemData[$orderColumn] = $itemOrder++;
+                }
+            }
+
+            if ($record) {
+                $itemData = $this->mutateRelationshipDataBeforeSave($itemData, record: $record);
+
+                if ($itemData === null) {
+                    continue;
+                }
+
+                $translatableContentDriver ?
+                    $translatableContentDriver->updateRecord($record, $itemData) :
+                    $record->fill($itemData)->save();
+
+                $this->callAfterUpdate($itemData, $record);
+
+                continue;
+            }
+
+            $relatedModel = $this->getRelatedModel();
+
+            $itemData = $this->mutateRelationshipDataBeforeCreate($itemData);
+
+            if ($itemData === null) {
+                continue;
+            }
+
+            if ($translatableContentDriver) {
+                $record = $translatableContentDriver->makeRecord($relatedModel, $itemData);
+            } else {
+                $record = new $relatedModel;
+                $record->fill($itemData);
+            }
+
+            $record = $relationship->save($record);
+            $item->model($record)->saveRelationships();
+            $this->callAfterCreate($itemData, $record);
+            $existingRecords->push($record);
+        }
+
+        $this->getRecord()->setRelation($this->getRelationshipName(), $existingRecords);
     }
 
     /**
@@ -1089,9 +1211,21 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
         }
 
         $translatableContentDriver = $this->getLivewire()->makeFilamentTranslatableContentDriver();
+        $relationship = $this->getRelationship();
 
         return $records
-            ->map(function (Model $record) use ($translatableContentDriver): array {
+            ->map(function (Model $record) use ($translatableContentDriver, $relationship): array {
+                if ($relationship instanceof BelongsToMany) {
+                    $pivotAccessor = $relationship->getPivotAccessor();
+                    $pivot = $record->relationLoaded($pivotAccessor) ? $record->getRelation($pivotAccessor) : $relationship->newPivot();
+                    $hiddenPivotAttributes = $pivot->getHidden();
+
+                    $record->makeHidden([
+                        ...$hiddenPivotAttributes,
+                        ...array_map(static fn (string $attribute): string => "pivot_{$attribute}", $hiddenPivotAttributes),
+                    ]);
+                }
+
                 $data = $translatableContentDriver ?
                     $translatableContentDriver->getRecordAttributesToArray($record) :
                     $record->attributesToArray();
@@ -1162,6 +1296,10 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
             return $this->cachedExistingRecords;
         }
 
+        if (! $this->getModelInstance()?->exists) {
+            return $this->cachedExistingRecords = new Collection;
+        }
+
         $relationship = $this->getRelationship();
         $relatedKeyName = $relationship->getRelated()->getKeyName();
 
@@ -1181,11 +1319,16 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
 
         $relationshipQuery = $relationship->getQuery();
 
+        // Explicitly select the related table's columns so the query is not ambiguous if it is
+        // later modified to include a join (for example, through `modifyRelationshipQueryUsing()`).
+        // Without this, `select *` across a join can hydrate the key from the wrong table.
         if ($relationship instanceof BelongsToMany) {
             $relationshipQuery->select([
                 $relationship->getTable() . '.*',
                 $relationshipQuery->getModel()->getTable() . '.*',
             ]);
+        } else {
+            $relationshipQuery->select($relationshipQuery->getModel()->getTable() . '.*');
         }
 
         if ($this->modifyRelationshipQueryUsing) {
@@ -1195,7 +1338,8 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
         }
 
         if (filled($orderColumn)) {
-            $relationshipQuery->orderBy($orderColumn);
+            // Qualify the order column so it is not ambiguous when the query includes a join.
+            $relationshipQuery->orderBy($relationshipQuery->qualifyColumn($orderColumn));
         }
 
         return $this->cachedExistingRecords = $this->modifyRelationshipRecords($relationshipQuery->get()->mapWithKeys(
@@ -1205,14 +1349,17 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
 
     public function getItemLabel(string $key, ?int $index = null): string | Htmlable | null
     {
-        $container = $this->getChildSchema($key);
+        $container = null;
+        $getContainer = function () use ($key, &$container): ?Schema {
+            return $container ??= $this->getChildSchema($key);
+        };
 
         return $this->evaluate($this->itemLabel, [
-            'container' => $container,
-            'item' => $container,
+            'container' => $getContainer,
+            'item' => $getContainer,
             'key' => $key,
-            'schema' => $container,
-            'state' => $container->getStateSnapshot(),
+            'schema' => $getContainer,
+            'state' => static fn (): array => $getContainer()->getStateSnapshot(),
             'uuid' => $key,
             'index' => $index,
         ]);
@@ -1277,6 +1424,10 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
     public function clearCachedExistingRecords(): void
     {
         $this->cachedExistingRecords = null;
+
+        // Items embed the existing records, which the raw state snapshot cannot
+        // observe, so they must be cleared explicitly alongside the records.
+        $this->clearCachedChildSchemas();
     }
 
     /**
@@ -1300,8 +1451,8 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
     }
 
     /**
-     * @param  array<array<string, mixed>>  $data
-     * @return array<array<string, mixed>> | null
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed> | null
      */
     public function mutateRelationshipDataBeforeCreate(array $data): ?array
     {
@@ -1322,8 +1473,8 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
     }
 
     /**
-     * @param  array<array<string, mixed>>  $data
-     * @return array<array<string, mixed>>
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
      */
     public function mutateRelationshipDataBeforeFill(array $data): array
     {
@@ -1344,8 +1495,8 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
     }
 
     /**
-     * @param  array<array<string, mixed>>  $data
-     * @return array<array<string, mixed>> | null
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed> | null
      */
     public function mutateRelationshipDataBeforeSave(array $data, Model $record): ?array
     {
@@ -1443,15 +1594,7 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
         }
     }
 
-    public function canConcealComponents(): bool
-    {
-        return $this->isCollapsible();
-    }
-
-    /**
-     * @return view-string
-     */
-    public function getDefaultView(): string
+    public function getPublishedViewOverrideCheckPath(): ?string
     {
         if ($this->isTable()) {
             return 'filament-forms::components.repeater.table';
@@ -1462,6 +1605,643 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
         }
 
         return 'filament-forms::components.repeater.index';
+    }
+
+    public function toEmbeddedHtml(): string
+    {
+        if ($this->isTable()) {
+            return $this->toTableEmbeddedHtml();
+        }
+
+        if ($this->isSimple()) {
+            return $this->toSimpleEmbeddedHtml();
+        }
+
+        $items = $this->getItems();
+
+        $addAction = $this->getAction($this->getAddActionName());
+        $addActionAlignment = $this->getAddActionAlignment();
+        $addBetweenAction = $this->getAction($this->getAddBetweenActionName());
+        $cloneAction = $this->getAction($this->getCloneActionName());
+        $collapseAllAction = $this->getAction($this->getCollapseAllActionName());
+        $expandAllAction = $this->getAction($this->getExpandAllActionName());
+        $deleteAction = $this->getAction($this->getDeleteActionName());
+        $moveDownAction = $this->getAction($this->getMoveDownActionName());
+        $moveUpAction = $this->getAction($this->getMoveUpActionName());
+        $reorderAction = $this->getAction($this->getReorderActionName());
+        $extraItemActions = $this->getExtraItemActions();
+
+        $hasItemNumbers = $this->hasItemNumbers();
+        $hasItemHeaders = $this->hasItemHeaders();
+        $isAddable = $this->isAddable();
+        $isCloneable = $this->isCloneable();
+        $isCollapsible = $this->isCollapsible();
+        $isDeletable = $this->isDeletable();
+        $isReorderableWithButtons = $this->isReorderableWithButtons();
+        $isReorderableWithDragAndDrop = $this->isReorderableWithDragAndDrop();
+
+        $collapseAllActionIsVisible = $isCollapsible && $collapseAllAction->isVisible();
+        $expandAllActionIsVisible = $isCollapsible && $expandAllAction->isVisible();
+        $persistCollapsed = $this->shouldPersistCollapsed();
+
+        $key = $this->getKey();
+
+        $itemLabelHeadingTag = $this->getHeadingTag();
+        $isItemLabelTruncated = $this->isItemLabelTruncated();
+        $labelBetweenItems = $this->getLabelBetweenItems();
+
+        $id = $this->getId();
+
+        $outerAttributes = (new FilamentComponentAttributeBag)
+            ->merge($this->getExtraAttributes(), escape: false)
+            ->merge($this->getAlpineAttributes($items), escape: false)
+            ->merge([
+                'aria-describedby' => $this->getAccessibilityAttributes()['aria-describedby'] ?? null,
+                'aria-labelledby' => "{$id}-label",
+                'id' => $id,
+                'role' => 'group',
+            ], escape: false)
+            ->class([
+                'fi-fo-repeater',
+                'fi-collapsible' => $isCollapsible,
+            ]);
+
+        $itemsAttributes = (new FilamentComponentAttributeBag)
+            ->grid($this->getGridColumns())
+            ->merge([
+                'data-sortable-animation-duration' => $this->getReorderAnimationDuration(),
+                'x-on:end.stop' => 'reorder',
+                'x-ref' => 'reorderItems',
+            ], escape: false)
+            ->class(['fi-fo-repeater-items']);
+
+        $itemCount = count($items);
+        $itemIndex = 0;
+
+        ob_start(); ?>
+
+        <div <?= $outerAttributes->toHtml() ?>>
+            <span wire:ignore x-ref="reorderStatus" class="fi-sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
+
+            <?php if ($collapseAllActionIsVisible || $expandAllActionIsVisible) { ?>
+                <div
+                    <?= (new FilamentComponentAttributeBag)->class([
+                        'fi-fo-repeater-actions',
+                        'fi-hidden' => $itemCount < 2,
+                    ])->toHtml() ?>
+                >
+                    <?php if ($collapseAllActionIsVisible) { ?>
+                        <span x-on:click="collapseAll">
+                            <?= $collapseAllAction->toHtml() ?>
+                        </span>
+                    <?php } ?>
+
+                    <?php if ($expandAllActionIsVisible) { ?>
+                        <span x-on:click="expandAll">
+                            <?= $expandAllAction->toHtml() ?>
+                        </span>
+                    <?php } ?>
+                </div>
+            <?php } ?>
+
+            <?php if ($itemCount) { ?>
+                <ul x-sortable <?= $itemsAttributes->toHtml() ?>>
+                    <?php foreach ($items as $itemKey => $item) { ?>
+                        <?php
+                            $itemIndex++;
+                        $isFirst = $itemIndex === 1;
+                        $isLast = $itemIndex === $itemCount;
+
+                        $itemLabel = $this->getItemLabel($itemKey, $itemIndex - 1);
+                        $visibleExtraItemActions = array_filter(
+                            $extraItemActions,
+                            fn (Action $action): bool => $action(['item' => $itemKey])->isVisible(),
+                        );
+                        $itemCloneAction = $cloneAction(['item' => $itemKey]);
+                        $cloneActionIsVisible = $isCloneable && $itemCloneAction->isVisible();
+                        $itemDeleteAction = $deleteAction(['item' => $itemKey]);
+                        $deleteActionIsVisible = $isDeletable && $itemDeleteAction->isVisible();
+                        $reorderActionIsVisible = $isReorderableWithDragAndDrop && $reorderAction->isVisible();
+                        $itemMoveDownAction = $moveDownAction(['item' => $itemKey]);
+                        $itemMoveDownAction->disabled($isLast || $itemMoveDownAction->isDisabled());
+                        $moveDownActionIsVisible = ($isReorderableWithButtons || $reorderActionIsVisible) && $itemMoveDownAction->isVisible();
+                        $itemMoveUpAction = $moveUpAction(['item' => $itemKey]);
+                        $itemMoveUpAction->disabled($isFirst || $itemMoveUpAction->isDisabled());
+                        $moveUpActionIsVisible = ($isReorderableWithButtons || $reorderActionIsVisible) && $itemMoveUpAction->isVisible();
+                        $hasItemHeader = $hasItemHeaders && ($reorderActionIsVisible || $moveUpActionIsVisible || $moveDownActionIsVisible || filled($itemLabel) || $cloneActionIsVisible || $deleteActionIsVisible || $isCollapsible || $visibleExtraItemActions);
+                        ?>
+
+                        <li
+                            wire:ignore.self
+                            wire:key="<?= e($item->getLivewireKey()) ?>.item"
+                            x-data="item(<?= Js::from([
+                                'isCollapsed' => $this->isCollapsed($item),
+                                'collapseKey' => $persistCollapsed ? "filament:repeater:collapsed:{$key}-{$itemKey}" : null,
+                            ]) ?>)"
+                            x-on:repeater-expand.window="expandFromEvent"
+                            x-on:repeater-collapse.window="collapseFromEvent"
+                            x-on:expand="expand"
+                            x-sortable-item="<?= e($itemKey) ?>"
+                            <?= (new FilamentComponentAttributeBag)->class([
+                                'fi-fo-repeater-item',
+                                'fi-fo-repeater-item-has-header' => $hasItemHeader,
+                            ])->toHtml() ?>
+                            x-bind:class="itemClasses"
+                        >
+                            <?php if ($hasItemHeader) { ?>
+                                <div
+                                    <?php if ($isCollapsible) { ?>
+                                        x-on:click.stop="toggleCollapsed"
+                                    <?php } ?>
+                                    class="fi-fo-repeater-item-header"
+                                >
+                                    <?php if ($reorderActionIsVisible || $moveUpActionIsVisible || $moveDownActionIsVisible) { ?>
+                                        <ul class="fi-fo-repeater-item-header-start-actions">
+                                            <?php if ($reorderActionIsVisible) { ?>
+                                                <li x-on:click.stop>
+                                                    <?= $reorderAction->toHtml() ?>
+                                                </li>
+                                            <?php } ?>
+
+                                            <?php if ($moveUpActionIsVisible) { ?>
+                                                <li x-on:click.stop class="<?= $isReorderableWithButtons ? '' : 'fi-sr-only' ?>"><?= $itemMoveUpAction->toHtml() ?></li>
+                                            <?php } ?>
+                                            <?php if ($moveDownActionIsVisible) { ?>
+                                                <li x-on:click.stop class="<?= $isReorderableWithButtons ? '' : 'fi-sr-only' ?>"><?= $itemMoveDownAction->toHtml() ?></li>
+                                            <?php } ?>
+                                        </ul>
+                                    <?php } ?>
+
+                                    <?php if (filled($itemLabel)) { ?>
+                                        <<?= e($itemLabelHeadingTag) ?>
+                                            <?= (new FilamentComponentAttributeBag)->class([
+                                                'fi-fo-repeater-item-header-label',
+                                                'fi-truncated' => $isItemLabelTruncated,
+                                            ])->toHtml() ?>
+                                        >
+                                            <?= e($itemLabel) ?>
+                                            <?php if ($hasItemNumbers) { ?>
+                                                <?= e($itemIndex) ?>
+                                            <?php } ?>
+                                        </<?= e($itemLabelHeadingTag) ?>>
+                                    <?php } ?>
+
+                                    <?php if ($cloneActionIsVisible || $deleteActionIsVisible || $isCollapsible || $visibleExtraItemActions) { ?>
+                                        <ul class="fi-fo-repeater-item-header-end-actions">
+                                            <?php foreach ($visibleExtraItemActions as $extraItemAction) { ?>
+                                                <li x-on:click.stop><?= $extraItemAction(['item' => $itemKey])->toHtml() ?></li>
+                                            <?php } ?>
+
+                                            <?php if ($cloneActionIsVisible) { ?>
+                                                <li x-on:click.stop><?= $itemCloneAction->toHtml() ?></li>
+                                            <?php } ?>
+
+                                            <?php if ($deleteActionIsVisible) { ?>
+                                                <li x-on:click.stop><?= $itemDeleteAction->toHtml() ?></li>
+                                            <?php } ?>
+
+                                            <?php if ($isCollapsible) { ?>
+                                                <li class="fi-fo-repeater-item-header-collapsible-actions" x-on:click.stop="toggleCollapsed">
+                                                    <div class="fi-fo-repeater-item-header-collapse-action">
+                                                        <?= $this->getAction('collapse')->toHtml() ?>
+                                                    </div>
+                                                    <div class="fi-fo-repeater-item-header-expand-action">
+                                                        <?= $this->getAction('expand')->toHtml() ?>
+                                                    </div>
+                                                </li>
+                                            <?php } ?>
+                                        </ul>
+                                    <?php } ?>
+                                </div>
+                            <?php } ?>
+
+                            <div x-show="! isCollapsed" class="fi-fo-repeater-item-content">
+                                <?= $item->toHtml() ?>
+                            </div>
+                        </li>
+
+                        <?php if (! $isLast) { ?>
+                            <?php if ($isAddable && $addBetweenAction(['afterItem' => $itemKey])->isVisible()) { ?>
+                                <li class="fi-fo-repeater-add-between-items-ctn">
+                                    <div class="fi-fo-repeater-add-between-items">
+                                        <?= $addBetweenAction(['afterItem' => $itemKey])->toHtml() ?>
+                                    </div>
+                                </li>
+                            <?php } elseif (filled($labelBetweenItems)) { ?>
+                                <li class="fi-fo-repeater-label-between-items-ctn">
+                                    <div class="fi-fo-repeater-label-between-items-divider-before"></div>
+                                    <span class="fi-fo-repeater-label-between-items"><?= e($labelBetweenItems) ?></span>
+                                    <div class="fi-fo-repeater-label-between-items-divider-after"></div>
+                                </li>
+                            <?php } ?>
+                        <?php } ?>
+                    <?php } ?>
+                </ul>
+            <?php } ?>
+
+            <?php if ($isAddable && $addAction->isVisible()) { ?>
+                <div
+                    <?= (new FilamentComponentAttributeBag)->class([
+                        'fi-fo-repeater-add',
+                        ($addActionAlignment instanceof Alignment) ? ('fi-align-' . $addActionAlignment->value) : $addActionAlignment,
+                    ])->toHtml() ?>
+                >
+                    <?= $addAction->toHtml() ?>
+                </div>
+            <?php } ?>
+
+            <?= $this->generateReorderingDescriptionHtml($items) ?>
+        </div>
+
+        <?php return $this->wrapEmbeddedHtml(ob_get_clean(), labelTag: 'div');
+    }
+
+    /**
+     * @internal Never call or override this method. It is not part of the public API and may change in minor and patch releases.
+     */
+    protected function toSimpleEmbeddedHtml(): string
+    {
+        $items = $this->getItems();
+
+        $addAction = $this->getAction($this->getAddActionName());
+        $addActionAlignment = $this->getAddActionAlignment();
+        $cloneAction = $this->getAction($this->getCloneActionName());
+        $deleteAction = $this->getAction($this->getDeleteActionName());
+        $moveDownAction = $this->getAction($this->getMoveDownActionName());
+        $moveUpAction = $this->getAction($this->getMoveUpActionName());
+        $reorderAction = $this->getAction($this->getReorderActionName());
+        $extraItemActions = $this->getExtraItemActions();
+
+        $isAddable = $this->isAddable();
+        $isCloneable = $this->isCloneable();
+        $isDeletable = $this->isDeletable();
+        $isReorderableWithButtons = $this->isReorderableWithButtons();
+        $isReorderableWithDragAndDrop = $this->isReorderableWithDragAndDrop();
+
+        $id = $this->getId();
+
+        $outerAttributes = (new FilamentComponentAttributeBag)
+            ->merge($this->getExtraAttributes(), escape: false)
+            ->merge($this->getAlpineAttributes($items), escape: false)
+            ->merge([
+                'aria-describedby' => $this->getAccessibilityAttributes()['aria-describedby'] ?? null,
+                'aria-labelledby' => "{$id}-label",
+                'id' => $id,
+                'role' => 'group',
+            ], escape: false)
+            ->class(['fi-fo-simple-repeater']);
+
+        $itemsAttributes = (new FilamentComponentAttributeBag)
+            ->grid($this->getGridColumns())
+            ->merge([
+                'data-sortable-animation-duration' => $this->getReorderAnimationDuration(),
+                'x-on:end.stop' => 'reorder',
+                'x-ref' => 'reorderItems',
+            ], escape: false)
+            ->class(['fi-fo-simple-repeater-items']);
+
+        $itemCount = count($items);
+        $itemIndex = 0;
+
+        ob_start(); ?>
+
+        <div <?= $outerAttributes->toHtml() ?>>
+            <span wire:ignore x-ref="reorderStatus" class="fi-sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
+
+            <?php if ($itemCount) { ?>
+                <ul x-sortable <?= $itemsAttributes->toHtml() ?>>
+                    <?php foreach ($items as $itemKey => $item) { ?>
+                        <?php
+                            $itemIndex++;
+                        $isFirst = $itemIndex === 1;
+                        $isLast = $itemIndex === $itemCount;
+
+                        $visibleExtraItemActions = array_filter(
+                            $extraItemActions,
+                            fn (Action $action): bool => $action(['item' => $itemKey])->isVisible(),
+                        );
+                        $itemCloneAction = $cloneAction(['item' => $itemKey]);
+                        $cloneActionIsVisible = $isCloneable && $itemCloneAction->isVisible();
+                        $itemDeleteAction = $deleteAction(['item' => $itemKey]);
+                        $deleteActionIsVisible = $isDeletable && $itemDeleteAction->isVisible();
+                        $reorderActionIsVisible = $isReorderableWithDragAndDrop && $reorderAction->isVisible();
+                        $itemMoveDownAction = $moveDownAction(['item' => $itemKey]);
+                        $itemMoveDownAction->disabled($isLast || $itemMoveDownAction->isDisabled());
+                        $moveDownActionIsVisible = ($isReorderableWithButtons || $reorderActionIsVisible) && $itemMoveDownAction->isVisible();
+                        $itemMoveUpAction = $moveUpAction(['item' => $itemKey]);
+                        $itemMoveUpAction->disabled($isFirst || $itemMoveUpAction->isDisabled());
+                        $moveUpActionIsVisible = ($isReorderableWithButtons || $reorderActionIsVisible) && $itemMoveUpAction->isVisible();
+                        ?>
+
+                        <li
+                            wire:key="<?= e($item->getLivewireKey()) ?>.item"
+                            x-sortable-item="<?= e($itemKey) ?>"
+                            class="fi-fo-simple-repeater-item"
+                        >
+                            <div class="fi-fo-simple-repeater-item-content">
+                                <?= $item->toHtml() ?>
+                            </div>
+
+                            <?php if ($reorderActionIsVisible || $moveUpActionIsVisible || $moveDownActionIsVisible || $cloneActionIsVisible || $deleteActionIsVisible || $visibleExtraItemActions) { ?>
+                                <ul class="fi-fo-simple-repeater-item-actions">
+                                    <?php if ($reorderActionIsVisible) { ?>
+                                        <li x-on:click.stop>
+                                            <?= $reorderAction->toHtml() ?>
+                                        </li>
+                                    <?php } ?>
+
+                                    <?php if ($moveUpActionIsVisible) { ?>
+                                        <li x-on:click.stop class="<?= $isReorderableWithButtons ? '' : 'fi-sr-only' ?>">
+                                            <?= $itemMoveUpAction->toHtml() ?>
+                                        </li>
+                                    <?php } ?>
+                                    <?php if ($moveDownActionIsVisible) { ?>
+                                        <li x-on:click.stop class="<?= $isReorderableWithButtons ? '' : 'fi-sr-only' ?>">
+                                            <?= $itemMoveDownAction->toHtml() ?>
+                                        </li>
+                                    <?php } ?>
+
+                                    <?php foreach ($visibleExtraItemActions as $extraItemAction) { ?>
+                                        <li x-on:click.stop>
+                                            <?= $extraItemAction(['item' => $itemKey])->toHtml() ?>
+                                        </li>
+                                    <?php } ?>
+
+                                    <?php if ($cloneActionIsVisible) { ?>
+                                        <li x-on:click.stop>
+                                            <?= $itemCloneAction->toHtml() ?>
+                                        </li>
+                                    <?php } ?>
+
+                                    <?php if ($deleteActionIsVisible) { ?>
+                                        <li x-on:click.stop>
+                                            <?= $itemDeleteAction->toHtml() ?>
+                                        </li>
+                                    <?php } ?>
+                                </ul>
+                            <?php } ?>
+                        </li>
+                    <?php } ?>
+                </ul>
+            <?php } ?>
+
+            <?php if ($isAddable && $addAction->isVisible()) { ?>
+                <div
+                    <?= (new FilamentComponentAttributeBag)->class([
+                        'fi-fo-simple-repeater-add',
+                        ($addActionAlignment instanceof Alignment) ? ('fi-align-' . $addActionAlignment->value) : $addActionAlignment,
+                    ])->toHtml() ?>
+                >
+                    <?= $addAction->toHtml() ?>
+                </div>
+            <?php } ?>
+
+            <?= $this->generateReorderingDescriptionHtml($items) ?>
+        </div>
+
+        <?php return $this->wrapEmbeddedHtml(ob_get_clean(), labelTag: 'div');
+    }
+
+    /**
+     * @internal Never call or override this method. It is not part of the public API and may change in minor and patch releases.
+     */
+    protected function toTableEmbeddedHtml(): string
+    {
+        $items = $this->getItems();
+
+        $addAction = $this->getAction($this->getAddActionName());
+        $addActionAlignment = $this->getAddActionAlignment();
+        $cloneAction = $this->getAction($this->getCloneActionName());
+        $deleteAction = $this->getAction($this->getDeleteActionName());
+        $moveDownAction = $this->getAction($this->getMoveDownActionName());
+        $moveUpAction = $this->getAction($this->getMoveUpActionName());
+        $reorderAction = $this->getAction($this->getReorderActionName());
+        $extraItemActions = $this->getExtraItemActions();
+
+        $isAddable = $this->isAddable();
+        $isCloneable = $this->isCloneable();
+        $isDeletable = $this->isDeletable();
+        $isReorderableWithButtons = $this->isReorderableWithButtons();
+        $isReorderableWithDragAndDrop = $this->isReorderableWithDragAndDrop();
+
+        $tableColumns = $this->getTableColumns() ?? [];
+
+        $isCompact = $this->isCompact();
+
+        $id = $this->getId();
+
+        $outerAttributes = (new FilamentComponentAttributeBag)
+            ->merge($this->getExtraAttributes(), escape: false)
+            ->merge($this->getAlpineAttributes($items), escape: false)
+            ->merge([
+                'aria-describedby' => $this->getAccessibilityAttributes()['aria-describedby'] ?? null,
+                'aria-labelledby' => "{$id}-label",
+                'id' => $id,
+                'role' => 'group',
+            ], escape: false)
+            ->class([
+                'fi-fo-table-repeater',
+                'fi-compact' => $isCompact,
+            ]);
+
+        $tbodyAttributes = (new FilamentComponentAttributeBag)
+            ->merge([
+                'data-sortable-animation-duration' => $this->getReorderAnimationDuration(),
+                'x-on:end.stop' => 'reorder',
+                'x-ref' => 'reorderItems',
+            ], escape: false);
+
+        $itemCount = count($items);
+        $itemIndex = 0;
+        $hasReorderColumn = ($itemCount > 1) && ($isReorderableWithButtons || $isReorderableWithDragAndDrop);
+        $hasActionsColumn = count($extraItemActions) || $isCloneable || $isDeletable;
+
+        ob_start(); ?>
+
+        <div <?= $outerAttributes->toHtml() ?>>
+            <span wire:ignore x-ref="reorderStatus" class="fi-sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
+
+            <?php if ($itemCount) { ?>
+                <table>
+                    <thead>
+                        <tr>
+                            <?php if ($hasReorderColumn) { ?>
+                                <th scope="col" class="fi-fo-table-repeater-empty-header-cell">
+                                    <span class="fi-sr-only"><?= e(__('filament-forms::components.repeater.columns.reorder.label')) ?></span>
+                                </th>
+                            <?php } ?>
+
+                            <?php foreach ($tableColumns as $column) { ?>
+                                <?php
+                                    $columnAlignment = $column->getAlignment();
+                                $columnWidth = $column->getWidth();
+                                $thAttributes = (new FilamentComponentAttributeBag)
+                                    ->class([
+                                        'fi-wrapped' => $column->canHeaderWrap(),
+                                        ($columnAlignment instanceof Alignment) ? ('fi-align-' . $columnAlignment->value) : $columnAlignment,
+                                    ]);
+
+                                if (filled($columnWidth)) {
+                                    $thAttributes = $thAttributes->style(['width: ' . e($columnWidth)]);
+                                }
+                                ?>
+                                <th scope="col" <?= $thAttributes->toHtml() ?>>
+                                    <?php if (! $column->isHeaderLabelHidden()) { ?>
+                                        <?= e($column->getLabel()) ?><?php if ($column->isMarkedAsRequired()) { ?><sup aria-hidden="true" class="fi-fo-table-repeater-header-required-mark">*</sup><span class="fi-sr-only"> <?= e(__('filament::components/required-mark.label')) ?></span><?php } ?>
+                                    <?php } else { ?>
+                                        <span class="fi-sr-only">
+                                            <?= e($column->getLabel()) ?>
+                                        </span>
+                                    <?php } ?>
+                                </th>
+                            <?php } ?>
+
+                            <?php if ($hasActionsColumn) { ?>
+                                <th scope="col" class="fi-fo-table-repeater-empty-header-cell">
+                                    <span class="fi-sr-only"><?= e(__('filament-forms::components.repeater.columns.actions.label')) ?></span>
+                                </th>
+                            <?php } ?>
+                        </tr>
+                    </thead>
+
+                    <tbody x-sortable <?= $tbodyAttributes->toHtml() ?>>
+                        <?php foreach ($items as $itemKey => $item) { ?>
+                            <?php
+                                $itemIndex++;
+                            $isFirst = $itemIndex === 1;
+                            $isLast = $itemIndex === $itemCount;
+
+                            $visibleExtraItemActions = array_filter(
+                                $extraItemActions,
+                                fn (Action $action): bool => $action(['item' => $itemKey])->isVisible(),
+                            );
+                            $itemCloneAction = $cloneAction(['item' => $itemKey]);
+                            $cloneActionIsVisible = $isCloneable && $itemCloneAction->isVisible();
+                            $itemDeleteAction = $deleteAction(['item' => $itemKey]);
+                            $deleteActionIsVisible = $isDeletable && $itemDeleteAction->isVisible();
+                            $reorderActionIsVisible = $isReorderableWithDragAndDrop && $reorderAction->isVisible();
+                            $itemMoveDownAction = $moveDownAction(['item' => $itemKey]);
+                            $itemMoveDownAction->disabled($isLast || $itemMoveDownAction->isDisabled());
+                            $moveDownActionIsVisible = ($isReorderableWithButtons || $reorderActionIsVisible) && $itemMoveDownAction->isVisible();
+                            $itemMoveUpAction = $moveUpAction(['item' => $itemKey]);
+                            $itemMoveUpAction->disabled($isFirst || $itemMoveUpAction->isDisabled());
+                            $moveUpActionIsVisible = ($isReorderableWithButtons || $reorderActionIsVisible) && $itemMoveUpAction->isVisible();
+                            ?>
+
+                            <tr
+                                wire:key="<?= e($item->getLivewireKey()) ?>.item"
+                                x-sortable-item="<?= e($itemKey) ?>"
+                            >
+                                <?php if ($hasReorderColumn) { ?>
+                                    <td>
+                                        <?php if ($reorderActionIsVisible || $moveUpActionIsVisible || $moveDownActionIsVisible) { ?>
+                                            <div class="fi-fo-table-repeater-actions">
+                                                <?php if ($reorderActionIsVisible) { ?>
+                                                    <div x-on:click.stop>
+                                                        <?= $reorderAction->toHtml() ?>
+                                                    </div>
+                                                <?php } ?>
+
+                                                <?php if ($moveUpActionIsVisible) { ?>
+                                                    <div x-on:click.stop class="<?= $isReorderableWithButtons ? '' : 'fi-sr-only' ?>">
+                                                        <?= $itemMoveUpAction->toHtml() ?>
+                                                    </div>
+                                                <?php } ?>
+                                                <?php if ($moveDownActionIsVisible) { ?>
+                                                    <div x-on:click.stop class="<?= $isReorderableWithButtons ? '' : 'fi-sr-only' ?>">
+                                                        <?= $itemMoveDownAction->toHtml() ?>
+                                                    </div>
+                                                <?php } ?>
+                                            </div>
+                                        <?php } ?>
+                                    </td>
+                                <?php } ?>
+
+                                <?php
+                                    $counter = 0;
+                            ?>
+
+                                <?php foreach ($item->getComponents(withHidden: true) as $schemaComponent) { ?>
+                                    <?php
+                                    throw_unless(
+                                        $schemaComponent instanceof Component,
+                                        new \Exception('Table repeaters must only contain schema components, but [' . $schemaComponent::class . '] was used.'),
+                                    );
+                                    ?>
+
+                                    <?php if (count($tableColumns) > $counter) { ?>
+                                        <?php if ($schemaComponent instanceof Hidden) { ?>
+                                            <?= $schemaComponent->toHtml() ?>
+                                        <?php } else { ?>
+                                            <?php
+                                                $counter++;
+                                            ?>
+
+                                            <?php if ($schemaComponent->isVisible()) { ?>
+                                                <?php
+                                                    $currentColumn = $tableColumns[$counter - 1] ?? null;
+                                                $columnVerticalAlignment = $currentColumn?->getVerticalAlignment();
+                                                $tdAttributes = (new FilamentComponentAttributeBag)
+                                                    ->class([
+                                                        ($columnVerticalAlignment instanceof VerticalAlignment) ? ('fi-vertical-align-' . $columnVerticalAlignment->value) : (is_string($columnVerticalAlignment) ? $columnVerticalAlignment : ''),
+                                                    ]);
+                                                ?>
+                                                <td <?= $tdAttributes->toHtml() ?>>
+                                                    <?= $schemaComponent->toSchemaHtml() ?>
+                                                </td>
+                                            <?php } else { ?>
+                                                <td class="fi-hidden"></td>
+                                            <?php } ?>
+                                        <?php } ?>
+                                    <?php } ?>
+                                <?php } ?>
+
+                                <?php if ($hasActionsColumn) { ?>
+                                    <td>
+                                        <?php if ($visibleExtraItemActions || $cloneActionIsVisible || $deleteActionIsVisible) { ?>
+                                            <div class="fi-fo-table-repeater-actions">
+                                                <?php foreach ($visibleExtraItemActions as $extraItemAction) { ?>
+                                                    <div x-on:click.stop>
+                                                        <?= $extraItemAction(['item' => $itemKey])->toHtml() ?>
+                                                    </div>
+                                                <?php } ?>
+
+                                                <?php if ($cloneActionIsVisible) { ?>
+                                                    <div x-on:click.stop>
+                                                        <?= $itemCloneAction->toHtml() ?>
+                                                    </div>
+                                                <?php } ?>
+
+                                                <?php if ($deleteActionIsVisible) { ?>
+                                                    <div x-on:click.stop>
+                                                        <?= $itemDeleteAction->toHtml() ?>
+                                                    </div>
+                                                <?php } ?>
+                                            </div>
+                                        <?php } ?>
+                                    </td>
+                                <?php } ?>
+                            </tr>
+                        <?php } ?>
+                    </tbody>
+                </table>
+            <?php } ?>
+
+            <?php if ($isAddable && $addAction->isVisible()) { ?>
+                <div
+                    <?= (new FilamentComponentAttributeBag)->class([
+                        'fi-fo-table-repeater-add',
+                        ($addActionAlignment instanceof Alignment) ? ('fi-align-' . $addActionAlignment->value) : $addActionAlignment,
+                    ])->toHtml() ?>
+                >
+                    <?= $addAction->toHtml() ?>
+                </div>
+            <?php } ?>
+
+            <?= $this->generateReorderingDescriptionHtml($items) ?>
+        </div>
+
+        <?php return $this->wrapEmbeddedHtml(ob_get_clean(), labelTag: 'div');
     }
 
     public function getLabelBetweenItems(): ?string
@@ -1483,9 +2263,19 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
     }
 
     /**
+     * @deprecated Use `getItemStateSnapshot()` instead.
+     *
      * @return array<string, mixed>
      */
     public function getRawItemState(string $key): array
+    {
+        return $this->getItemStateSnapshot($key);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function getItemStateSnapshot(string $key): array
     {
         return $this->getChildSchema($key)->getStateSnapshot();
     }
@@ -1499,7 +2289,7 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
         return 1;
     }
 
-    public function partiallyRenderAfterActionsCalled(bool | Closure $condition = true): static
+    public function partiallyRenderAfterActionsCalled(bool | Closure | null $condition = true): static
     {
         $this->shouldPartiallyRenderAfterActionsCalled = $condition;
 
@@ -1508,6 +2298,82 @@ class Repeater extends Field implements CanConcealComponents, HasExtraItemAction
 
     public function shouldPartiallyRenderAfterActionsCalled(): bool
     {
-        return (bool) $this->evaluate($this->shouldPartiallyRenderAfterActionsCalled);
+        $condition = $this->evaluate($this->shouldPartiallyRenderAfterActionsCalled);
+
+        if ($condition !== null) {
+            return (bool) $condition;
+        }
+
+        return ! $this->isLive();
+    }
+
+    /**
+     * @internal Never call or override this method. It is not part of the public API and may change in minor and patch releases.
+     *
+     * @param  array<Schema>  $items
+     * @return array<string, mixed>
+     */
+    protected function getAlpineAttributes(array $items): array
+    {
+        return [
+            'data-reorder-owner' => true,
+            'data-reorder-items' => e(json_encode(array_map('strval', array_keys($items)))),
+            'x-load' => true,
+            'x-load-src' => FilamentAsset::getAlpineComponentSrc('repeater', 'filament/forms'),
+            'x-data' => 'repeaterFormComponent(' . Js::from([
+                'statePath' => $this->getStatePath(),
+                'schemaComponent' => $this->getKey(),
+                'moveUpAction' => $this->getMoveUpActionName(),
+                'moveDownAction' => $this->getMoveDownActionName(),
+                'reorderAction' => $this->getReorderActionName(),
+                'message' => __('filament-forms::components.repeater.reordering.moved'),
+                'hasCustomReorderAction' => (bool) $this->modifyReorderActionUsing,
+            ]) . ')',
+        ];
+    }
+
+    /**
+     * @internal Never call or override this method. It is not part of the public API and may change in minor and patch releases.
+     *
+     * @return array<string, mixed>
+     */
+    protected function getReorderingActionAttributes(Action $action, string $direction, bool $isVisuallyHidden): array
+    {
+        return [
+            ...($isVisuallyHidden ? ['tabindex' => -1, 'data-reorder-hidden' => true] : []),
+            'data-reorder-direction' => $direction,
+            'data-reorder-action' => ($action->getActionFunction() && (! $action->getLivewireEventClickHandler()) && blank($action->getParentActionCallLivewireClickHandler())) ? $action->getLivewireClickHandler() : null,
+            ...$this->getItemActionAttributes($action->getArguments()),
+        ];
+    }
+
+    /**
+     * @internal Never call or override this method. It is not part of the public API and may change in minor and patch releases.
+     *
+     * @param  array<Schema>  $items
+     */
+    protected function generateReorderingDescriptionHtml(array $items): string
+    {
+        $html = '';
+        $position = 0;
+
+        foreach ($items as $itemKey => $item) {
+            $label = ($this->hasItemLabels() ? $this->getItemLabel((string) $itemKey, $position) : null) ?? __('filament-forms::components.repeater.reordering.item');
+
+            if ($label instanceof Htmlable) {
+                $label = html_entity_decode(strip_tags($label->toHtml()), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            }
+
+            $label = trim($label);
+
+            if ($label === '') {
+                $label = __('filament-forms::components.repeater.reordering.item');
+            }
+
+            $description = __('filament-forms::components.repeater.reordering.position', ['label' => $label, 'position' => ++$position, 'count' => count($items)]);
+            $html .= '<span class="fi-sr-only" data-reorder-description="' . e($itemKey) . '" data-reorder-label="' . e($label) . '" id="' . e($this->getId() . '-item-' . md5((string) $itemKey)) . '">' . e($description) . '</span>';
+        }
+
+        return $html;
     }
 }
