@@ -62,67 +62,218 @@ class LegalNodeApiController extends Controller
         ]);
     }
 
+    /** Node types that form a self-contained provision (the unit Advanced mode expands to). */
+    private const PROVISION_TYPES = ['SECTION', 'SCHEDULE', 'PREAMBLE', 'DEFINITIONS'];
+
+    private const MAX_REFERENCES = 8;
+
+    private const MAX_SUBSECTIONS = 12;
+
+    private const MAX_SUBSECTION_DEPTH = 3;
+
+    private const MAX_ANCESTOR_DEPTH = 12;
+
+    /** @var array<int, LegalNode> nodes loaded for the current request, keyed by node_id */
+    private array $nodes = [];
+
+    /** @var array<int, string> act titles keyed by act_id */
+    private array $actTitles = [];
+
     /**
      * GET /api/v1/nodes/{node}/law-context
-     * Returns the node's full law text (ancestor chain) together with the full
-     * law text of every cross-referenced node (both outgoing and incoming).
-     * Used by the AI agent so a single HTTP call gives primary + supporting law.
+     * Returns, for one indexed node, bounded evidence for the AI agent:
+     *  - the node's current law text (with its ancestor chain),
+     *  - the other subsections of its containing provision (document order, at most 12),
+     *  - at most eight direct cross-references (no recursion).
+     * Query count is bounded by tree depth, not by the number of records returned.
      */
     public function lawContext(LegalNode $node): JsonResponse
     {
-        $lawText = $this->buildLawText($node);
+        $limit = self::MAX_REFERENCES;
+        $outgoing = $node->outgoingReferences()->with('targetNode')->orderBy('reference_id')->limit($limit + 1)->get();
+        $incoming = $node->incomingReferences()->with('sourceNode')->orderBy('reference_id')->limit($limit + 1)->get();
+        $related = $outgoing->toBase()->map(fn ($ref) => ['node' => $ref->targetNode, 'reference' => $ref])
+            ->concat($incoming->toBase()->map(fn ($ref) => ['node' => $ref->sourceNode, 'reference' => $ref]));
+        $distinct = $related->filter(fn ($entry) => $entry['node'] && ! $node->is($entry['node']))
+            ->unique('node.node_id')->values();
+        $references = $distinct->take($limit);
 
-        $crossRefs = [];
-        $seen = [$node->node_id];
+        $this->loadAncestors(collect([$node])->concat($references->pluck('node')));
+        $provision = $this->containingProvision($node);
+        [$subsections, $subsectionsLimited] = $this->provisionSubsections($provision, $node);
+        $this->loadActTitles(collect([$node])->concat($references->pluck('node'))->concat($subsections));
 
-        foreach ($node->outgoingReferences()->with('targetNode')->get() as $ref) {
-            $target = $ref->targetNode;
-            if (! $target || in_array($target->node_id, $seen, true)) {
-                continue;
-            }
-            $seen[] = $target->node_id;
-            $crossRefs[] = [
-                'node_id'        => $target->node_id,
-                'reference_type' => $ref->reference_type,
-                'reference_text' => $ref->reference_text,
-                'law_text'       => $this->buildLawText($target),
-            ];
-        }
-
-        foreach ($node->incomingReferences()->with('sourceNode')->get() as $ref) {
-            $source = $ref->sourceNode;
-            if (! $source || in_array($source->node_id, $seen, true)) {
-                continue;
-            }
-            $seen[] = $source->node_id;
-            $crossRefs[] = [
-                'node_id'        => $source->node_id,
-                'reference_type' => $ref->reference_type,
-                'reference_text' => $ref->reference_text,
-                'law_text'       => $this->buildLawText($source),
-            ];
-        }
-
-        return response()->json([
-            'node_id'          => $node->node_id,
-            'law_text'         => $lawText,
-            'cross_references' => $crossRefs,
+        return response()->json($this->contextRecord($node) + [
+            'provision' => [
+                'node_id' => $provision->node_id,
+                'node_type' => $provision->node_type,
+                'node_no' => $provision->node_no,
+                'heading' => $provision->heading,
+            ],
+            'subsections' => $subsections->map(fn (LegalNode $sub) => $this->subsectionRecord($sub))->values()->all(),
+            'subsections_limited' => $subsectionsLimited,
+            'cross_references' => $references->map(fn ($entry) => $this->contextRecord($entry['node']) + [
+                'reference_type' => $entry['reference']->reference_type,
+                'reference_text' => $entry['reference']->reference_text,
+            ])->values()->all(),
+            'references_limited' => $distinct->count() > $limit || $outgoing->count() > $limit || $incoming->count() > $limit,
+            'missing_references' => $related->whereNull('node')->count(),
         ]);
+    }
+
+    /** Load every ancestor of the given nodes with one query per tree level. */
+    private function loadAncestors(\Illuminate\Support\Collection $nodes): void
+    {
+        foreach ($nodes as $node) {
+            $this->nodes[$node->node_id] = $node;
+        }
+        for ($depth = 0; $depth < self::MAX_ANCESTOR_DEPTH; $depth++) {
+            $missing = collect($this->nodes)->pluck('parent_node_id')->filter()
+                ->reject(fn ($id) => isset($this->nodes[$id]))->unique()->values();
+            if ($missing->isEmpty()) {
+                return;
+            }
+            $parents = LegalNode::whereIn('node_id', $missing)->get();
+            if ($parents->isEmpty()) {
+                return;
+            }
+            foreach ($parents as $parent) {
+                $this->nodes[$parent->node_id] = $parent;
+            }
+        }
+    }
+
+    private function loadActTitles(\Illuminate\Support\Collection $nodes): void
+    {
+        $ids = $nodes->pluck('act_id')->filter()->unique()->values();
+        $this->actTitles = \App\Models\Act::whereIn('act_id', $ids)->pluck('title', 'act_id')->all();
+    }
+
+    /** @return list<LegalNode> the node and its loaded ancestors, root first */
+    private function chain(LegalNode $node): array
+    {
+        $chain = [];
+        $seen = [];
+        for ($current = $node; $current && ! isset($seen[$current->node_id]); $current = $this->nodes[$current->parent_node_id] ?? null) {
+            $seen[$current->node_id] = true;
+            array_unshift($chain, $current);
+        }
+
+        return $chain;
+    }
+
+    private function containingProvision(LegalNode $node): LegalNode
+    {
+        foreach (array_reverse($this->chain($node)) as $candidate) {
+            if (in_array($candidate->node_type, self::PROVISION_TYPES, true)) {
+                return $candidate;
+            }
+        }
+
+        return $node;
+    }
+
+    /**
+     * Descendants of the provision other than the matched node and its ancestors,
+     * breadth-first to a fixed depth and count, returned in document order.
+     *
+     * @return array{0: \Illuminate\Support\Collection<int, LegalNode>, 1: bool}
+     */
+    private function provisionSubsections(LegalNode $provision, LegalNode $matched): array
+    {
+        $exclude = collect($this->chain($matched))->pluck('node_id')->flip();
+        $orderKey = [$provision->node_id => ''];
+        $found = collect();
+        $frontier = [$provision->node_id];
+        $limited = false;
+        for ($depth = 0; $depth < self::MAX_SUBSECTION_DEPTH && $frontier; $depth++) {
+            $children = LegalNode::where('act_id', $provision->act_id)->whereIn('parent_node_id', $frontier)
+                ->orderBy('parent_node_id')->orderBy('sort_order')->orderBy('node_id')
+                ->limit(self::MAX_SUBSECTIONS + $exclude->count() + 1 - $found->count())->get();
+            $frontier = [];
+            foreach ($children as $child) {
+                $orderKey[$child->node_id] = $orderKey[$child->parent_node_id]
+                    .sprintf('%010d.%012d/', $child->sort_order, $child->node_id);
+                $frontier[] = $child->node_id;
+                if (isset($exclude[$child->node_id])) {
+                    continue;
+                }
+                if ($found->count() >= self::MAX_SUBSECTIONS) {
+                    $limited = true;
+                    break 2;
+                }
+                $found->push($child);
+            }
+        }
+        if ($frontier && $depth >= self::MAX_SUBSECTION_DEPTH
+            && LegalNode::whereIn('parent_node_id', $frontier)->exists()) {
+            $limited = true;
+        }
+
+        $subsections = $found->filter(fn (LegalNode $sub) => trim(($sub->heading ?? '').($sub->text_content ?? '')) !== '')
+            ->sortBy(fn (LegalNode $sub) => $orderKey[$sub->node_id])->values();
+        foreach ($subsections as $sub) {
+            $this->nodes[$sub->node_id] = $sub;
+        }
+
+        return [$subsections, $limited];
+    }
+
+    private function label(LegalNode $node): string
+    {
+        return trim($node->node_type.($node->node_no ? ' '.$node->node_no : ''));
+    }
+
+    private function metadata(LegalNode $node): array
+    {
+        return [
+            'node_id' => $node->node_id,
+            'act_id' => $node->act_id,
+            'version_no' => $node->version_no,
+            'effective_date' => $node->effective_date?->toDateString(),
+            'repealed_date' => $node->repealed_date?->toDateString(),
+            'status' => $node->status,
+            'updated_at' => $node->updated_at?->toISOString(),
+        ];
+    }
+
+    private function contextRecord(LegalNode $node): array
+    {
+        $title = $this->actTitles[$node->act_id] ?? $node->act?->title;
+        $lawText = $this->buildLawText($node);
+        if ($title) {
+            $lawText = $title."\n\n".$lawText;
+        }
+
+        return ['law_text' => $lawText] + $this->metadata($node);
+    }
+
+    /** A subsection's own text, labelled with its position; ancestor bodies are not repeated. */
+    private function subsectionRecord(LegalNode $node): array
+    {
+        $path = implode(' > ', array_map(fn (LegalNode $n) => $this->label($n), $this->chain($node)));
+        $title = $this->actTitles[$node->act_id] ?? null;
+        $body = trim(($node->heading ? $node->heading."\n" : '').($node->text_content ?? ''));
+
+        return [
+            'law_text' => ($title ? $title."\n" : '').$path."\n".$body,
+            'parent_node_id' => $node->parent_node_id,
+            'node_type' => $node->node_type,
+            'node_no' => $node->node_no,
+        ] + $this->metadata($node);
     }
 
     private function buildLawText(LegalNode $node): string
     {
-        $ancestors = [];
-        $current = $node;
-
-        while ($current) {
-            $label = trim($current->node_type . ($current->node_no ? ' ' . $current->node_no : ''));
-            $body  = trim(($current->heading ? $current->heading . "\n" : '') . ($current->text_content ?? ''));
-            array_unshift($ancestors, $label . "\n" . $body);
-            $current = $current->parent_node_id ? $current->parent : null;
+        if (! isset($this->nodes[$node->node_id])) {
+            $this->loadAncestors(collect([$node]));
         }
 
-        return implode("\n\n", $ancestors);
+        return implode("\n\n", array_map(function (LegalNode $current) {
+            $body = trim(($current->heading ? $current->heading."\n" : '').($current->text_content ?? ''));
+
+            return $this->label($current)."\n".$body;
+        }, $this->chain($node)));
     }
 
     public function children(LegalNode $node): JsonResponse
